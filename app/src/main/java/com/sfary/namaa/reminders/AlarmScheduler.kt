@@ -25,7 +25,9 @@ class AlarmScheduler(private val context: Context, private val db: () -> NamaaDa
         val existing = dao.scheduledAlarms().associateBy { it.reminderKey }
         // Cancel alarms that are no longer planned.
         existing.keys.filter { it !in wanted }.forEach { key ->
-            alarms.cancel(pending(existing.getValue(key).requestCode, null))
+            val pi = pending(existing.getValue(key).requestCode, null)
+            alarms.cancel(pi)
+            pi.cancel() // also drop the PendingIntent so lookups no longer find it
             dao.deleteAlarm(key)
         }
         var count = 0
@@ -44,12 +46,15 @@ class AlarmScheduler(private val context: Context, private val db: () -> NamaaDa
     /** Cancels everything (used before restoring a backup). */
     suspend fun cancelAll() {
         val dao = db().calendarDao()
-        dao.scheduledAlarms().forEach { alarms.cancel(pending(it.requestCode, null)) }
+        dao.scheduledAlarms().forEach { val pi = pending(it.requestCode, null); alarms.cancel(pi); pi.cancel() }
         dao.clearAlarms()
     }
 
-    fun isScheduled(key: String): Boolean =
-        PendingIntent.getBroadcast(context, requestCode(key), Intent(context, ReminderReceiver::class.java), PendingIntent.FLAG_NO_CREATE or PendingIntent.FLAG_IMMUTABLE) != null
+    /** True when an alarm for [key] is currently registered (PendingIntents match on action + component). */
+    fun isScheduled(key: String): Boolean = PendingIntent.getBroadcast(
+        context, requestCode(key), Intent(context, ReminderReceiver::class.java).setAction(ReminderReceiver.ACTION_FIRE),
+        PendingIntent.FLAG_NO_CREATE or PendingIntent.FLAG_IMMUTABLE,
+    ) != null
 
     private fun pending(code: Int, r: PlannedReminder?): PendingIntent {
         val intent = Intent(context, ReminderReceiver::class.java).setAction(ReminderReceiver.ACTION_FIRE)
