@@ -8,6 +8,7 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.core.stringSetPreferencesKey
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
@@ -48,6 +49,7 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
             hiddenDashboardCards = p[K.dashboardHidden]?.split(',')?.mapNotNull { enumOrNull<DashboardCard>(it) }?.toSet().orEmpty(),
             lastBackupAt = p[K.lastBackup],
             currencyInitialized = p[K.currencyInit] ?: false,
+            sentAlerts = p[K.sentAlerts].orEmpty(),
         )
     }
 
@@ -72,6 +74,7 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
         p[K.dashboardHidden] = s.hiddenDashboardCards.joinToString(",") { it.name }
         if (s.lastBackupAt != null) p[K.lastBackup] = s.lastBackupAt else p.remove(K.lastBackup)
         p[K.currencyInit] = s.currencyInitialized
+        p[K.sentAlerts] = s.sentAlerts
     }
 
     private object K {
@@ -95,6 +98,7 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
         val dashboardHidden = stringPreferencesKey("dashboard_hidden")
         val lastBackup = longPreferencesKey("last_backup_at")
         val currencyInit = booleanPreferencesKey("currency_initialized")
+        val sentAlerts = stringSetPreferencesKey("sent_alerts")
     }
 }
 

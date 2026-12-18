@@ -8,6 +8,9 @@ import com.sfary.namaa.core.TimeProvider
 import com.sfary.namaa.attachments.AttachmentStore
 import com.sfary.namaa.data.db.NamaaDatabase
 import com.sfary.namaa.data.repo.AttachmentRepository
+import com.sfary.namaa.data.repo.FinanceRepository
+import com.sfary.namaa.reminders.BudgetAlerts
+import kotlinx.coroutines.launch
 import com.sfary.namaa.data.repo.LinkRepository
 import com.sfary.namaa.data.repo.NotesRepository
 import com.sfary.namaa.security.SecretWrapper
@@ -62,6 +65,16 @@ open class AppContainer(val context: Context) {
     val attachmentRepository by lazy { AttachmentRepository(context, dbProvider, attachmentStore, time) }
     val linkRepository by lazy { LinkRepository(dbProvider, time) }
     val notesRepository by lazy { NotesRepository(dbProvider, attachmentRepository, linkRepository, time) }
+    val financeRepository: FinanceRepository by lazy { FinanceRepository(dbProvider, attachmentRepository, linkRepository, time, onChanged = ::onDataChanged) }
+    val planningRepository by lazy { com.sfary.namaa.data.repo.PlanningRepository(dbProvider, linkRepository, attachmentRepository, time, onChanged = ::onDataChanged) }
+    val budgetAlerts by lazy { BudgetAlerts(context, financeRepository, settingsRepository) }
+
+    fun relationOptions() = com.sfary.namaa.data.db.dao.RelationOptions(database.relationsDao())
+
+    /** Called after writes that can affect alerts and reminders. */
+    open fun onDataChanged() {
+        appScope.launch { runCatching { budgetAlerts.check(time.today()) } }
+    }
 
     fun databaseFile(): File = context.getDatabasePath(NamaaDatabase.FILE_NAME)
 }

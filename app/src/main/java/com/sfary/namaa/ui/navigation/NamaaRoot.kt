@@ -20,6 +20,12 @@ import androidx.navigation.compose.rememberNavController
 import com.sfary.namaa.data.settings.enumOrNull
 import com.sfary.namaa.ui.about.AboutScreen
 import com.sfary.namaa.ui.home.HomeScreen
+import com.sfary.namaa.ui.finance.*
+import com.sfary.namaa.ui.planner.*
+import com.sfary.namaa.ui.goals.*
+import com.sfary.namaa.data.db.entity.TxType
+import androidx.navigation.NavType
+import androidx.navigation.navArgument
 import com.sfary.namaa.ui.more.MoreScreen
 import com.sfary.namaa.ui.notes.NoteEditorScreen
 import com.sfary.namaa.ui.notes.NotesScreen
@@ -54,8 +60,46 @@ fun NamaaRoot(navController: NavHostController = rememberNavController()) {
     ) { padding ->
         NavHost(navController, startDestination = Routes.HOME, modifier = Modifier.padding(bottom = padding.calculateBottomPadding())) {
             composable(Routes.HOME) { HomeScreen(navController) }
-            composable(Routes.FINANCE) { PendingModuleScreen(com.sfary.namaa.R.string.nav_finance, 3, null) }
-            composable(Routes.PLANNER) { PendingModuleScreen(com.sfary.namaa.R.string.nav_planner, 4, null) }
+            composable(Routes.FINANCE) { FinanceOverviewScreen(navController) }
+            composable(Routes.TRANSACTIONS) { TransactionsScreen(navController) }
+            composable(
+                Routes.TRANSACTION_EDITOR,
+                arguments = listOf("type", "account", "goal", "project", "asset").map { n ->
+                    navArgument(n) { type = NavType.StringType; defaultValue = if (n == "type") "EXPENSE" else "0" }
+                },
+            ) { e ->
+                fun opt(n: String) = e.arguments?.getString(n)?.toLongOrNull()?.takeIf { it != 0L }
+                TransactionEditorScreen(
+                    navController, e.longArg("id"), enumOrNull<TxType>(e.arguments?.getString("type")) ?: TxType.EXPENSE,
+                    opt("account"), opt("goal"), opt("project"), opt("asset"),
+                )
+            }
+            composable(Routes.ACCOUNTS) { AccountsScreen(navController) }
+            composable(Routes.ACCOUNT_DETAIL) { e -> AccountDetailScreen(navController, e.longArg("id")) }
+            composable(Routes.ACCOUNT_EDITOR) { e -> AccountEditorScreen(navController, e.longArg("id")) }
+            composable(Routes.CATEGORIES) { CategoriesScreen(navController) }
+            composable(Routes.BUDGETS) { BudgetsScreen(navController) }
+            composable(Routes.BUDGET_EDITOR) { e -> BudgetEditorScreen(navController, e.longArg("id")) }
+            composable(Routes.RECURRING) { RecurringScreen(navController) }
+            composable(Routes.RECURRING_EDITOR) { e -> RecurringEditorScreen(navController, e.longArg("id")) }
+            composable(Routes.DEBTS) { DebtsScreen(navController) }
+            composable(Routes.DEBT_DETAIL) { e -> DebtDetailScreen(navController, e.longArg("id")) }
+            composable(Routes.DEBT_EDITOR) { e -> DebtEditorScreen(navController, e.longArg("id")) }
+            composable(Routes.NET_WORTH) { NetWorthScreen(navController) }
+            composable(Routes.FINANCE_REPORTS) { FinanceReportsScreen(navController) }
+            composable(Routes.PLANNER) { PlannerScreen(navController) }
+            composable(
+                Routes.TASK_EDITOR,
+                arguments = listOf("goal", "project", "due").map { n -> navArgument(n) { type = NavType.StringType; defaultValue = if (n == "due") "" else "0" } },
+            ) { e ->
+                fun opt(n: String) = e.arguments?.getString(n)?.toLongOrNull()?.takeIf { it != 0L }
+                TaskEditorScreen(navController, e.longArg("id"), opt("goal"), opt("project"), e.arguments?.getString("due")?.toLongOrNull()?.let(java.time.LocalDate::ofEpochDay))
+            }
+            composable(Routes.HABIT_DETAIL) { e -> HabitDetailScreen(navController, e.longArg("id")) }
+            composable(Routes.HABIT_EDITOR) { e -> HabitEditorScreen(navController, e.longArg("id")) }
+            composable(Routes.GOALS) { GoalsScreen(navController) }
+            composable(Routes.GOAL_DETAIL) { e -> GoalDetailScreen(navController, e.longArg("id")) }
+            composable(Routes.GOAL_EDITOR) { e -> GoalEditorScreen(navController, e.longArg("id")) }
             composable(Routes.CALENDAR) { PendingModuleScreen(com.sfary.namaa.R.string.nav_calendar, 5, null) }
             composable(Routes.MORE) { MoreScreen(navController) }
             composable(Routes.SETTINGS) { SettingsScreen(navController) }

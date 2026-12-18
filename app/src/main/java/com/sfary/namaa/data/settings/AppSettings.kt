@@ -30,6 +30,8 @@ data class AppSettings(
     val hiddenDashboardCards: Set<DashboardCard> = emptySet(),
     val lastBackupAt: Long? = null,
     val currencyInitialized: Boolean = false,
+    /** Keys of one-off alerts already shown (e.g. a budget crossing its threshold this month). */
+    val sentAlerts: Set<String> = emptySet(),
 ) {
     val pinEnabled: Boolean get() = pinHash != null
 }

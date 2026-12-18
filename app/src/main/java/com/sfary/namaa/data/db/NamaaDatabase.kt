@@ -9,9 +9,13 @@ import androidx.sqlite.db.SupportSQLiteDatabase
 import androidx.sqlite.db.SupportSQLiteOpenHelper
 import com.sfary.namaa.data.db.dao.ActivityDao
 import com.sfary.namaa.data.db.dao.AttachmentDao
+import com.sfary.namaa.data.db.dao.FinanceDao
 import com.sfary.namaa.data.db.dao.LinkDao
 import com.sfary.namaa.data.db.dao.MetaDao
 import com.sfary.namaa.data.db.dao.NoteDao
+import com.sfary.namaa.data.db.dao.PlanningDao
+import com.sfary.namaa.data.db.dao.RelationsDao
+import com.sfary.namaa.data.db.dao.LinkSearchDao
 import com.sfary.namaa.data.db.entity.AccountEntity
 import com.sfary.namaa.data.db.entity.ActivityEntity
 import com.sfary.namaa.data.db.entity.AssetEntity
@@ -64,13 +68,17 @@ abstract class NamaaDatabase : RoomDatabase() {
     abstract fun attachmentDao(): AttachmentDao
     abstract fun linkDao(): LinkDao
     abstract fun activityDao(): ActivityDao
+    abstract fun financeDao(): FinanceDao
+    abstract fun relationsDao(): RelationsDao
+    abstract fun planningDao(): PlanningDao
+    abstract fun linkSearchDao(): LinkSearchDao
 
     companion object {
-        const val SCHEMA_VERSION = 1
+        const val SCHEMA_VERSION = 2
         const val FILE_NAME = "namaa.db"
 
         /** All migrations, in order. Destructive fallback is never enabled. */
-        val MIGRATIONS = emptyArray<androidx.room.migration.Migration>()
+        val MIGRATIONS = com.sfary.namaa.data.db.migrations.ALL_MIGRATIONS
 
         fun build(context: Context, openHelperFactory: SupportSQLiteOpenHelper.Factory?, name: String? = FILE_NAME): NamaaDatabase {
             val builder = if (name == null) {

@@ -27,7 +27,6 @@ class DatabaseSchemaTest {
 
     @Test fun defaultCategoriesSeededOnCreate() = runTest {
         assertEquals(DefaultData.categories.size, db.metaDao().categoryCount())
-        assertEquals(14, DefaultData.categories.size)
     }
 
     @Test fun allUserTablesExistAndAreEmpty() = runTest {

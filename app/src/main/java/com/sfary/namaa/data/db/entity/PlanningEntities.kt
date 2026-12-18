@@ -78,6 +78,8 @@ data class TaskEntity(
     val repeatWeekdays: Int = 0,
     val repeatUntil: LocalDate? = null,
     val seriesId: Long? = null,
+    /** First due date of a recurring series (schema v2). */
+    val repeatAnchor: LocalDate? = null,
     val postponeCount: Int = 0,
     val sortOrder: Int = 0,
     val createdAt: Long,

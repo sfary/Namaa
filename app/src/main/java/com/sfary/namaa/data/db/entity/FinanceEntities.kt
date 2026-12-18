@@ -91,6 +91,8 @@ data class ScheduledTransactionEntity(
     val frequency: Frequency,
     val interval: Int = 1,
     val nextDueDate: LocalDate,
+    /** First due date of the series; occurrences are computed from it (schema v2). */
+    val anchorDate: LocalDate? = null,
     val endDate: LocalDate? = null,
     val remindDaysBefore: Int? = null,
     val isBill: Boolean = false,

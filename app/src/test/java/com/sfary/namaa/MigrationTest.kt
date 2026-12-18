@@ -1,0 +1,35 @@
+package com.sfary.namaa
+
+import androidx.room.testing.MigrationTestHelper
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
+import com.sfary.namaa.data.db.NamaaDatabase
+import com.sfary.namaa.data.db.migrations.MIGRATION_1_2
+import org.junit.Assert.assertEquals
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+
+/** Every migration is validated against the exported schema of the next version. */
+@RunWith(AndroidJUnit4::class)
+class MigrationTest {
+    @get:Rule val helper = MigrationTestHelper(InstrumentationRegistry.getInstrumentation(), NamaaDatabase::class.java)
+
+    @Test fun migrate1To2AnchorsRecurringItems() {
+        helper.createDatabase("mig-test", 1).use { db ->
+            db.execSQL("INSERT INTO accounts (id, name, type, currency, openingBalanceMinor, includeInNetWorth, isArchived, sortOrder, createdAt, updatedAt) VALUES (1, 'Bank', 'BANK', 'USD', 0, 1, 0, 0, 0, 0)")
+            db.execSQL("INSERT INTO scheduled_transactions (id, title, type, amountMinor, currency, accountId, frequency, interval, nextDueDate, isBill, isActive, createdAt, updatedAt) VALUES (1, 'Rent', 'EXPENSE', 100, 'USD', 1, 'MONTHLY', 1, 20484, 1, 1, 0, 0)")
+            db.execSQL("INSERT INTO tasks (id, title, notes, priority, isDone, dueDate, repeatFreq, repeatInterval, repeatWeekdays, postponeCount, sortOrder, createdAt, updatedAt) VALUES (1, 'Pay', '', 'MEDIUM', 0, 20480, 'MONTHLY', 1, 0, 0, 0, 0, 0)")
+            db.execSQL("INSERT INTO tasks (id, title, notes, priority, isDone, dueDate, repeatFreq, repeatInterval, repeatWeekdays, postponeCount, sortOrder, createdAt, updatedAt) VALUES (2, 'Once', '', 'MEDIUM', 0, 20480, 'NONE', 1, 0, 0, 0, 0, 0)")
+        }
+        val db = helper.runMigrationsAndValidate("mig-test", 2, true, MIGRATION_1_2)
+        db.query("SELECT anchorDate FROM scheduled_transactions WHERE id = 1").use { it.moveToFirst(); assertEquals(20484L, it.getLong(0)) }
+        db.query("SELECT repeatAnchor FROM tasks WHERE id = 1").use { it.moveToFirst(); assertEquals(20480L, it.getLong(0)) }
+        db.query("SELECT repeatAnchor FROM tasks WHERE id = 2").use { it.moveToFirst(); assertEquals(true, it.isNull(0)) }
+        db.close()
+    }
+
+    @Test fun allMigrationsAreRegistered() {
+        assertEquals(NamaaDatabase.SCHEMA_VERSION - 1, NamaaDatabase.MIGRATIONS.size)
+    }
+}

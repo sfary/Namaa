@@ -13,6 +13,7 @@ object DefaultData {
         SeedCategory("bonus", CategoryKind.INCOME, null, "star"),
         SeedCategory("business", CategoryKind.INCOME, null, "store"),
         SeedCategory("other_income", CategoryKind.INCOME, null, "payments"),
+        SeedCategory("debt_received", CategoryKind.INCOME, null, "handshake"),
         SeedCategory("food", CategoryKind.EXPENSE, CostType.VARIABLE, "restaurant"),
         SeedCategory("transportation", CategoryKind.EXPENSE, CostType.VARIABLE, "car"),
         SeedCategory("housing", CategoryKind.EXPENSE, CostType.FIXED, "home"),
@@ -21,6 +22,8 @@ object DefaultData {
         SeedCategory("healthcare", CategoryKind.EXPENSE, CostType.VARIABLE, "health"),
         SeedCategory("shopping", CategoryKind.EXPENSE, CostType.VARIABLE, "shopping"),
         SeedCategory("entertainment", CategoryKind.EXPENSE, CostType.VARIABLE, "movie"),
+        SeedCategory("debt_payment", CategoryKind.EXPENSE, CostType.FIXED, "handshake"),
+        SeedCategory("maintenance", CategoryKind.EXPENSE, CostType.VARIABLE, "build"),
         SeedCategory("other_expense", CategoryKind.EXPENSE, CostType.VARIABLE, "category"),
     )
 }

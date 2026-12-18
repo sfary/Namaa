@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_tasks">Tasks</string>
+    <string name="channel_calendar">Calendar &amp; appointments</string>
+    <string name="channel_finance">Bills &amp; budgets</string>
+    <string name="channel_documents">Documents &amp; maintenance</string>
+    <string name="channel_habits">Habits</string>
+    <string name="channel_general">General reminders</string>
+</resources>

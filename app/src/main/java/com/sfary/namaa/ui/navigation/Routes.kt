@@ -16,6 +16,7 @@ import androidx.compose.material.icons.filled.Work
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.sfary.namaa.R
 import com.sfary.namaa.data.db.entity.OwnerType
+import com.sfary.namaa.data.db.entity.TxType
 
 object Routes {
     const val HOME = "home"
@@ -34,9 +35,52 @@ object Routes {
     const val NOTES_ORGANIZE = "notes/organize"
     fun noteEditor(id: Long) = "notes/edit/$id"
 
+    const val TRANSACTIONS = "finance/transactions"
+    const val TRANSACTION_EDITOR = "finance/tx/{id}?type={type}&account={account}&goal={goal}&project={project}&asset={asset}"
+    fun transactionEditor(id: Long, type: TxType, accountId: Long? = null, goalId: Long? = null, projectId: Long? = null, assetId: Long? = null) =
+        "finance/tx/$id?type=${type.name}&account=${accountId ?: 0}&goal=${goalId ?: 0}&project=${projectId ?: 0}&asset=${assetId ?: 0}"
+    const val ACCOUNTS = "finance/accounts"
+    const val ACCOUNT_DETAIL = "finance/account/{id}"
+    const val ACCOUNT_EDITOR = "finance/account/edit/{id}"
+    fun accountDetail(id: Long) = "finance/account/$id"
+    fun accountEditor(id: Long) = "finance/account/edit/$id"
+    const val CATEGORIES = "finance/categories"
+    const val BUDGETS = "finance/budgets"
+    const val BUDGET_EDITOR = "finance/budget/{id}"
+    fun budgetEditor(id: Long) = "finance/budget/$id"
+    const val RECURRING = "finance/recurring"
+    const val RECURRING_EDITOR = "finance/recurring/{id}"
+    fun recurringEditor(id: Long) = "finance/recurring/$id"
+    const val DEBTS = "finance/debts"
+    const val DEBT_DETAIL = "finance/debt/{id}"
+    const val DEBT_EDITOR = "finance/debt/edit/{id}"
+    fun debtDetail(id: Long) = "finance/debt/$id"
+    fun debtEditor(id: Long) = "finance/debt/edit/$id"
+    const val NET_WORTH = "finance/networth"
+    const val FINANCE_REPORTS = "finance/reports"
+
+    const val GOALS = "goals"
+    const val GOAL_DETAIL = "goal/{id}"
+    const val GOAL_EDITOR = "goal/edit/{id}"
+    fun goalDetail(id: Long) = "goal/$id"
+    fun goalEditor(id: Long) = "goal/edit/$id"
+    const val TASK_EDITOR = "task/{id}?goal={goal}&project={project}&due={due}"
+    fun taskEditor(id: Long, goalId: Long? = null, projectId: Long? = null, due: java.time.LocalDate? = null) =
+        "task/$id?goal=${goalId ?: 0}&project=${projectId ?: 0}&due=${due?.toEpochDay() ?: ""}"
+    const val HABIT_DETAIL = "habit/{id}"
+    const val HABIT_EDITOR = "habit/edit/{id}"
+    fun habitDetail(id: Long) = "habit/$id"
+    fun habitEditor(id: Long) = "habit/edit/$id"
+
     /** Route that opens a linked record of any type. */
     fun open(type: OwnerType, id: Long): String = when (type) {
         OwnerType.NOTE -> noteEditor(id)
+        OwnerType.TRANSACTION -> transactionEditor(id, TxType.EXPENSE)
+        OwnerType.DEBT -> debtDetail(id)
+        OwnerType.ACCOUNT -> accountDetail(id)
+        OwnerType.GOAL -> goalDetail(id)
+        OwnerType.TASK -> taskEditor(id)
+        OwnerType.HABIT -> habitDetail(id)
         else -> HOME
     }
 }
@@ -55,7 +99,7 @@ enum class TopDestination(val route: String, @param:StringRes val label: Int, va
  */
 enum class Module(@param:StringRes val title: Int, val icon: ImageVector, val phase: Int, val route: String?) {
     NOTES(R.string.module_notes, Icons.AutoMirrored.Filled.Notes, 2, Routes.NOTES),
-    GOALS(R.string.module_goals, Icons.Filled.Flag, 4, null),
+    GOALS(R.string.module_goals, Icons.Filled.Flag, 4, Routes.GOALS),
     PROJECTS(R.string.module_projects, Icons.Filled.Work, 6, null),
     DOCUMENTS(R.string.module_documents, Icons.Filled.Folder, 6, null),
     ASSETS(R.string.module_assets, Icons.Filled.Inventory2, 6, null),

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_tasks">المهام</string>
+    <string name="channel_calendar">التقويم والمواعيد</string>
+    <string name="channel_finance">الفواتير والميزانيات</string>
+    <string name="channel_documents">المستندات والصيانة</string>
+    <string name="channel_habits">العادات</string>
+    <string name="channel_general">تذكيرات عامة</string>
+</resources>
