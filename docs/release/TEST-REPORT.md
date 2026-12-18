@@ -5,23 +5,36 @@ JVM domain tests → Robolectric/unit tests → lint → debug/release APK + AAB
 emulator → release APK installed and launched on the emulator. Each test case and the totals are printed in the job log
 (`scripts/test_summary.py`).
 
-## Totals (final CI run)
+## Totals (final CI run 50354608436, commit 32e0692)
 | Suite | Tests | Result |
 |-------|-------|--------|
 | `:core:domain` (pure Kotlin) | 56 | ✅ all pass (also run locally) |
 | `:app` unit + Robolectric (JVM) | 81 | ✅ all pass |
 | **JVM total** | **137** | ✅ 137 / 137 |
-| Instrumented (emulator, API 34) | RESULT_INSTRUMENTED | RESULT_INSTRUMENTED_STATUS |
-| Release APK smoke test (install + launch, R8 build) | 1 | RESULT_SMOKE |
-| Lint (`abortOnError`) | — | RESULT_LINT |
+| Instrumented (emulator, API 34) | 9 | ✅ 9 / 9 |
+| Release APK smoke test (install + launch, R8 build) | 1 | ✅ launched and running |
+| Lint (`abortOnError`) | — | ✅ 0 errors (warnings only) |
+
+## Instrumented tests (emulator, final run)
+| Test | Time |
+|------|------|
+| BackupOnDeviceTest.backupAndRestoreThroughSqlCipher | 72.7 s |
+| EncryptedDatabaseTest.dataSurvivesReopenAndFileIsEncrypted | 0.9 s |
+| LargeDatasetOnDeviceTest.encryptedDatabaseStaysResponsive | 4.0 s |
+| LaunchAndPrivacyTest.installedPackageHasNoInternetPermission | 4.4 s |
+| LaunchAndPrivacyTest.appLaunchesToMainNavigation | 5.9 s |
+| LocaleSwitchTest.switchingLanguageMirrorsLayout | 10.7 s |
+| NotesOnDeviceTest.ftsPersistenceAndAttachments | 2.7 s |
+| RemindersOnDeviceTest.remindersAreRescheduledAfterBoot | 5.5 s |
+| RemindersOnDeviceTest.scheduledReminderIsDelivered | 8.7 s (reminder scheduled 8 s ahead, notification posted) |
 
 ## Acceptance tests
 | ID | Requirement | Evidence | Result |
 |----|-------------|----------|--------|
-| AT-001 | Install and launch | `LaunchAndPrivacyTest.appLaunchesToMainNavigation` (emulator); release smoke test | RESULT_DEVICE |
-| AT-002 | Works without internet | No INTERNET / ACCESS_NETWORK_STATE in merged manifest: `PrivacyManifestTest`, `LaunchAndPrivacyTest.installedPackageHasNoInternetPermission` | ✅ JVM · RESULT_DEVICE |
+| AT-001 | Install and launch | `LaunchAndPrivacyTest.appLaunchesToMainNavigation` (emulator); release smoke test | ✅ emulator |
+| AT-002 | Works without internet | No INTERNET / ACCESS_NETWORK_STATE in merged manifest: `PrivacyManifestTest`, `LaunchAndPrivacyTest.installedPackageHasNoInternetPermission` | ✅ JVM · ✅ emulator |
 | AT-003 | Create, edit, search, delete a note | `NotesRepositoryTest`, `NotesUiTest` (autosave, search, recycle bin) | ✅ |
-| AT-004 | Data kept after restart | `EncryptedDatabaseTest`, `NotesOnDeviceTest` (close/reopen encrypted DB) | RESULT_DEVICE |
+| AT-004 | Data kept after restart | `EncryptedDatabaseTest`, `NotesOnDeviceTest` (close/reopen encrypted DB) | ✅ emulator |
 | AT-005 | Record income and expenses | `FinanceRepositoryTest`, `FinanceUiTest.recordExpenseUpdatesBalance` | ✅ |
 | AT-006 | Account balances correct | Hand-computed scenario in `FinanceTest` + `FinanceRepositoryTest` (SQL = paper = domain) | ✅ |
 | AT-007 | Transfers are not income/expense | `FinanceTest.transfersConserveMoney…`, `FinanceRepositoryTest.monthlyTotalsExcludeTransfers…`, `DashboardTest` | ✅ |
@@ -29,15 +42,15 @@ emulator → release APK installed and launched on the emulator. Each test case 
 | AT-009 | Goal with related tasks | `PlanningRepositoryTest.goalWithRelatedTasks` | ✅ |
 | AT-010 | Goal progress | `GoalProgressTest` (all modes), `PlanningRepositoryTest.financialGoalFollowsLinkedSavingsAccount` | ✅ |
 | AT-011 | Recurring tasks | `RecurrenceTest`, `PlanningRepositoryTest.recurringTask…` (month-end, weekdays, until, missed dates) | ✅ |
-| AT-012 | Scheduled notification delivered | `RemindersOnDeviceTest.scheduledReminderIsDelivered` (real alarm → notification within 60 s); `RemindersTest` (JVM) | RESULT_DEVICE |
-| AT-013 | Reminders survive restart | `RemindersOnDeviceTest.remindersAreRescheduledAfterBoot`; `RemindersTest` time-zone/DST | RESULT_DEVICE |
-| AT-014 | Switch Arabic/English | `LocaleSwitchTest` (emulator), `LayoutDirectionTest`, `AboutScreenTest` Arabic | RESULT_DEVICE |
-| AT-015 | RTL / LTR layouts | `LocaleSwitchTest` (decor view direction), `LayoutDirectionTest` | RESULT_DEVICE |
-| AT-016 | Attach and retrieve a document | `VaultRepositoryTest.documents…`, `AttachmentStoreTest`, `NotesOnDeviceTest` (Keystore) | ✅ · RESULT_DEVICE |
-| AT-017 | Create and restore a backup | `BackupRestoreTest` (round trip, verified copy), `BackupOnDeviceTest` (SQLCipher) | ✅ · RESULT_DEVICE |
+| AT-012 | Scheduled notification delivered | `RemindersOnDeviceTest.scheduledReminderIsDelivered` (real alarm → notification within 60 s); `RemindersTest` (JVM) | ✅ emulator |
+| AT-013 | Reminders survive restart | `RemindersOnDeviceTest.remindersAreRescheduledAfterBoot`; `RemindersTest` time-zone/DST | ✅ emulator |
+| AT-014 | Switch Arabic/English | `LocaleSwitchTest` (emulator), `LayoutDirectionTest`, `AboutScreenTest` Arabic | ✅ emulator |
+| AT-015 | RTL / LTR layouts | `LocaleSwitchTest` (decor view direction), `LayoutDirectionTest` | ✅ emulator |
+| AT-016 | Attach and retrieve a document | `VaultRepositoryTest.documents…`, `AttachmentStoreTest`, `NotesOnDeviceTest` (Keystore) | ✅ · ✅ emulator |
+| AT-017 | Create and restore a backup | `BackupRestoreTest` (round trip, verified copy), `BackupOnDeviceTest` (SQLCipher) | ✅ · ✅ emulator |
 | AT-018 | Reject corrupted backups | `SecurityAndBackupTest`, `BackupRestoreTest.damagedOrForeignBackupsAreRejected…`, `…RollsBack…` | ✅ |
-| AT-019 | Sensitive information protected | Encrypted DB file (`EncryptedDatabaseTest`), encrypted attachments (`AttachmentStoreTest`), PIN hashing/lockout (`AppLockTest`, `SecurityAndBackupTest`), FLAG_SECURE (`SensitiveDocumentUiTest`), lock screen (`LockScreenUiTest`) | ✅ · RESULT_DEVICE |
-| AT-020 | Large datasets | `LargeDatasetTest` (20k transactions, 5k notes, 2k tasks; each query < 3 s), `LargeDatasetOnDeviceTest` (SQLCipher) | ✅ · RESULT_DEVICE |
+| AT-019 | Sensitive information protected | Encrypted DB file (`EncryptedDatabaseTest`), encrypted attachments (`AttachmentStoreTest`), PIN hashing/lockout (`AppLockTest`, `SecurityAndBackupTest`), FLAG_SECURE (`SensitiveDocumentUiTest`), lock screen (`LockScreenUiTest`) | ✅ · ✅ emulator |
+| AT-020 | Large datasets | `LargeDatasetTest` (20k transactions, 5k notes, 2k tasks; each query < 3 s), `LargeDatasetOnDeviceTest` (SQLCipher) | ✅ · ✅ emulator |
 | AT-021 | Dashboard = database | `DashboardTest.dashboardMatchesIndependentSql` + on-screen values | ✅ |
 | AT-022 | About screen information | `AboutScreenTest` (English and Arabic) | ✅ |
 | AT-023 | Real version and build number | `AboutScreenTest.versionComesFromBuildConfig`; release APK badging: versionName 1.0.0, versionCode 1 | ✅ |
@@ -53,6 +66,8 @@ emulator → release APK installed and launched on the emulator. Each test case 
 | Lint | `Context` cast to `Activity` | `LocalActivity` |
 | Lint (NewApi) | `OutputStream.nullOutputStream()` needs API 33 → crash on Android 8–12 during backup | own discarding stream |
 | Several UI tests | races with Room notifications / shared DataStore across Robolectric tests (test harness) | wait helper, per-test settings store |
+| Lint (Compose) | `context.getString()` inside composables is not configuration-aware | `LocalResources` |
+| CI | emulator job exceeded time / disk limits | build APKs before the emulator, free runner disk |
 
 ## Not covered by automation
 - Physical phones from different manufacturers (battery managers, real fingerprint sensors). Recommended manual checklist:
