@@ -137,7 +137,7 @@ class BackupManager(
                         name.startsWith(ATT_PREFIX) -> File(File(dir, "attachments").apply { mkdirs() }, name.removePrefix(ATT_PREFIX))
                         else -> null
                     }
-                    val h = HashingOutputStream(out?.outputStream()?.buffered() ?: java.io.OutputStream.nullOutputStream())
+                    val h = HashingOutputStream(out?.outputStream()?.buffered() ?: DiscardingOutputStream)
                     h.use { zip.copyTo(it) }
                     actual[name] = h.hex() to h.count
                 }
@@ -228,6 +228,11 @@ class BackupManager(
     private class NonClosing(out: java.io.OutputStream) : java.io.FilterOutputStream(out) {
         override fun write(b: ByteArray, off: Int, len: Int) = out.write(b, off, len)
         override fun close() = flush()
+    }
+    /** Counts/hashes entries we do not keep (OutputStream.nullOutputStream needs API 33). */
+    private object DiscardingOutputStream : java.io.OutputStream() {
+        override fun write(b: Int) {}
+        override fun write(b: ByteArray, off: Int, len: Int) {}
     }
     private class NonClosingInput(input: InputStream) : java.io.FilterInputStream(input) { override fun close() {} }
 

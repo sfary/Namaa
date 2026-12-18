@@ -35,8 +35,14 @@ class AlarmScheduler(private val context: Context, private val db: () -> NamaaDa
             val trigger = r.at.atZone(zone).toInstant().toEpochMilli()
             val code = requestCode(r.key)
             val pi = pending(code, r)
-            if (canScheduleExact()) alarms.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, trigger, pi)
-            else alarms.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, trigger, pi)
+            val exactAllowed = Build.VERSION.SDK_INT < 31 || alarms.canScheduleExactAlarms()
+            try {
+                if (exactAllowed) alarms.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, trigger, pi)
+                else alarms.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, trigger, pi)
+            } catch (e: SecurityException) {
+                // Permission revoked between the check and the call: fall back to an inexact alarm.
+                alarms.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, trigger, pi)
+            }
             dao.upsertAlarm(ScheduledAlarmEntity(r.key, trigger, code))
             count++
         }
