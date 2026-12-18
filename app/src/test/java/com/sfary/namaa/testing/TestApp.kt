@@ -28,7 +28,10 @@ class FakeSecretWrapper : SecretWrapper {
 
 class TestAppContainer(context: Context) : AppContainer(context) {
     override val secretWrapper: SecretWrapper = FakeSecretWrapper()
-    override fun openDatabase(): NamaaDatabase = NamaaDatabase.build(context, openHelperFactory = null, name = null)
+    override fun openDatabase(): NamaaDatabase = NamaaDatabase.build(context, openHelperFactory = null, name = NamaaDatabase.FILE_NAME)
+    override val databaseExporter: com.sfary.namaa.backup.DatabaseExporter = com.sfary.namaa.backup.PlainExporter()
+    /** Fast key derivation in JVM tests; production uses BackupContainer.DEFAULT_ITERATIONS. */
+    override val backupManager by lazy { com.sfary.namaa.backup.BackupManager(context, this, databaseExporter, iterations = 10_000) }
 }
 
 /** Use with @Config(application = TestNamaaApp::class). */

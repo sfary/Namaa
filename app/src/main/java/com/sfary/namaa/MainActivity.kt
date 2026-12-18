@@ -9,6 +9,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -42,9 +43,24 @@ class MainActivity : AppCompatActivity() {
             }
             val locale = LocalConfiguration.current.locales[0]
             val formatters = remember(locale, s.digits, s.dateFormat) { Formatters(locale, s) }
+            val locked by container.appLock.locked.collectAsStateWithLifecycle()
+            var databaseOk by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf<Boolean?>(null) }
+            LaunchedEffect(Unit) {
+                container.appLock.evaluateOnStart()
+                databaseOk = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                    runCatching { container.database.openHelper.readableDatabase.query("SELECT 1").use { it.moveToFirst() } }.isSuccess
+                }
+            }
             NamaaTheme(mode = s.theme) {
                 CompositionLocalProvider(LocalFormatters provides formatters, LocalSettings provides s) {
-                    NamaaRoot(deepLink = deepLink, onDeepLinkHandled = { deepLink = null })
+                    when (databaseOk) {
+                        null -> androidx.compose.foundation.layout.Box(androidx.compose.ui.Modifier.fillMaxSize())
+                        false -> com.sfary.namaa.ui.security.DatabaseErrorScreen()
+                        true -> androidx.compose.foundation.layout.Box(androidx.compose.ui.Modifier.fillMaxSize()) {
+                            NamaaRoot(deepLink = deepLink, onDeepLinkHandled = { deepLink = null })
+                            if (locked && s.pinEnabled) com.sfary.namaa.ui.security.LockScreen(s.biometricEnabled)
+                        }
+                    }
                 }
             }
         }

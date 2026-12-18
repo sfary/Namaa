@@ -70,6 +70,10 @@ open class AppContainer(val context: Context) {
     val calendarRepository by lazy { com.sfary.namaa.data.repo.CalendarRepository(dbProvider, linkRepository, time, onChanged = ::onDataChanged) }
     val vaultRepository by lazy { com.sfary.namaa.data.repo.VaultRepository(dbProvider, financeRepository, attachmentRepository, linkRepository, time, onChanged = ::onDataChanged) }
     val reportsRepository by lazy { com.sfary.namaa.data.repo.ReportsRepository(dbProvider, time) }
+    protected open val databaseExporter: com.sfary.namaa.backup.DatabaseExporter by lazy { com.sfary.namaa.backup.SqlCipherExporter { databaseKeyProvider.passphrase() } }
+    open val backupManager by lazy { com.sfary.namaa.backup.BackupManager(context, this, databaseExporter) }
+    val exporter by lazy { com.sfary.namaa.backup.DataExporter(context, dbProvider) }
+    val appLock by lazy { com.sfary.namaa.security.AppLock(settingsRepository, time) }
     val alarmScheduler by lazy { com.sfary.namaa.reminders.AlarmScheduler(context, dbProvider) }
     val reminderSync by lazy {
         com.sfary.namaa.reminders.ReminderSync(com.sfary.namaa.reminders.ReminderPlanner(context, dbProvider), alarmScheduler, settingsRepository, time, appScope)

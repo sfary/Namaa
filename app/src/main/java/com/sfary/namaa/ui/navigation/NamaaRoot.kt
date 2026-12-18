@@ -113,6 +113,11 @@ fun NamaaRoot(navController: NavHostController = rememberNavController(), deepLi
             }
             composable(Routes.REMINDER_EDITOR) { e -> ReminderEditorScreen(navController, e.longArg("id")) }
             composable(Routes.NOTIFICATION_SETTINGS) { NotificationSettingsScreen(navController) }
+            composable(Routes.SECURITY) { com.sfary.namaa.ui.security.SecuritySettingsScreen(navController) }
+            composable(Routes.BACKUP) { com.sfary.namaa.ui.security.BackupScreen(navController) }
+            composable(Routes.RESTORE) { com.sfary.namaa.ui.security.RestoreScreen(navController) }
+            composable(Routes.EXPORT) { com.sfary.namaa.ui.security.ExportScreen(navController) }
+            composable(Routes.STORAGE) { com.sfary.namaa.ui.security.StorageScreen(navController) }
             composable(Routes.HOME_CUSTOMIZE) { com.sfary.namaa.ui.home.CustomizeDashboardScreen(navController) }
             composable(Routes.REPORTS) { com.sfary.namaa.ui.reports.ReportsScreen(navController) }
             composable(Routes.REVIEWS) { com.sfary.namaa.ui.reports.ReviewsScreen(navController) }

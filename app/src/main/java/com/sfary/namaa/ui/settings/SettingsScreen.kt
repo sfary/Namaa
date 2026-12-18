@@ -15,6 +15,11 @@ import androidx.compose.material.icons.filled.Numbers
 import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.Payments
 import androidx.compose.material.icons.filled.PrivacyTip
+import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.Backup
+import androidx.compose.material.icons.filled.Restore
+import androidx.compose.material.icons.filled.IosShare
+import androidx.compose.material.icons.filled.Storage
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -83,6 +88,16 @@ fun SettingsScreen(nav: NavController) {
 
             SectionHeader(stringResource(R.string.settings_data_section))
             SectionCard(Modifier.padding(horizontal = Spacing.lg)) {
+                SettingsRow(stringResource(R.string.settings_security), icon = Icons.Filled.Lock, onClick = { nav.navigate(Routes.SECURITY) })
+                ThinDivider()
+                SettingsRow(stringResource(R.string.settings_backup), icon = Icons.Filled.Backup, onClick = { nav.navigate(Routes.BACKUP) })
+                ThinDivider()
+                SettingsRow(stringResource(R.string.settings_restore), icon = Icons.Filled.Restore, onClick = { nav.navigate(Routes.RESTORE) })
+                ThinDivider()
+                SettingsRow(stringResource(R.string.settings_export), icon = Icons.Filled.IosShare, onClick = { nav.navigate(Routes.EXPORT) })
+                ThinDivider()
+                SettingsRow(stringResource(R.string.settings_storage), icon = Icons.Filled.Storage, onClick = { nav.navigate(Routes.STORAGE) })
+                ThinDivider()
                 SettingsRow(stringResource(R.string.data_statement_title), icon = Icons.Filled.PrivacyTip, onClick = { nav.navigate(Routes.DATA_STATEMENT) })
             }
 

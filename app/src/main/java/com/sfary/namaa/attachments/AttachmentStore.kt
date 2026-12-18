@@ -33,8 +33,10 @@ class AttachmentStore(private val dir: File, private val wrapper: SecretWrapper,
     }
 
     /** Encrypts [input] into a new file. The plaintext SHA-256 and size are returned for integrity checks. */
-    fun write(input: InputStream): Stored {
-        val name = UUID.randomUUID().toString() + ".bin"
+    fun write(input: InputStream): Stored = writeAs(UUID.randomUUID().toString() + ".bin", input)
+
+    /** Encrypts [input] under a given stored name (used when restoring a backup). */
+    fun writeAs(name: String, input: InputStream): Stored {
         val target = file(name)
         val tmp = File(dir, "$name.tmp")
         val dataKey = ByteArray(32).also(random::nextBytes)

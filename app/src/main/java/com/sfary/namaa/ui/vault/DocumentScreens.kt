@@ -158,6 +158,7 @@ fun DocumentDetailScreen(nav: NavController, id: Long) {
         }
     }) { padding ->
         if (d == null) return@Scaffold
+        com.sfary.namaa.ui.security.SensitiveGate(d.isSensitive) {
         Column(Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(Spacing.lg), verticalArrangement = Arrangement.spacedBy(Spacing.md)) {
             SectionCard {
                 LabeledValue(stringResource(R.string.doc_category), documentCategoryLabel(d.category, d.customCategory))
@@ -170,6 +171,7 @@ fun DocumentDetailScreen(nav: NavController, id: Long) {
             }
             AttachmentsSection(OwnerType.DOCUMENT, id)
             LinksSection(OwnerType.DOCUMENT, id, onOpen = { nav.navigate(Routes.open(it.type, it.id)) })
+        }
         }
     }
 }

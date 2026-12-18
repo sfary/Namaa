@@ -4,6 +4,7 @@ import android.app.Application
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ProcessLifecycleOwner
+import kotlinx.coroutines.launch
 
 open class NamaaApp : Application() {
     lateinit var container: AppContainer
@@ -22,6 +23,11 @@ open class NamaaApp : Application() {
         ProcessLifecycleOwner.get().lifecycle.addObserver(object : DefaultLifecycleObserver {
             override fun onStart(owner: LifecycleOwner) {
                 container.attachmentRepository.clearOpenCache()
+                container.appScope.launch { container.appLock.onForeground() }
+            }
+
+            override fun onStop(owner: LifecycleOwner) {
+                container.appLock.onBackground()
             }
         })
     }
