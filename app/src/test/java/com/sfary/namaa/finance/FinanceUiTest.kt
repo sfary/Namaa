@@ -6,6 +6,7 @@ import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
 import androidx.navigation.NavHostController
@@ -70,7 +71,7 @@ class FinanceUiTest {
         rule.onNodeWithTag("tx_amount").performTextReplacement("1.2345") // KWD allows 3 decimals
         rule.onNodeWithTag("save_tx").performClick()
         idle()
-        rule.onNodeWithTag("tx_error").assertIsDisplayed()
+        rule.onNodeWithTag("tx_error").performScrollTo().assertIsDisplayed()
         assertEquals(0, runBlocking { container.financeRepository.observeTransactions().first() }.size)
     }
 }

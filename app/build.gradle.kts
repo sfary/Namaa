@@ -82,8 +82,10 @@ android {
 
     sourceSets {
         // Exported Room schemas are used by migration tests.
-        getByName("androidTest").assets.srcDir("$projectDir/schemas")
-        getByName("test").assets.srcDir("$projectDir/schemas")
+        getByName("androidTest").assets.directories.add("$projectDir/schemas")
+        // Robolectric reads assets of the app under test; AGP does not merge test-only assets, so
+        // the schemas are also packaged into debug builds (never into release).
+        getByName("debug").assets.directories.add("$projectDir/schemas")
     }
 
     packaging {
