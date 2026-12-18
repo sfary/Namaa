@@ -24,6 +24,7 @@ namaa/
 Requirements: JDK 17+ (21 used), Android SDK with platform `android-37.2` and build-tools 37.
 
 ```bash
+git clone https://github.com/sfary/Namaa.git namaa
 cd namaa
 ./gradlew :core:domain:test :app:testDebugUnitTest   # unit + Robolectric tests
 ./gradlew :app:assembleDebug                          # debug APK

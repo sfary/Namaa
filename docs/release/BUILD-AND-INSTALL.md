@@ -18,6 +18,7 @@ With a computer: `adb install namaa-1.0.0-release.apk`.
 
 ## Build from source
 ```bash
+git clone https://github.com/sfary/Namaa.git namaa
 cd namaa
 ./gradlew :app:assembleRelease          # app/build/outputs/apk/release/app-release.apk
 ./gradlew :app:bundleRelease            # app/build/outputs/bundle/release/app-release.aab
@@ -29,10 +30,10 @@ The repository contains **no private keys**. Create one once and keep it safe (l
 ```bash
 keytool -genkeypair -v -keystore namaa.jks -alias namaa -keyalg RSA -keysize 4096 -validity 10000
 ```
-Then create `namaa/release-signing.properties` (ignored by git) as described in the README and rebuild.
+Then create `release-signing.properties` in the project root (ignored by git) as described in the README and rebuild.
 For Google Play, upload the **AAB** and enrol in Play App Signing.
 
 ## Continuous integration
-`.github/workflows/namaa-android.yml` runs on every push that touches `namaa/`:
+`.github/workflows/namaa-android.yml` runs on every push (changes that only touch the privacy-policy website in `site/` are skipped):
 domain tests → Robolectric/unit tests → lint → debug/release APK + AAB → instrumented tests on an API 34 emulator
 → release APK installed and launched on the emulator (smoke test). Every test case and the totals are printed in the job log.

@@ -18,7 +18,7 @@ The Namaa project lives in `namaa/` at the root of this repository, separate fro
 | 9 | Integration, regression, large-dataset performance, release build (R8) | AT-020, full suite green |
 | 10 | Release APK/AAB, docs (user guides AR/EN, DB doc, test report, release notes) | Deliverables present |
 
-Each phase ends with `namaa/docs/phase-N/PHASE-N-REPORT.md` containing the required completion report and raw test output.
+Each phase ends with `docs/phase-N/PHASE-N-REPORT.md` containing the required completion report and raw test output.
 
 ## Test strategy
 | Level | Tooling | Runs where |
