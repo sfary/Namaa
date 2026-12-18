@@ -13,6 +13,9 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.sfary.namaa.MainActivity
 import com.sfary.namaa.data.repo.NoteQuery
 import com.sfary.namaa.testing.TestNamaaApp
+import com.sfary.namaa.testing.waitForTag
+import com.sfary.namaa.testing.waitForText
+import com.sfary.namaa.testing.waitGone
 import com.sfary.namaa.ui.navigation.NamaaRoot
 import com.sfary.namaa.ui.navigation.Routes
 import com.sfary.namaa.ui.theme.NamaaTheme
@@ -63,22 +66,25 @@ class NotesUiTest {
             container.notesRepository.create("Groceries", "milk")
         }
         start(Routes.NOTES)
+        rule.waitForText("Car plan")
         rule.onNodeWithText("Car plan").assertIsDisplayed()
         rule.onNodeWithText("Groceries").assertIsDisplayed()
         rule.onNodeWithTag("notes_search_toggle").performClick()
         rule.onNodeWithTag("notes_search").performTextInput("milk")
         rule.mainClock.advanceTimeBy(500)
         shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(1))
-        rule.waitUntil(5000) { rule.onAllNodes(androidx.compose.ui.test.hasText("Car plan")).fetchSemanticsNodes().isEmpty() }
+        rule.waitGone("Car plan")
         rule.onNodeWithText("Groceries").performClick()
-        rule.waitForIdle()
+        rule.waitForTag("note_menu")
         rule.onNodeWithTag("note_menu").assertIsDisplayed()
     }
 
     @Test fun moveToTrashFromEditor() {
         val id = runBlocking { container.notesRepository.create("Old idea", "x") }
         start(Routes.noteEditor(id))
+        rule.waitForTag("note_menu")
         rule.onNodeWithTag("note_menu").performClick()
+        rule.waitForTag("menu_trash")
         rule.onNodeWithTag("menu_trash").performClick()
         rule.waitUntil(5000) { notes().isEmpty() }
         assertEquals(true, runBlocking { container.notesRepository.get(id)!!.deletedAt != null })

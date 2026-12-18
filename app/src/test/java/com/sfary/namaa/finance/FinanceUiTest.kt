@@ -16,6 +16,8 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.sfary.namaa.data.db.entity.AccountEntity
 import com.sfary.namaa.data.db.entity.AccountType
 import com.sfary.namaa.testing.TestNamaaApp
+import com.sfary.namaa.testing.waitForTag
+import com.sfary.namaa.testing.waitForText
 import com.sfary.namaa.ui.navigation.NamaaRoot
 import com.sfary.namaa.ui.navigation.Routes
 import com.sfary.namaa.ui.theme.NamaaTheme
@@ -47,19 +49,21 @@ class FinanceUiTest {
 
     @Test fun emptyStateOffersFirstAccount() {
         start(Routes.FINANCE)
+        rule.waitForTag("add_first_account")
         rule.onNodeWithTag("add_first_account").assertIsDisplayed()
     }
 
     @Test fun recordExpenseUpdatesBalance() {
         val id = runBlocking { container.financeRepository.saveAccount(AccountEntity(name = "Wallet", type = AccountType.CASH, currency = "USD", openingBalanceMinor = 50_000, createdAt = 0, updatedAt = 0)) }
         start(Routes.transactionEditor(0, com.sfary.namaa.data.db.entity.TxType.EXPENSE, id))
-        idle()
+        rule.waitForTag("tx_amount")
         rule.onNodeWithTag("tx_amount").performTextInput("12.75")
         rule.onNodeWithTag("save_tx").performClick()
         idle()
         rule.waitUntil(5000) { runBlocking { container.financeRepository.accounts().single().balance } == 48_725L }
         rule.runOnIdle { nav.navigate(Routes.accountDetail(id)) }
         idle()
+        rule.waitForText("487.25 USD")
         rule.onNodeWithTag("account_balance").assertIsDisplayed()
         rule.onNodeWithText("487.25 USD").assertIsDisplayed()
     }
@@ -67,10 +71,11 @@ class FinanceUiTest {
     @Test fun invalidAmountShowsErrorAndSavesNothing() {
         val id = runBlocking { container.financeRepository.saveAccount(AccountEntity(name = "Wallet", type = AccountType.CASH, currency = "KWD", createdAt = 0, updatedAt = 0)) }
         start(Routes.transactionEditor(0, com.sfary.namaa.data.db.entity.TxType.EXPENSE, id))
-        idle()
+        rule.waitForTag("tx_amount")
         rule.onNodeWithTag("tx_amount").performTextReplacement("1.2345") // KWD allows 3 decimals
         rule.onNodeWithTag("save_tx").performClick()
         idle()
+        rule.waitForTag("tx_error")
         rule.onNodeWithTag("tx_error").performScrollTo().assertIsDisplayed()
         assertEquals(0, runBlocking { container.financeRepository.observeTransactions().first() }.size)
     }

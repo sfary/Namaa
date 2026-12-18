@@ -39,7 +39,7 @@ class LinkRepository(private val dbProvider: () -> NamaaDatabase, private val ti
 
 /** Which record types can be link targets, and how to find their titles. Extended as modules are added. */
 object LinkTargets {
-    val supported: List<OwnerType> = listOf(OwnerType.NOTE, OwnerType.GOAL, OwnerType.TASK, OwnerType.HABIT, OwnerType.DEBT)
+    val supported: List<OwnerType> = listOf(OwnerType.NOTE, OwnerType.GOAL, OwnerType.TASK, OwnerType.PROJECT, OwnerType.DOCUMENT, OwnerType.ASSET, OwnerType.EVENT, OwnerType.HABIT, OwnerType.DEBT)
 
     suspend fun title(db: NamaaDatabase, type: OwnerType, id: Long): String? = when (type) {
         OwnerType.NOTE -> db.noteDao().get(id)?.takeIf { it.deletedAt == null }?.let { it.title.ifBlank { "#${it.id}" } }
@@ -48,6 +48,10 @@ object LinkTargets {
         OwnerType.HABIT -> db.planningDao().habit(id)?.title
         OwnerType.DEBT -> db.financeDao().debt(id)?.let { it.counterparty + if (it.title.isNotBlank()) " · " + it.title else "" }
         OwnerType.TRANSACTION -> db.financeDao().transaction(id)?.let { it.description.ifBlank { it.date.toString() } }
+        OwnerType.PROJECT -> db.vaultDao().project(id)?.name
+        OwnerType.DOCUMENT -> db.vaultDao().document(id)?.title
+        OwnerType.ASSET -> db.vaultDao().asset(id)?.name
+        OwnerType.EVENT -> db.calendarDao().event(id)?.title
         else -> null
     }
 
@@ -58,6 +62,10 @@ object LinkTargets {
             OwnerType.TASK -> dao.tasks(q)
             OwnerType.HABIT -> dao.habits(q)
             OwnerType.DEBT -> dao.debts(q)
+            OwnerType.PROJECT -> dao.projects(q)
+            OwnerType.DOCUMENT -> dao.documents(q)
+            OwnerType.ASSET -> dao.assets(q)
+            OwnerType.EVENT -> dao.events(q)
             else -> emptyList()
         }.map { LinkedItem(type, it.id, it.title.ifBlank { "#${it.id}" }) }
     }

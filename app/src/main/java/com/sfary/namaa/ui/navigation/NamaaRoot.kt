@@ -24,6 +24,7 @@ import com.sfary.namaa.ui.finance.*
 import com.sfary.namaa.ui.planner.*
 import com.sfary.namaa.ui.goals.*
 import com.sfary.namaa.ui.calendar.*
+import com.sfary.namaa.ui.vault.*
 import com.sfary.namaa.ui.settings.NotificationSettingsScreen
 import com.sfary.namaa.data.db.entity.TxType
 import androidx.navigation.NavType
@@ -112,6 +113,18 @@ fun NamaaRoot(navController: NavHostController = rememberNavController(), deepLi
             }
             composable(Routes.REMINDER_EDITOR) { e -> ReminderEditorScreen(navController, e.longArg("id")) }
             composable(Routes.NOTIFICATION_SETTINGS) { NotificationSettingsScreen(navController) }
+            composable(Routes.PROJECTS) { ProjectsScreen(navController) }
+            composable(Routes.PROJECT_DETAIL) { e -> ProjectDetailScreen(navController, e.longArg("id")) }
+            composable(Routes.PROJECT_EDITOR) { e -> ProjectEditorScreen(navController, e.longArg("id")) }
+            composable(Routes.DOCUMENTS) { DocumentsScreen(navController) }
+            composable(Routes.DOCUMENT_DETAIL) { e -> DocumentDetailScreen(navController, e.longArg("id")) }
+            composable(Routes.DOCUMENT_EDITOR, arguments = listOf("project", "asset").map { n -> navArgument(n) { type = NavType.StringType; defaultValue = "0" } }) { e ->
+                fun opt(n: String) = e.arguments?.getString(n)?.toLongOrNull()?.takeIf { it != 0L }
+                DocumentEditorScreen(navController, e.longArg("id"), opt("project"), opt("asset"))
+            }
+            composable(Routes.ASSETS) { AssetsScreen(navController) }
+            composable(Routes.ASSET_DETAIL) { e -> AssetDetailScreen(navController, e.longArg("id")) }
+            composable(Routes.ASSET_EDITOR) { e -> AssetEditorScreen(navController, e.longArg("id")) }
             composable(Routes.MORE) { MoreScreen(navController) }
             composable(Routes.SETTINGS) { SettingsScreen(navController) }
             composable(Routes.ABOUT) { AboutScreen(onBack = { navController.popBackStack() }) }

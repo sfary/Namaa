@@ -16,6 +16,7 @@ import com.sfary.namaa.data.db.dao.MetaDao
 import com.sfary.namaa.data.db.dao.NoteDao
 import com.sfary.namaa.data.db.dao.PlanningDao
 import com.sfary.namaa.data.db.dao.RelationsDao
+import com.sfary.namaa.data.db.dao.VaultDao
 import com.sfary.namaa.data.db.dao.LinkSearchDao
 import com.sfary.namaa.data.db.entity.AccountEntity
 import com.sfary.namaa.data.db.entity.ActivityEntity
@@ -74,6 +75,7 @@ abstract class NamaaDatabase : RoomDatabase() {
     abstract fun planningDao(): PlanningDao
     abstract fun linkSearchDao(): LinkSearchDao
     abstract fun calendarDao(): CalendarDao
+    abstract fun vaultDao(): VaultDao
 
     companion object {
         const val SCHEMA_VERSION = 2

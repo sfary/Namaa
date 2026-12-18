@@ -68,6 +68,7 @@ open class AppContainer(val context: Context) {
     val financeRepository: FinanceRepository by lazy { FinanceRepository(dbProvider, attachmentRepository, linkRepository, time, onChanged = ::onDataChanged) }
     val planningRepository by lazy { com.sfary.namaa.data.repo.PlanningRepository(dbProvider, linkRepository, attachmentRepository, time, onChanged = ::onDataChanged) }
     val calendarRepository by lazy { com.sfary.namaa.data.repo.CalendarRepository(dbProvider, linkRepository, time, onChanged = ::onDataChanged) }
+    val vaultRepository by lazy { com.sfary.namaa.data.repo.VaultRepository(dbProvider, financeRepository, attachmentRepository, linkRepository, time, onChanged = ::onDataChanged) }
     val alarmScheduler by lazy { com.sfary.namaa.reminders.AlarmScheduler(context, dbProvider) }
     val reminderSync by lazy {
         com.sfary.namaa.reminders.ReminderSync(com.sfary.namaa.reminders.ReminderPlanner(context, dbProvider), alarmScheduler, settingsRepository, time, appScope)

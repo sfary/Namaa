@@ -82,6 +82,11 @@ object Routes {
     const val DOCUMENT_EDITOR = "document/edit/{id}?project={project}&asset={asset}"
     fun documentDetail(id: Long) = "document/$id"
     fun documentEditor(id: Long, projectId: Long? = null, assetId: Long? = null) = "document/edit/$id?project=${projectId ?: 0}&asset=${assetId ?: 0}"
+    const val PROJECTS = "projects"
+    const val PROJECT_DETAIL = "project/{id}"
+    const val PROJECT_EDITOR = "project/edit/{id}"
+    fun projectDetail(id: Long) = "project/$id"
+    fun projectEditor(id: Long) = "project/edit/$id"
     const val ASSETS = "assets"
     const val ASSET_DETAIL = "asset/{id}"
     const val ASSET_EDITOR = "asset/edit/{id}"
@@ -98,6 +103,7 @@ object Routes {
             Regex("finance/debt/\\d+") to { p: String -> p },
             Regex("document/\\d+") to { p: String -> p },
             Regex("asset/\\d+") to { p: String -> p },
+            Regex("project/\\d+") to { p: String -> p },
             Regex("finance/(recurring|budgets)") to { p: String -> p },
             Regex("(calendar|settings/notifications|home|planner|finance)") to { p: String -> p },
         )
@@ -114,9 +120,9 @@ object Routes {
         OwnerType.TASK -> taskEditor(id)
         OwnerType.HABIT -> habitDetail(id)
         OwnerType.EVENT -> eventEditor(id, null)
+        OwnerType.PROJECT -> projectDetail(id)
         OwnerType.DOCUMENT -> documentDetail(id)
         OwnerType.ASSET, OwnerType.MAINTENANCE -> assetDetail(id)
-        else -> HOME
     }
 }
 
@@ -135,8 +141,8 @@ enum class TopDestination(val route: String, @param:StringRes val label: Int, va
 enum class Module(@param:StringRes val title: Int, val icon: ImageVector, val phase: Int, val route: String?) {
     NOTES(R.string.module_notes, Icons.AutoMirrored.Filled.Notes, 2, Routes.NOTES),
     GOALS(R.string.module_goals, Icons.Filled.Flag, 4, Routes.GOALS),
-    PROJECTS(R.string.module_projects, Icons.Filled.Work, 6, null),
-    DOCUMENTS(R.string.module_documents, Icons.Filled.Folder, 6, null),
-    ASSETS(R.string.module_assets, Icons.Filled.Inventory2, 6, null),
+    PROJECTS(R.string.module_projects, Icons.Filled.Work, 6, Routes.PROJECTS),
+    DOCUMENTS(R.string.module_documents, Icons.Filled.Folder, 6, Routes.DOCUMENTS),
+    ASSETS(R.string.module_assets, Icons.Filled.Inventory2, 6, Routes.ASSETS),
     REPORTS(R.string.module_reports, Icons.Filled.Assessment, 7, null),
 }
