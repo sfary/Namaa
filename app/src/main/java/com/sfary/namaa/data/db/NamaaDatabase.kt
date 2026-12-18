@@ -7,7 +7,11 @@ import androidx.room.RoomDatabase
 import androidx.room.TypeConverters
 import androidx.sqlite.db.SupportSQLiteDatabase
 import androidx.sqlite.db.SupportSQLiteOpenHelper
+import com.sfary.namaa.data.db.dao.ActivityDao
+import com.sfary.namaa.data.db.dao.AttachmentDao
+import com.sfary.namaa.data.db.dao.LinkDao
 import com.sfary.namaa.data.db.dao.MetaDao
+import com.sfary.namaa.data.db.dao.NoteDao
 import com.sfary.namaa.data.db.entity.AccountEntity
 import com.sfary.namaa.data.db.entity.ActivityEntity
 import com.sfary.namaa.data.db.entity.AssetEntity
@@ -56,6 +60,10 @@ import com.sfary.namaa.data.db.entity.TransactionEntity
 @TypeConverters(Converters::class)
 abstract class NamaaDatabase : RoomDatabase() {
     abstract fun metaDao(): MetaDao
+    abstract fun noteDao(): NoteDao
+    abstract fun attachmentDao(): AttachmentDao
+    abstract fun linkDao(): LinkDao
+    abstract fun activityDao(): ActivityDao
 
     companion object {
         const val SCHEMA_VERSION = 1

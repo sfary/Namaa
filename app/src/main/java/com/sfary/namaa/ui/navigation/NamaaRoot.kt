@@ -21,6 +21,10 @@ import com.sfary.namaa.data.settings.enumOrNull
 import com.sfary.namaa.ui.about.AboutScreen
 import com.sfary.namaa.ui.home.HomeScreen
 import com.sfary.namaa.ui.more.MoreScreen
+import com.sfary.namaa.ui.notes.NoteEditorScreen
+import com.sfary.namaa.ui.notes.NotesScreen
+import com.sfary.namaa.ui.notes.OrganizeScreen
+import androidx.navigation.NavBackStackEntry
 import com.sfary.namaa.ui.more.PendingModuleScreen
 import com.sfary.namaa.ui.settings.DataStatementScreen
 import com.sfary.namaa.ui.settings.SettingsScreen
@@ -57,6 +61,9 @@ fun NamaaRoot(navController: NavHostController = rememberNavController()) {
             composable(Routes.SETTINGS) { SettingsScreen(navController) }
             composable(Routes.ABOUT) { AboutScreen(onBack = { navController.popBackStack() }) }
             composable(Routes.DATA_STATEMENT) { DataStatementScreen(onBack = { navController.popBackStack() }) }
+            composable(Routes.NOTES) { NotesScreen(navController) }
+            composable(Routes.NOTES_ORGANIZE) { OrganizeScreen(navController) }
+            composable(Routes.NOTE_EDITOR) { entry -> NoteEditorScreen(navController, entry.longArg("id")) }
             composable(Routes.PENDING) { entry ->
                 val module = enumOrNull<Module>(entry.arguments?.getString("module")) ?: Module.NOTES
                 PendingModuleScreen(module.title, module.phase, onBack = { navController.popBackStack() })
@@ -72,3 +79,5 @@ fun NavHostController.navigateTopLevel(route: String) {
         restoreState = true
     }
 }
+
+fun NavBackStackEntry.longArg(name: String): Long = arguments?.getString(name)?.toLongOrNull() ?: 0L
