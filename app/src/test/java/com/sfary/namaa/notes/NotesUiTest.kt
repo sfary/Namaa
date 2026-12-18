@@ -23,6 +23,9 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
+import org.robolectric.Shadows.shadowOf
+import android.os.Looper
+import java.time.Duration
 
 /** AT-003 through the UI, including automatic saving without pressing any save button. */
 @RunWith(AndroidJUnit4::class)
@@ -46,6 +49,8 @@ class NotesUiTest {
         rule.onNodeWithTag("note_title").performTextInput("Meeting notes")
         rule.onNodeWithTag("note_body").performTextInput("Discuss the **budget**")
         rule.mainClock.advanceTimeBy(1000)
+        // The 400 ms autosave debounce runs on the main looper, whose clock Robolectric only moves on request.
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(2))
         rule.waitUntil(5000) { notes().size == 1 }
         val saved = runBlocking { container.notesRepository.get(notes().single().id)!! }
         assertEquals("Meeting notes", saved.title)
@@ -63,6 +68,7 @@ class NotesUiTest {
         rule.onNodeWithTag("notes_search_toggle").performClick()
         rule.onNodeWithTag("notes_search").performTextInput("milk")
         rule.mainClock.advanceTimeBy(500)
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(1))
         rule.waitUntil(5000) { rule.onAllNodes(androidx.compose.ui.test.hasText("Car plan")).fetchSemanticsNodes().isEmpty() }
         rule.onNodeWithText("Groceries").performClick()
         rule.waitForIdle()

@@ -122,7 +122,7 @@ class NotesRepositoryTest {
 
     @Test fun ftsQueryBuilder() {
         assertNull(NotesRepository.ftsQuery("   "))
-        assertEquals("\"car\"* \"plan\"*", NotesRepository.ftsQuery(" car, plan! "))
-        assertEquals("\"سيارة\"*", NotesRepository.ftsQuery("سيارة؟"))
+        assertEquals("\"car*\" \"plan*\"", NotesRepository.ftsQuery(" car, plan! "))
+        assertEquals("\"سيارة*\"", NotesRepository.ftsQuery("سيارة؟"))
     }
 }

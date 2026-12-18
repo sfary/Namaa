@@ -134,12 +134,13 @@ class NotesRepository(
     companion object {
         /**
          * Turns free text into a safe FTS4 query: every word must match as a prefix
-         * ("bud rep" → `"bud"* "rep"*`). Returns null for blank input.
+         * ("bud rep" → `"bud*" "rep*"`; in FTS4 the prefix star goes inside the quotes).
+         * Returns null for blank input.
          */
         fun ftsQuery(input: String): String? {
             val tokens = input.split(Regex("[\\s\\p{Punct}،؛؟]+")).map { it.replace("\"", "") }.filter { it.isNotBlank() }
             if (tokens.isEmpty()) return null
-            return tokens.take(8).joinToString(" ") { "\"$it\"*" }
+            return tokens.take(8).joinToString(" ") { "\"$it*\"" }
         }
     }
 }
