@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fixed product identity for version 1.0.0 (not translated). -->
+<resources>
+    <string name="identity_developer" translatable="false">Mohammed Ali Hamad</string>
+    <string name="identity_company" translatable="false">Sfary Technology</string>
+    <string name="identity_first_release" translatable="false">2026</string>
+</resources>

@@ -1,0 +1,54 @@
+package com.sfary.namaa
+
+import android.os.Bundle
+import android.view.WindowManager
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AppCompatActivity
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.sfary.namaa.core.Formatters
+import com.sfary.namaa.data.settings.AppSettings
+import com.sfary.namaa.ui.LocalFormatters
+import com.sfary.namaa.ui.LocalSettings
+import com.sfary.namaa.ui.navigation.NamaaRoot
+import com.sfary.namaa.ui.theme.NamaaTheme
+import java.util.Currency
+import java.util.Locale
+
+class MainActivity : AppCompatActivity() {
+
+    private val container get() = (application as NamaaApp).container
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        setContent {
+            val settings by container.settingsRepository.settings.collectAsStateWithLifecycle(initialValue = null)
+            val s = settings ?: return@setContent
+            LaunchedEffect(Unit) { initializeDefaults(s) }
+            LaunchedEffect(s.secureScreen) {
+                if (s.secureScreen) window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+                else window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
+            }
+            val locale = LocalConfiguration.current.locales[0]
+            val formatters = remember(locale, s.digits, s.dateFormat) { Formatters(locale, s) }
+            NamaaTheme(mode = s.theme) {
+                CompositionLocalProvider(LocalFormatters provides formatters, LocalSettings provides s) {
+                    NamaaRoot()
+                }
+            }
+        }
+    }
+
+    /** On first launch, pick the primary currency from the device region (user can change it). */
+    private suspend fun initializeDefaults(s: AppSettings) {
+        if (s.currencyInitialized) return
+        val code = runCatching { Currency.getInstance(Locale.getDefault()).currencyCode }.getOrNull() ?: "USD"
+        container.settingsRepository.update { it.copy(primaryCurrency = code, currencyInitialized = true) }
+    }
+}

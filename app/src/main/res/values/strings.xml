@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Namaa</string>
+    <string name="app_name_full" translatable="false">NAMAA | نماء</string>
+    <string name="app_name_en" translatable="false">NAMAA</string>
+    <string name="app_name_ar" translatable="false">نماء</string>
+    <string name="app_subtitle">Personal Life Center</string>
+    <string name="app_tagline">Organize Your Life. Manage Your Future.</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_finance">Finance</string>
+    <string name="nav_planner">Planner</string>
+    <string name="nav_calendar">Calendar</string>
+    <string name="nav_more">More</string>
+    <string name="module_notes">Notes &amp; Knowledge</string>
+    <string name="module_goals">Goals</string>
+    <string name="module_projects">Projects</string>
+    <string name="module_documents">Document Vault</string>
+    <string name="module_assets">Assets &amp; Maintenance</string>
+    <string name="module_reports">Reports &amp; Review</string>
+    <string name="module_settings">Settings</string>
+    <string name="module_about">About Namaa</string>
+    <string name="module_pending_title">Not available yet</string>
+    <string name="module_pending_body">This module is being built in development phase %1$d. Nothing is shown here until it works with your real data.</string>
+
+    <!-- Common actions -->
+    <string name="action_save">Save</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_add">Add</string>
+    <string name="action_back">Back</string>
+    <string name="action_close">Close</string>
+    <string name="action_ok">OK</string>
+    <string name="action_done">Done</string>
+    <string name="action_search">Search</string>
+    <string name="action_clear">Clear</string>
+    <string name="action_more_options">More options</string>
+    <string name="action_confirm">Confirm</string>
+    <string name="action_restore">Restore</string>
+    <string name="action_open">Open</string>
+    <string name="action_share">Share</string>
+    <string name="action_select">Select</string>
+    <string name="none">None</string>
+    <string name="not_set">Not set</string>
+    <string name="error_generic">Something went wrong. Your data was not changed.</string>
+    <string name="error_required">This field is required</string>
+    <string name="saved">Saved</string>
+    <string name="deleted">Deleted</string>
+    <string name="confirm_delete_title">Delete?</string>
+    <string name="confirm_delete_body">This cannot be undone.</string>
+
+    <!-- Settings -->
+    <string name="settings_general">General</string>
+    <string name="settings_language">Language</string>
+    <string name="settings_language_system">System default</string>
+    <string name="settings_language_ar">العربية (Arabic)</string>
+    <string name="settings_language_en">English</string>
+    <string name="settings_theme">Theme</string>
+    <string name="settings_theme_system">Follow system</string>
+    <string name="settings_theme_light">Light</string>
+    <string name="settings_theme_dark">Dark</string>
+    <string name="settings_currency">Primary currency</string>
+    <string name="settings_date_format">Date format</string>
+    <string name="settings_date_format_system">Language default</string>
+    <string name="settings_digits">Digits</string>
+    <string name="settings_digits_default">Language default</string>
+    <string name="settings_digits_western">Western (0123456789)</string>
+    <string name="settings_digits_arabic">Arabic-Indic (٠١٢٣٤٥٦٧٨٩)</string>
+    <string name="settings_week_start">First day of week</string>
+    <string name="settings_data_section">Data &amp; privacy</string>
+    <string name="settings_data_storage">Data &amp; storage</string>
+    <string name="settings_about_section">About</string>
+    <string name="settings_search_currency">Search currency</string>
+
+    <!-- Data ownership statement -->
+    <string name="data_statement_title">Where your data lives</string>
+    <string name="data_statement_body">All of your information is stored only on this device, inside Namaa\'s private, encrypted storage. Namaa has no internet permission, no account and no cloud service, and Android cloud backup is turned off for Namaa.\n\nUninstalling Namaa, or using \"Clear storage\" in Android settings, permanently deletes all data, including attachments and encryption keys. Nobody can recover it.\n\nThe only way to keep your data is an encrypted backup file that you create in Settings → Backup and store somewhere safe. Remember its password: it cannot be recovered.</string>
+
+    <!-- About -->
+    <string name="about_version">Version</string>
+    <string name="about_build">Build number</string>
+    <string name="about_first_release">First release</string>
+    <string name="about_developer">Developed by</string>
+    <string name="about_company">Company</string>
+    <string name="about_description">Namaa brings your notes, money, goals, tasks, calendar, projects, documents and assets together in one private place on your phone. It works completely offline and keeps every piece of your information on your device.</string>
+    <string name="about_privacy_policy">Privacy policy</string>
+    <string name="about_privacy_policy_unavailable">Not available yet</string>
+    <string name="about_copyright">© %1$s Sfary Technology. All rights reserved.</string>
+    <string name="about_offline_badge">Offline · Private · No AI in this version</string>
+
+    <string name="day_saturday">Saturday</string>
+    <string name="day_sunday">Sunday</string>
+    <string name="day_monday">Monday</string>
+</resources>
