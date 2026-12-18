@@ -1,6 +1,7 @@
 name: privacy-policy-site
 
 # Publishes the privacy policy (built from the app's strings_privacy.xml, English and Arabic) to GitHub Pages.
+# GitHub Pages serves the gh-pages branch; this workflow regenerates that branch whenever the policy text changes.
 on:
   push:
     branches: [ main ]
@@ -12,36 +13,27 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write
 
 concurrency:
   group: pages
   cancel-in-progress: false
 
 jobs:
-  build:
+  publish:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - name: Build the privacy policy page
         run: python3 scripts/build_privacy_site.py _site
-      - uses: actions/configure-pages@v5
-        with:
-          enablement: true
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: _site
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
-      - name: Published address
-        run: echo "Privacy policy published at ${{ steps.deployment.outputs.page_url }}privacy-policy/"
+      - name: Publish to the gh-pages branch
+        working-directory: _site
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git init -q -b gh-pages
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Publish privacy policy from ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages
+          echo "Published: https://sfary.github.io/Namaa/privacy-policy/"

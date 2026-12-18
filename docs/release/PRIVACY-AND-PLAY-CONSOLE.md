@@ -9,7 +9,7 @@
 | Public web page | https://sfary.github.io/Namaa/privacy-policy/ (English and Arabic on one page) |
 
 The web page is generated from the same strings by `scripts/build_privacy_site.py` and published by
-`.github/workflows/pages.yml` whenever the text changes, so the app and the web page cannot drift apart.
+`.github/workflows/pages.yml` (to the `gh-pages` branch, which GitHub Pages serves) whenever the text changes, so the app and the web page cannot drift apart.
 The Android CI also runs the generator and fails if the two languages do not have the same sections.
 
 To change the policy: edit both `strings_privacy.xml` files, update `privacy_last_updated` in both, and push to `main`.
