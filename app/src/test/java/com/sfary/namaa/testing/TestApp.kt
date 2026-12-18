@@ -27,6 +27,17 @@ class FakeSecretWrapper : SecretWrapper {
 }
 
 class TestAppContainer(context: Context) : AppContainer(context) {
+    /**
+     * The production DataStore is a process-wide singleton; Robolectric runs many tests (each with a
+     * fresh app and sandbox) in one JVM, so each test container gets its own settings file.
+     */
+    override val settingsRepository: com.sfary.namaa.data.settings.SettingsRepository by lazy {
+        com.sfary.namaa.data.settings.SettingsRepository(
+            androidx.datastore.preferences.core.PreferenceDataStoreFactory.create(
+                scope = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.IO + kotlinx.coroutines.SupervisorJob()),
+            ) { java.io.File(context.filesDir, "settings-${System.nanoTime()}.preferences_pb") },
+        )
+    }
     override val secretWrapper: SecretWrapper = FakeSecretWrapper()
     override fun openDatabase(): NamaaDatabase = NamaaDatabase.build(context, openHelperFactory = null, name = NamaaDatabase.FILE_NAME)
     override val databaseExporter: com.sfary.namaa.backup.DatabaseExporter = com.sfary.namaa.backup.PlainExporter()
