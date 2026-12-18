@@ -34,5 +34,6 @@ class TestAppContainer(context: Context) : AppContainer(context) {
 /** Use with @Config(application = TestNamaaApp::class). */
 class TestNamaaApp : NamaaApp() {
     override fun createContainer(): AppContainer = TestAppContainer(this)
+    override val startReminders: Boolean = false
     val testContainer get() = container
 }

@@ -8,6 +8,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -22,11 +23,15 @@ import java.util.Locale
 
 class MainActivity : AppCompatActivity() {
 
+    /** Deep link from a notification (namaa://…), consumed once by the navigation root. */
+    private var deepLink by androidx.compose.runtime.mutableStateOf<String?>(null)
+
     private val container get() = (application as NamaaApp).container
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        deepLink = intent?.dataString
         setContent {
             val settings by container.settingsRepository.settings.collectAsStateWithLifecycle(initialValue = null)
             val s = settings ?: return@setContent
@@ -39,10 +44,15 @@ class MainActivity : AppCompatActivity() {
             val formatters = remember(locale, s.digits, s.dateFormat) { Formatters(locale, s) }
             NamaaTheme(mode = s.theme) {
                 CompositionLocalProvider(LocalFormatters provides formatters, LocalSettings provides s) {
-                    NamaaRoot()
+                    NamaaRoot(deepLink = deepLink, onDeepLinkHandled = { deepLink = null })
                 }
             }
         }
+    }
+
+    override fun onNewIntent(intent: android.content.Intent) {
+        super.onNewIntent(intent)
+        intent.dataString?.let { deepLink = it }
     }
 
     /** On first launch, pick the primary currency from the device region (user can change it). */

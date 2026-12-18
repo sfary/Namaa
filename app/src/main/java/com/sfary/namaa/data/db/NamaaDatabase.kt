@@ -9,6 +9,7 @@ import androidx.sqlite.db.SupportSQLiteDatabase
 import androidx.sqlite.db.SupportSQLiteOpenHelper
 import com.sfary.namaa.data.db.dao.ActivityDao
 import com.sfary.namaa.data.db.dao.AttachmentDao
+import com.sfary.namaa.data.db.dao.CalendarDao
 import com.sfary.namaa.data.db.dao.FinanceDao
 import com.sfary.namaa.data.db.dao.LinkDao
 import com.sfary.namaa.data.db.dao.MetaDao
@@ -72,6 +73,7 @@ abstract class NamaaDatabase : RoomDatabase() {
     abstract fun relationsDao(): RelationsDao
     abstract fun planningDao(): PlanningDao
     abstract fun linkSearchDao(): LinkSearchDao
+    abstract fun calendarDao(): CalendarDao
 
     companion object {
         const val SCHEMA_VERSION = 2

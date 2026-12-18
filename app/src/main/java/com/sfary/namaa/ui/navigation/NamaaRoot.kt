@@ -23,6 +23,8 @@ import com.sfary.namaa.ui.home.HomeScreen
 import com.sfary.namaa.ui.finance.*
 import com.sfary.namaa.ui.planner.*
 import com.sfary.namaa.ui.goals.*
+import com.sfary.namaa.ui.calendar.*
+import com.sfary.namaa.ui.settings.NotificationSettingsScreen
 import com.sfary.namaa.data.db.entity.TxType
 import androidx.navigation.NavType
 import androidx.navigation.navArgument
@@ -36,10 +38,14 @@ import com.sfary.namaa.ui.settings.DataStatementScreen
 import com.sfary.namaa.ui.settings.SettingsScreen
 
 @Composable
-fun NamaaRoot(navController: NavHostController = rememberNavController()) {
+fun NamaaRoot(navController: NavHostController = rememberNavController(), deepLink: String? = null, onDeepLinkHandled: () -> Unit = {}) {
     val backStack by navController.currentBackStackEntryAsState()
     val currentRoute = backStack?.destination?.route
     val showBottomBar = TopDestination.entries.any { it.route == currentRoute }
+    androidx.compose.runtime.LaunchedEffect(deepLink) {
+        Routes.fromDeepLink(deepLink)?.let { route -> if (route != Routes.HOME) navController.navigate(route) }
+        if (deepLink != null) onDeepLinkHandled()
+    }
 
     Scaffold(
         bottomBar = {
@@ -100,7 +106,12 @@ fun NamaaRoot(navController: NavHostController = rememberNavController()) {
             composable(Routes.GOALS) { GoalsScreen(navController) }
             composable(Routes.GOAL_DETAIL) { e -> GoalDetailScreen(navController, e.longArg("id")) }
             composable(Routes.GOAL_EDITOR) { e -> GoalEditorScreen(navController, e.longArg("id")) }
-            composable(Routes.CALENDAR) { PendingModuleScreen(com.sfary.namaa.R.string.nav_calendar, 5, null) }
+            composable(Routes.CALENDAR) { CalendarScreen(navController) }
+            composable(Routes.EVENT_EDITOR, arguments = listOf(navArgument("date") { type = NavType.StringType; defaultValue = "" })) { e ->
+                EventEditorScreen(navController, e.longArg("id"), e.arguments?.getString("date")?.toLongOrNull()?.let(java.time.LocalDate::ofEpochDay))
+            }
+            composable(Routes.REMINDER_EDITOR) { e -> ReminderEditorScreen(navController, e.longArg("id")) }
+            composable(Routes.NOTIFICATION_SETTINGS) { NotificationSettingsScreen(navController) }
             composable(Routes.MORE) { MoreScreen(navController) }
             composable(Routes.SETTINGS) { SettingsScreen(navController) }
             composable(Routes.ABOUT) { AboutScreen(onBack = { navController.popBackStack() }) }

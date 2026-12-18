@@ -12,6 +12,7 @@ import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Language
 import androidx.compose.material.icons.filled.Numbers
+import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.Payments
 import androidx.compose.material.icons.filled.PrivacyTip
 import androidx.compose.material3.MaterialTheme
@@ -73,6 +74,11 @@ fun SettingsScreen(nav: NavController) {
                 SettingsRow(stringResource(R.string.settings_digits), digitsLabel(s.digits), Icons.Filled.Numbers, onClick = { dialog = SettingDialog.DIGITS })
                 ThinDivider()
                 SettingsRow(stringResource(R.string.settings_week_start), dayLabel(s.weekStart), Icons.Filled.CalendarToday, onClick = { dialog = SettingDialog.WEEK })
+            }
+
+            SectionHeader(stringResource(R.string.settings_notifications))
+            SectionCard(Modifier.padding(horizontal = Spacing.lg)) {
+                SettingsRow(stringResource(R.string.settings_notifications), icon = Icons.Filled.Notifications, onClick = { nav.navigate(Routes.NOTIFICATION_SETTINGS) })
             }
 
             SectionHeader(stringResource(R.string.settings_data_section))

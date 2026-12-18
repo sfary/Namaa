@@ -1,0 +1,135 @@
+package com.sfary.namaa.reminders
+
+import android.content.Context
+import com.sfary.namaa.R
+import com.sfary.namaa.data.db.NamaaDatabase
+import com.sfary.namaa.data.repo.FinanceRepository
+import com.sfary.namaa.data.repo.occurrences
+import com.sfary.namaa.data.repo.rule
+import com.sfary.namaa.data.repo.toPeriod
+import com.sfary.namaa.data.settings.AppSettings
+import com.sfary.namaa.domain.habits.HabitStats
+import com.sfary.namaa.domain.time.DateRange
+import com.sfary.namaa.domain.time.Recurrence
+import java.time.LocalDate
+import java.time.LocalDateTime
+import java.time.LocalTime
+
+/** What a reminder alarm should show. [key] identifies the occurrence and stays stable across re-planning. */
+data class PlannedReminder(
+    val key: String,
+    val at: LocalDateTime,
+    val channel: Channel,
+    val title: String,
+    val text: String,
+    val deepLink: String,
+    /** Id of the task (DONE completes it) or habit (DONE checks in), if the notification offers a Done action. */
+    val doneTaskId: Long? = null,
+    val doneHabitId: Long? = null,
+)
+
+/**
+ * Collects every upcoming reminder (tasks, events, recurring bills and income, debts, document
+ * expiries, maintenance, habits, custom reminders) inside a planning horizon. Times are local
+ * wall-clock times; converting them to instants happens at scheduling time in the current zone.
+ */
+class ReminderPlanner(private val context: Context, private val db: () -> NamaaDatabase) {
+
+    suspend fun plan(now: LocalDateTime, s: AppSettings, horizonDays: Long = HORIZON_DAYS): List<PlannedReminder> {
+        val dao = db().calendarDao()
+        val end = now.plusDays(horizonDays)
+        val today = now.toLocalDate()
+        val range = DateRange(today, end.toLocalDate())
+        val defaultTime = LocalTime.of(s.defaultReminderMinutes / 60, s.defaultReminderMinutes % 60)
+        val out = mutableListOf<PlannedReminder>()
+        val f = com.sfary.namaa.core.Formatters(context.resources.configuration.locales[0], s)
+        fun add(r: PlannedReminder) { if (r.at.isAfter(now) && !r.at.isAfter(end)) out += r }
+
+        if (s.notifyTasks) dao.taskReminders(now, end).forEach { t ->
+            val due = t.dueDate?.let { d -> " · " + f.date(d) + (t.dueTime?.let { m -> " " + f.time(m) } ?: "") } ?: ""
+            add(PlannedReminder("task:${t.id}", t.reminderAt!!, Channel.TASKS, t.title, context.getString(R.string.rem_task_text) + due, "namaa://task/${t.id}", doneTaskId = t.id))
+        }
+
+        if (s.notifyCalendar) {
+            dao.eventsTouching(now.minusDays(1), end.plusDays(1), today.minusDays(1)).forEach { e ->
+                val minutes = e.reminderMinutesBefore ?: return@forEach
+                e.occurrences(DateRange(today.minusDays(1), end.toLocalDate().plusDays(1))).forEach { start ->
+                    val base = if (e.allDay) start.toLocalDate().atTime(defaultTime) else start
+                    val text = if (e.allDay) e.location else f.time(start.toLocalTime()) + if (e.location.isNotBlank()) " · " + e.location else ""
+                    add(PlannedReminder("event:${e.id}:${start.toLocalDate()}", base.minusMinutes(minutes.toLong()), Channel.CALENDAR, e.title, text, "namaa://event/${e.id}"))
+                }
+            }
+            dao.reminders(now.minusDays(1), end).forEach { r ->
+                Recurrence.occurrences(r.triggerAt.toLocalDate(), r.rule(), today, end.toLocalDate(), 200).forEach { d ->
+                    add(PlannedReminder("reminder:${r.id}:$d", d.atTime(r.triggerAt.toLocalTime()), Channel.GENERAL, r.title, r.message, "namaa://calendar"))
+                }
+            }
+        }
+
+        if (s.notifyFinance) {
+            dao.scheduled(end.toLocalDate().plusDays(60)).forEach { sch ->
+                val days = sch.remindDaysBefore ?: return@forEach
+                val rule = FinanceRepository.scheduleRule(sch)
+                val anchor = sch.anchorDate ?: sch.nextDueDate
+                var due: LocalDate? = sch.nextDueDate
+                var n = 0
+                while (due != null && due.minusDays(days.toLong()) <= end.toLocalDate() && n < 60) {
+                    val text = context.getString(if (sch.type.name == "INCOME") R.string.rem_income_text else R.string.rem_bill_text, f.date(due))
+                    add(PlannedReminder("bill:${sch.id}:$due", due.minusDays(days.toLong()).atTime(defaultTime), Channel.FINANCE, sch.title, text, "namaa://finance/recurring"))
+                    due = Recurrence.next(anchor, rule, due); n++
+                }
+            }
+            dao.debtsDue(end.toLocalDate().plusDays(60)).forEach { d ->
+                val days = d.remindDaysBefore ?: return@forEach
+                add(PlannedReminder("debt:${d.id}:${d.dueDate}", d.dueDate!!.minusDays(days.toLong()).atTime(defaultTime), Channel.FINANCE, d.counterparty,
+                    context.getString(R.string.rem_debt_text, f.date(d.dueDate)), "namaa://finance/debt/${d.id}"))
+            }
+        }
+
+        if (s.notifyDocuments) {
+            dao.documentExpiries(today, end.toLocalDate().plusDays(366)).forEach { doc ->
+                val days = (doc.remindDaysBefore ?: s.documentReminderDays).toLong()
+                listOf(days, 0L).distinct().forEach { before ->
+                    add(PlannedReminder("doc:${doc.id}:${doc.date}:$before", doc.date.minusDays(before).atTime(defaultTime), Channel.DOCUMENTS, doc.title,
+                        context.getString(R.string.rem_document_text, f.date(doc.date)), "namaa://document/${doc.id}"))
+                }
+            }
+            dao.maintenanceDue(today, end.toLocalDate().plusDays(30)).forEach { a ->
+                listOf(7L, 0L).forEach { before ->
+                    add(PlannedReminder("maint:${a.id}:${a.date}:$before", a.date.minusDays(before).atTime(defaultTime), Channel.DOCUMENTS, a.title,
+                        context.getString(R.string.rem_maintenance_text, f.date(a.date)), "namaa://asset/${a.id}"))
+                }
+            }
+        }
+
+        if (s.notifyHabits) {
+            val planning = db().planningDao()
+            planning.observeHabitsOnce().forEach { h ->
+                val minutes = h.reminderTime ?: return@forEach
+                val logs = planning.logs(h.id).associate { it.date to it.count }
+                range.dates().filter { !it.isBefore(h.startDate) }.forEach { d ->
+                    // Skip a day when the period's target is already met.
+                    val periodStart = HabitStats.periodStart(d, h.frequency.toPeriod(), s.weekStart)
+                    val done = logs.filterKeys { !it.isBefore(periodStart) && !it.isAfter(d) }.values.sum()
+                    if (done < h.targetPerPeriod) {
+                        add(PlannedReminder("habit:${h.id}:$d", d.atTime(minutes / 60, minutes % 60), Channel.HABITS, h.title,
+                            context.getString(R.string.rem_habit_text), "namaa://habit/${h.id}", doneHabitId = h.id))
+                    }
+                }
+            }
+        }
+
+        // Snoozed reminders survive restarts because they live in the database.
+        dao.activeSnoozes(System.currentTimeMillis()).forEach { sn ->
+            val at = java.time.Instant.ofEpochMilli(sn.untilEpochMs).atZone(java.time.ZoneId.systemDefault()).toLocalDateTime()
+            out += PlannedReminder("snooze:${sn.reminderKey}", at, Channel.GENERAL, sn.title, sn.text, sn.deepLink)
+        }
+        return out.sortedBy { it.at }.take(MAX_ALARMS)
+    }
+
+    companion object {
+        const val HORIZON_DAYS = 14L
+        /** Android limits pending alarms per app; stay far below the limit. */
+        const val MAX_ALARMS = 150
+    }
+}

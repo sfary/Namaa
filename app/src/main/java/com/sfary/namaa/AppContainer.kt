@@ -67,12 +67,18 @@ open class AppContainer(val context: Context) {
     val notesRepository by lazy { NotesRepository(dbProvider, attachmentRepository, linkRepository, time) }
     val financeRepository: FinanceRepository by lazy { FinanceRepository(dbProvider, attachmentRepository, linkRepository, time, onChanged = ::onDataChanged) }
     val planningRepository by lazy { com.sfary.namaa.data.repo.PlanningRepository(dbProvider, linkRepository, attachmentRepository, time, onChanged = ::onDataChanged) }
+    val calendarRepository by lazy { com.sfary.namaa.data.repo.CalendarRepository(dbProvider, linkRepository, time, onChanged = ::onDataChanged) }
+    val alarmScheduler by lazy { com.sfary.namaa.reminders.AlarmScheduler(context, dbProvider) }
+    val reminderSync by lazy {
+        com.sfary.namaa.reminders.ReminderSync(com.sfary.namaa.reminders.ReminderPlanner(context, dbProvider), alarmScheduler, settingsRepository, time, appScope)
+    }
     val budgetAlerts by lazy { BudgetAlerts(context, financeRepository, settingsRepository) }
 
     fun relationOptions() = com.sfary.namaa.data.db.dao.RelationOptions(database.relationsDao())
 
     /** Called after writes that can affect alerts and reminders. */
     open fun onDataChanged() {
+        reminderSync.request()
         appScope.launch { runCatching { budgetAlerts.check(time.today()) } }
     }
 

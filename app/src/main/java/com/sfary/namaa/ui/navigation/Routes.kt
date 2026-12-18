@@ -72,6 +72,38 @@ object Routes {
     fun habitDetail(id: Long) = "habit/$id"
     fun habitEditor(id: Long) = "habit/edit/$id"
 
+    const val EVENT_EDITOR = "event/{id}?date={date}"
+    fun eventEditor(id: Long, date: java.time.LocalDate?) = "event/$id?date=${date?.toEpochDay() ?: ""}"
+    const val REMINDER_EDITOR = "reminder/{id}"
+    fun reminderEditor(id: Long) = "reminder/$id"
+    const val NOTIFICATION_SETTINGS = "settings/notifications"
+    const val DOCUMENTS = "documents"
+    const val DOCUMENT_DETAIL = "document/{id}"
+    const val DOCUMENT_EDITOR = "document/edit/{id}?project={project}&asset={asset}"
+    fun documentDetail(id: Long) = "document/$id"
+    fun documentEditor(id: Long, projectId: Long? = null, assetId: Long? = null) = "document/edit/$id?project=${projectId ?: 0}&asset=${assetId ?: 0}"
+    const val ASSETS = "assets"
+    const val ASSET_DETAIL = "asset/{id}"
+    const val ASSET_EDITOR = "asset/edit/{id}"
+    fun assetDetail(id: Long) = "asset/$id"
+    fun assetEditor(id: Long) = "asset/edit/$id"
+
+    /** Maps a notification deep link (namaa://…) to a route; unknown links open Home. */
+    fun fromDeepLink(uri: String?): String? {
+        val path = uri?.removePrefix("namaa://")?.trim('/') ?: return null
+        val known = listOf(
+            Regex("task/\\d+") to { p: String -> "$p?goal=0&project=0&due=" },
+            Regex("event/\\d+") to { p: String -> "$p?date=" },
+            Regex("habit/\\d+") to { p: String -> p },
+            Regex("finance/debt/\\d+") to { p: String -> p },
+            Regex("document/\\d+") to { p: String -> p },
+            Regex("asset/\\d+") to { p: String -> p },
+            Regex("finance/(recurring|budgets)") to { p: String -> p },
+            Regex("(calendar|settings/notifications|home|planner|finance)") to { p: String -> p },
+        )
+        return known.firstOrNull { it.first.matches(path) }?.second?.invoke(path) ?: HOME
+    }
+
     /** Route that opens a linked record of any type. */
     fun open(type: OwnerType, id: Long): String = when (type) {
         OwnerType.NOTE -> noteEditor(id)
@@ -81,6 +113,9 @@ object Routes {
         OwnerType.GOAL -> goalDetail(id)
         OwnerType.TASK -> taskEditor(id)
         OwnerType.HABIT -> habitDetail(id)
+        OwnerType.EVENT -> eventEditor(id, null)
+        OwnerType.DOCUMENT -> documentDetail(id)
+        OwnerType.ASSET, OwnerType.MAINTENANCE -> assetDetail(id)
         else -> HOME
     }
 }

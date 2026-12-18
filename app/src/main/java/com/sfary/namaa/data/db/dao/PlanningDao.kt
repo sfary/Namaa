@@ -119,6 +119,7 @@ interface PlanningDao {
     // ---------- Habits ----------
     @Query("SELECT * FROM habits WHERE (:includeArchived = 1 OR isArchived = 0) ORDER BY isArchived, title COLLATE NOCASE")
     fun observeHabits(includeArchived: Boolean = false): Flow<List<HabitEntity>>
+    @Query("SELECT * FROM habits WHERE isArchived = 0") suspend fun observeHabitsOnce(): List<HabitEntity>
     @Query("SELECT * FROM habits WHERE id = :id") fun observeHabit(id: Long): Flow<HabitEntity?>
     @Query("SELECT * FROM habits WHERE id = :id") suspend fun habit(id: Long): HabitEntity?
     @Insert suspend fun insertHabit(h: HabitEntity): Long
