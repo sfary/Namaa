@@ -15,6 +15,7 @@ import androidx.compose.material.icons.filled.MoreHoriz
 import androidx.compose.material.icons.filled.Work
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.sfary.namaa.R
+import com.sfary.namaa.data.db.entity.OwnerType
 
 object Routes {
     const val HOME = "home"
@@ -27,6 +28,17 @@ object Routes {
     const val DATA_STATEMENT = "settings/data"
     const val PENDING = "pending/{module}"
     fun pending(module: Module) = "pending/${module.name}"
+
+    const val NOTES = "notes"
+    const val NOTE_EDITOR = "notes/edit/{id}"
+    const val NOTES_ORGANIZE = "notes/organize"
+    fun noteEditor(id: Long) = "notes/edit/$id"
+
+    /** Route that opens a linked record of any type. */
+    fun open(type: OwnerType, id: Long): String = when (type) {
+        OwnerType.NOTE -> noteEditor(id)
+        else -> HOME
+    }
 }
 
 enum class TopDestination(val route: String, @param:StringRes val label: Int, val icon: ImageVector) {
@@ -42,7 +54,7 @@ enum class TopDestination(val route: String, @param:StringRes val label: Int, va
  * user honestly when it will arrive.
  */
 enum class Module(@param:StringRes val title: Int, val icon: ImageVector, val phase: Int, val route: String?) {
-    NOTES(R.string.module_notes, Icons.AutoMirrored.Filled.Notes, 2, null),
+    NOTES(R.string.module_notes, Icons.AutoMirrored.Filled.Notes, 2, Routes.NOTES),
     GOALS(R.string.module_goals, Icons.Filled.Flag, 4, null),
     PROJECTS(R.string.module_projects, Icons.Filled.Work, 6, null),
     DOCUMENTS(R.string.module_documents, Icons.Filled.Folder, 6, null),
