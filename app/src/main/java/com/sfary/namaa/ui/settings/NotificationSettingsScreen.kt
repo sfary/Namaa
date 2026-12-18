@@ -52,6 +52,7 @@ import java.time.LocalTime
 fun NotificationSettingsScreen(nav: NavController) {
     val c = appContainer()
     val context = LocalContext.current
+    val resources = androidx.compose.ui.platform.LocalResources.current
     val settings by c.settingsRepository.settings.collectAsStateWithLifecycle(null)
     val scope = rememberCoroutineScope()
     var canPost by remember { mutableStateOf(Notifications.canPost(context)) }
@@ -103,7 +104,7 @@ fun NotificationSettingsScreen(nav: NavController) {
                 if (scheduled >= 0) Text(stringResource(R.string.notif_scheduled, scheduled), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.testTag("notif_scheduled"))
                 Text(stringResource(R.string.notif_honesty), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 TextButton(onClick = {
-                    testResult = Notifications.post(context, Channel.GENERAL, 999_001, context.getString(R.string.notif_test_title), context.getString(R.string.notif_test_body), "namaa://settings/notifications")
+                    testResult = Notifications.post(context, Channel.GENERAL, 999_001, resources.getString(R.string.notif_test_title), resources.getString(R.string.notif_test_body), "namaa://settings/notifications")
                 }, modifier = Modifier.testTag("notif_test")) { Text(stringResource(R.string.notif_test)) }
                 if (testResult == false) Text(stringResource(R.string.notif_test_failed), color = negativeColor())
             }

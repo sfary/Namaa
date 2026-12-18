@@ -178,12 +178,12 @@ fun ExportScreen(nav: NavController) {
     val scope = rememberCoroutineScope()
     var kind by remember { mutableStateOf<ExportKind?>(null) }
     var message by remember { mutableStateOf<String?>(null) }
-    val context = LocalContext.current
+    val resources = androidx.compose.ui.platform.LocalResources.current
     val resolver = CategoryNames.resolver()
     val launcher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("*/*")) { uri ->
         val k = kind
         if (uri != null && k != null) scope.launch {
-            message = runCatching { c.exporter.export(k, uri, resolver) }.fold({ context.getString(R.string.ex_done, it) }, { context.getString(R.string.ex_failed) })
+            message = runCatching { c.exporter.export(k, uri, resolver) }.fold({ resources.getString(R.string.ex_done, it) }, { resources.getString(R.string.ex_failed) })
         }
     }
     Scaffold(topBar = { NamaaTopBar(stringResource(R.string.ex_title), onBack = { nav.popBackStack() }) }) { padding ->
@@ -203,8 +203,8 @@ fun ExportScreen(nav: NavController) {
 object CategoryNames {
     @Composable
     fun resolver(): (String?, String?) -> String {
-        val context = LocalContext.current
-        return { key, name -> name?.takeIf { it.isNotBlank() } ?: key?.let { com.sfary.namaa.ui.finance.CATEGORY_NAMES[it] }?.let(context::getString) ?: "" }
+        val resources = androidx.compose.ui.platform.LocalResources.current
+        return { key, name -> name?.takeIf { it.isNotBlank() } ?: key?.let { com.sfary.namaa.ui.finance.CATEGORY_NAMES[it] }?.let { resources.getString(it) } ?: "" }
     }
 }
 
