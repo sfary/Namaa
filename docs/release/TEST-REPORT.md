@@ -5,12 +5,12 @@ JVM domain tests → Robolectric/unit tests → lint → debug/release APK + AAB
 emulator → release APK installed and launched on the emulator. Each test case and the totals are printed in the job log
 (`scripts/test_summary.py`).
 
-## Totals (final CI run 50354608436, commit 32e0692)
+## Totals (CI run 50374348193 in sfary/Namaa, commit 228ea70)
 | Suite | Tests | Result |
 |-------|-------|--------|
 | `:core:domain` (pure Kotlin) | 56 | ✅ all pass (also run locally) |
-| `:app` unit + Robolectric (JVM) | 81 | ✅ all pass |
-| **JVM total** | **137** | ✅ 137 / 137 |
+| `:app` unit + Robolectric (JVM) | 85 | ✅ all pass |
+| **JVM total** | **141** | ✅ 141 / 141 |
 | Instrumented (emulator, API 34) | 9 | ✅ 9 / 9 |
 | Release APK smoke test (install + launch, R8 build) | 1 | ✅ launched and running |
 | Lint (`abortOnError`) | — | ✅ 0 errors (warnings only) |
@@ -55,6 +55,15 @@ emulator → release APK installed and launched on the emulator. Each test case 
 | AT-022 | About screen information | `AboutScreenTest` (English and Arabic) | ✅ |
 | AT-023 | Real version and build number | `AboutScreenTest.versionComesFromBuildConfig`; release APK badging: versionName 1.0.0, versionCode 1 | ✅ |
 | AT-024 | No external AI or cloud | `PrivacyManifestTest.noAnalyticsOrCloudLibrariesOnClasspath`, no network permissions | ✅ |
+
+## Privacy policy
+| Check | Evidence | Result |
+|-------|----------|--------|
+| Policy shown offline in English and Arabic, every section | `PrivacyPolicyScreenTest.showsEverySectionInEnglish`, `showsArabicPolicy` | ✅ |
+| Policy names the developer and company and states no data collection | `PrivacyPolicyScreenTest.policyNamesTheDeveloperAndStatesNoDataCollection` | ✅ |
+| Reachable from About | `PrivacyPolicyScreenTest.aboutLinksToThePolicy` | ✅ |
+| Both languages have the same sections | CI step "Privacy policy text is complete in both languages" | ✅ |
+| Public page live | https://sfary.github.io/Namaa/privacy-policy/ returned HTTP 200 with 12 English and 12 Arabic sections (18 Dec 2026) | ✅ |
 
 ## Defects found by the tests and fixed
 | Found by | Defect | Fix |
