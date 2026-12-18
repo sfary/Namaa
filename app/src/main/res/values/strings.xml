@@ -86,7 +86,6 @@
     <string name="about_company">Company</string>
     <string name="about_description">Namaa brings your notes, money, goals, tasks, calendar, projects, documents and assets together in one private place on your phone. It works completely offline and keeps every piece of your information on your device.</string>
     <string name="about_privacy_policy">Privacy policy</string>
-    <string name="about_privacy_policy_unavailable">Not available yet</string>
     <string name="about_copyright">© %1$s Sfary Technology. All rights reserved.</string>
     <string name="about_offline_badge">Offline · Private · No AI in this version</string>
 

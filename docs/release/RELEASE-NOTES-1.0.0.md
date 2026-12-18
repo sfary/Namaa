@@ -23,6 +23,7 @@ Version name `1.0.0`, build number (versionCode) `1`, package `com.sfary.namaa`,
 - SQLCipher (AES-256) database with a random key wrapped by the Android Keystore; AES-256-GCM attachments with per-file keys.
 - Android cloud backup and device-transfer extraction disabled.
 - PIN (PBKDF2-HMAC-SHA256, 120,000 iterations, random salt) with biometric option, auto-lock, escalating lockout, screenshot blocking.
+- Privacy policy in Arabic and English, available offline in the app (Settings and About) and published at https://sfary.github.io/Namaa/privacy-policy/ from the same text.
 - Encrypted backups (PBKDF2 210,000 iterations → AES-256-GCM chunked stream, authenticated header), verified after writing; restore with full verification and automatic rollback.
 
 ## Database

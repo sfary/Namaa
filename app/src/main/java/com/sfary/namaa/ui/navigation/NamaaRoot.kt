@@ -19,6 +19,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.sfary.namaa.data.settings.enumOrNull
 import com.sfary.namaa.ui.about.AboutScreen
+import com.sfary.namaa.ui.about.PrivacyPolicyScreen
 import com.sfary.namaa.ui.home.HomeScreen
 import com.sfary.namaa.ui.finance.*
 import com.sfary.namaa.ui.planner.*
@@ -140,7 +141,8 @@ fun NamaaRoot(navController: NavHostController = rememberNavController(), deepLi
             composable(Routes.ASSET_EDITOR) { e -> AssetEditorScreen(navController, e.longArg("id")) }
             composable(Routes.MORE) { MoreScreen(navController) }
             composable(Routes.SETTINGS) { SettingsScreen(navController) }
-            composable(Routes.ABOUT) { AboutScreen(onBack = { navController.popBackStack() }) }
+            composable(Routes.ABOUT) { AboutScreen(onBack = { navController.popBackStack() }, onOpenPrivacyPolicy = { navController.navigate(Routes.PRIVACY_POLICY) }) }
+            composable(Routes.PRIVACY_POLICY) { PrivacyPolicyScreen(onBack = { navController.popBackStack() }) }
             composable(Routes.DATA_STATEMENT) { DataStatementScreen(onBack = { navController.popBackStack() }) }
             composable(Routes.NOTES) { NotesScreen(navController) }
             composable(Routes.NOTES_ORGANIZE) { OrganizeScreen(navController) }

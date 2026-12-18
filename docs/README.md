@@ -14,3 +14,4 @@
 | 9 Final integration | [phase-9/PHASE-9-REPORT.md](phase-9/PHASE-9-REPORT.md) |
 | 10 Final release | [phase-10/PHASE-10-REPORT.md](phase-10/PHASE-10-REPORT.md) |
 | Release documents | [release/](release/) |
+| Privacy policy & Play Console | [release/PRIVACY-AND-PLAY-CONSOLE.md](release/PRIVACY-AND-PLAY-CONSOLE.md) |

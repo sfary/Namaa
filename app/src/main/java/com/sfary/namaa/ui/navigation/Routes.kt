@@ -27,6 +27,7 @@ object Routes {
     const val SETTINGS = "settings"
     const val ABOUT = "about"
     const val DATA_STATEMENT = "settings/data"
+    const val PRIVACY_POLICY = "settings/privacy"
     const val PENDING = "pending/{module}"
     fun pending(module: Module) = "pending/${module.name}"
 

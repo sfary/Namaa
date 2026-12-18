@@ -1,6 +1,7 @@
 package com.sfary.namaa.ui.about
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -40,7 +41,7 @@ object AppIdentity {
 }
 
 @Composable
-fun AboutScreen(onBack: () -> Unit) {
+fun AboutScreen(onBack: () -> Unit, onOpenPrivacyPolicy: () -> Unit = {}) {
     val f = LocalFormatters.current
     Scaffold(topBar = { NamaaTopBar(stringResource(R.string.module_about), onBack = onBack) }) { padding ->
         Column(
@@ -76,7 +77,10 @@ fun AboutScreen(onBack: () -> Unit) {
                 ThinDivider()
                 LabeledValue(stringResource(R.string.about_company), stringResource(R.string.identity_company), Modifier.testTag("about_company"))
                 ThinDivider()
-                LabeledValue(stringResource(R.string.about_privacy_policy), stringResource(R.string.about_privacy_policy_unavailable))
+                LabeledValue(
+                    stringResource(R.string.about_privacy_policy), stringResource(R.string.privacy_view),
+                    Modifier.clickable(onClick = onOpenPrivacyPolicy).testTag("about_privacy"), valueColor = MaterialTheme.colorScheme.primary,
+                )
             }
             SectionCard {
                 Text(stringResource(R.string.about_description), style = MaterialTheme.typography.bodyMedium)

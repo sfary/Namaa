@@ -34,6 +34,8 @@ Then create `release-signing.properties` in the project root (ignored by git) as
 For Google Play, upload the **AAB** and enrol in Play App Signing.
 
 ## Continuous integration
-`.github/workflows/namaa-android.yml` runs on every push (changes that only touch the privacy-policy website in `site/` are skipped):
+`.github/workflows/namaa-android.yml` runs on every push:
 domain tests → Robolectric/unit tests → lint → debug/release APK + AAB → instrumented tests on an API 34 emulator
 → release APK installed and launched on the emulator (smoke test). Every test case and the totals are printed in the job log.
+
+`.github/workflows/pages.yml` publishes the privacy policy to GitHub Pages whenever its text changes (see `PRIVACY-AND-PLAY-CONSOLE.md`).

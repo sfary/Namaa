@@ -14,6 +14,7 @@ import androidx.compose.material.icons.filled.Language
 import androidx.compose.material.icons.filled.Numbers
 import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.Payments
+import androidx.compose.material.icons.filled.Policy
 import androidx.compose.material.icons.filled.PrivacyTip
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Backup
@@ -99,6 +100,8 @@ fun SettingsScreen(nav: NavController) {
                 SettingsRow(stringResource(R.string.settings_storage), icon = Icons.Filled.Storage, onClick = { nav.navigate(Routes.STORAGE) })
                 ThinDivider()
                 SettingsRow(stringResource(R.string.data_statement_title), icon = Icons.Filled.PrivacyTip, onClick = { nav.navigate(Routes.DATA_STATEMENT) })
+                ThinDivider()
+                SettingsRow(stringResource(R.string.privacy_policy_title), icon = Icons.Filled.Policy, onClick = { nav.navigate(Routes.PRIVACY_POLICY) })
             }
 
             SectionHeader(stringResource(R.string.settings_about_section))

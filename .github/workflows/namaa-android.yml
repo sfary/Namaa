@@ -3,9 +3,9 @@ name: namaa-android
 on:
   push:
     branches: [ main, 'claude/**' ]
-    paths-ignore: [ 'site/**', '.github/workflows/pages.yml' ]
+    paths-ignore: [ '.github/workflows/pages.yml' ]
   pull_request:
-    paths-ignore: [ 'site/**', '.github/workflows/pages.yml' ]
+    paths-ignore: [ '.github/workflows/pages.yml' ]
   workflow_dispatch:
 
 concurrency:
@@ -23,6 +23,8 @@ jobs:
           distribution: temurin
           java-version: 21
       - uses: gradle/actions/setup-gradle@v4
+      - name: Privacy policy text is complete in both languages
+        run: python3 scripts/build_privacy_site.py build/privacy-site
       - name: Domain unit tests
         run: ./gradlew :core:domain:test --stacktrace
       - name: App unit and Robolectric tests

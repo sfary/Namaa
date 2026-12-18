@@ -115,3 +115,7 @@ security, backup, restore, export, storage and **About Namaa**.
 ### Where your data lives
 All data is stored only on this phone in Namaa's private, encrypted storage. Namaa has no internet permission and Android
 cloud backup is off for Namaa. **Uninstalling Namaa or "Clear storage" deletes everything permanently.** Keep a recent backup.
+
+### Privacy policy
+Available offline in Settings → Privacy policy and from About Namaa. Online copy:
+https://sfary.github.io/Namaa/privacy-policy/

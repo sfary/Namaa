@@ -1,0 +1,47 @@
+name: privacy-policy-site
+
+# Publishes the privacy policy (built from the app's strings_privacy.xml, English and Arabic) to GitHub Pages.
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'app/src/main/res/values/strings_privacy.xml'
+      - 'app/src/main/res/values-ar/strings_privacy.xml'
+      - 'scripts/build_privacy_site.py'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the privacy policy page
+        run: python3 scripts/build_privacy_site.py _site
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+      - name: Published address
+        run: echo "Privacy policy published at ${{ steps.deployment.outputs.page_url }}privacy-policy/"

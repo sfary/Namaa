@@ -4,4 +4,6 @@
     <string name="identity_developer" translatable="false">Mohammed Ali Hamad</string>
     <string name="identity_company" translatable="false">Sfary Technology</string>
     <string name="identity_first_release" translatable="false">2026</string>
+    <!-- Public privacy policy page (GitHub Pages, built from strings_privacy.xml). -->
+    <string name="privacy_policy_url" translatable="false">https://sfary.github.io/Namaa/privacy-policy/</string>
 </resources>

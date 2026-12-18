@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Namaa privacy policy: the single source of the policy text.
+  The in-app Privacy Policy screen shows these strings, and scripts/build_privacy_site.py turns the same
+  strings (English and Arabic) into the public web page published by .github/workflows/pages.yml.
+  Sections are privacy_sN_title / privacy_sN_body, shown in order of N. In a body, a blank line starts a
+  new paragraph and a line that starts with "• " is a list item.
+  When the policy changes, update both languages and privacy_last_updated.
+-->
+<resources>
+    <string name="privacy_policy_title">Privacy Policy</string>
+    <string name="privacy_last_updated">Last updated: 18 December 2026</string>
+    <string name="privacy_intro">This Privacy Policy explains how the Namaa | نماء – Personal Life Center app for Android (\"Namaa\" or \"the app\") handles your information. Namaa is developed by Mohammed Ali Hamad under Sfary Technology (\"we\", \"us\").</string>
+
+    <string name="privacy_s1_title">Summary</string>
+    <string name="privacy_s1_body">Namaa does not collect, transmit, sell or share any personal or financial data. Everything you enter stays on your device.\n\n• The app has no internet permission, so it cannot connect to any server.\n• There is no account and no sign-in.\n• There are no ads, no analytics, no tracking and no crash reporting.\n• No third-party service receives any of your information.</string>
+
+    <string name="privacy_s2_title">Information you enter</string>
+    <string name="privacy_s2_body">You decide what to put in Namaa: notes and journal entries, financial accounts and transactions, budgets, debts and bills, goals, tasks, habits, calendar events and reminders, projects, documents, assets and maintenance records, personal reviews, and files you attach.\n\nThis information is stored only in the app\'s private storage on your device. We never receive it and cannot see it.</string>
+
+    <string name="privacy_s3_title">How your information is protected</string>
+    <string name="privacy_s3_body">• The database is encrypted (SQLCipher, AES-256) with a key protected by the Android Keystore.\n• Every attached file is encrypted separately.\n• You can lock the app with a PIN. The PIN is stored only as a salted hash, never as plain text.\n• You can unlock with your fingerprint or face. Biometric checks are done entirely by Android; Namaa never receives or stores biometric data.\n• Documents you mark as sensitive are hidden from screenshots and from the recent-apps screen.</string>
+
+    <string name="privacy_s4_title">Permissions and why they are used</string>
+    <string name="privacy_s4_body">• Notifications: to show the reminders you create.\n• Alarms and reminders (exact alarms): to deliver reminders on time. If you do not allow it, reminders may arrive late.\n• Run at startup: to restore your reminders after the device restarts.\n• Biometrics / fingerprint: to unlock the app, only if you turn this on.\n• Vibration: for reminder notifications.\n• Keep awake and foreground service: added by Android\'s WorkManager component to run scheduled maintenance on the device, such as planning reminders.\n\nNone of these permissions gives the app access to the internet, your contacts, your location, your camera or your microphone.</string>
+
+    <string name="privacy_s5_title">Files you choose, exports and backups</string>
+    <string name="privacy_s5_body">• Attachments: you pick files with Android\'s system file picker. Namaa copies and encrypts only the files you choose.\n• Opening an attachment: the file is decrypted temporarily into the app\'s private cache so that the viewer app you choose can display it. That app\'s own privacy policy applies.\n• Backups and exports: they are written only to a location you choose. Backup files are encrypted with a password that only you know. Spreadsheet (CSV) exports are not encrypted.\n• If you save a backup or export to a cloud folder, that file is handled by the cloud provider you chose, under its own privacy policy.</string>
+
+    <string name="privacy_s6_title">Android backup is turned off</string>
+    <string name="privacy_s6_body">Android\'s automatic cloud backup and device-to-device transfer are disabled for Namaa, so your data is not copied to Google\'s backup servers or to another device. The only copy outside the app is a backup or export file that you create yourself.</string>
+
+    <string name="privacy_s7_title">Sharing and sale of data</string>
+    <string name="privacy_s7_body">We do not share, sell, rent or transfer your data to anyone, because we never receive it. Namaa contains no advertising and no tracking.</string>
+
+    <string name="privacy_s8_title">Keeping and deleting your data</string>
+    <string name="privacy_s8_body">Your data stays on your device until you delete it.\n\n• You can delete any record inside the app. Deleted notes go to the recycle bin until you empty it.\n• Uninstalling Namaa, or using \"Clear storage\" in Android settings, permanently deletes all of its data, attachments and encryption keys.\n• Backup and export files you created stay where you saved them until you delete them.\n\nBecause we do not hold your data, we cannot access, recover or delete it for you. Namaa has no accounts, so there is no account to delete.</string>
+
+    <string name="privacy_s9_title">Children</string>
+    <string name="privacy_s9_body">Namaa is not directed at children under 13. The app does not collect personal information from anyone, including children.</string>
+
+    <string name="privacy_s10_title">Online version of this policy</string>
+    <string name="privacy_s10_body">The full policy is available inside the app without an internet connection (Settings → Privacy policy). An online copy is published on GitHub Pages. If you choose to open it, it opens in your web browser; Namaa itself makes no connection. Visiting the web page is subject to GitHub\'s privacy statement.</string>
+
+    <string name="privacy_s11_title">Changes to this policy</string>
+    <string name="privacy_s11_body">If this policy changes, we will update the in-app copy and the online page and change the \"Last updated\" date above. Important changes will also be described in the app\'s release notes.</string>
+
+    <string name="privacy_s12_title">Contact</string>
+    <string name="privacy_s12_body">Developer: Mohammed Ali Hamad\nCompany: Sfary Technology\n\nFor privacy questions, open an issue at https://github.com/sfary/Namaa/issues or use the developer contact email shown on Namaa\'s Google Play listing. Issues on GitHub are public, so please do not include personal or financial information in them.</string>
+
+    <!-- Screen chrome (not part of the published policy text). -->
+    <string name="privacy_view">View</string>
+    <string name="privacy_open_online">Open the online version</string>
+    <string name="privacy_no_browser">No web browser is available on this device.</string>
+</resources>
