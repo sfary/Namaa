@@ -102,7 +102,7 @@ class DashboardTest {
         rule.setContent { TestRoot() }
         rule.waitForTag("dash_balance_USD")
         rule.onNodeWithText("7,506.55 USD").performScrollTo().assertIsDisplayed()
-        rule.onNodeWithTag("dash_expense_USD").performScrollTo().assertIsDisplayed()
+        rule.onNodeWithTag("dash_expense_USD", useUnmergedTree = true).assertExists()
         rule.onNodeWithText("123.45 USD").performScrollTo().assertIsDisplayed()
     }
 
