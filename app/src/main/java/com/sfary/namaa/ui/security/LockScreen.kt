@@ -74,7 +74,7 @@ fun LockScreen(biometricEnabled: Boolean, message: String? = null, onUnlocked: (
     var wrong by remember { mutableStateOf(false) }
     var waitSeconds by remember { mutableIntStateOf(0) }
     val biometric = biometricEnabled && biometricAvailable(context)
-    val activity = context as? FragmentActivity
+    val activity = androidx.activity.compose.LocalActivity.current as? FragmentActivity
     val title = stringResource(R.string.lock_biometric_title); val subtitle = stringResource(R.string.lock_biometric_subtitle); val cancel = stringResource(R.string.action_cancel)
     fun promptBiometric() { activity?.let { showBiometricPrompt(it, title, subtitle, cancel) { lock.unlockWithBiometric(); onUnlocked() } } }
     LaunchedEffect(Unit) { if (biometric) promptBiometric() }

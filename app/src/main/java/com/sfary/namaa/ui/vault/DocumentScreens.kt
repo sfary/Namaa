@@ -93,7 +93,7 @@ fun expiryLabel(expiry: LocalDate?, today: LocalDate): String? {
 /** Blocks screenshots and recent-apps previews while a sensitive record is on screen. */
 @Composable
 fun SecureWhile(active: Boolean) {
-    val activity = LocalContext.current as? Activity ?: return
+    val activity = androidx.activity.compose.LocalActivity.current ?: return
     val alreadySecure = remember { activity.window.attributes.flags and WindowManager.LayoutParams.FLAG_SECURE != 0 }
     DisposableEffect(active) {
         if (active) activity.window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)

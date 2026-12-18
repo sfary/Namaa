@@ -120,6 +120,7 @@ fun RestoreScreen(nav: NavController) {
     var error by remember { mutableStateOf<Int?>(null) }
     var confirm by remember { mutableStateOf(false) }
     var done by remember { mutableStateOf(false) }
+    val activity = androidx.activity.compose.LocalActivity.current
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri = it; preview = null; error = null }
     Scaffold(topBar = { NamaaTopBar(stringResource(R.string.rs_title), onBack = { preview?.let { c.backupManager.discard(it) }; nav.popBackStack() }) }) { padding ->
         Column(Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(Spacing.lg), verticalArrangement = Arrangement.spacedBy(Spacing.md)) {
@@ -163,7 +164,6 @@ fun RestoreScreen(nav: NavController) {
                 c.backupManager.applyRestore(p)
                 done = true
                 // Restart the UI so every screen reads the restored database.
-                val activity = context as? android.app.Activity
                 context.packageManager.getLaunchIntentForPackage(context.packageName)?.let { context.startActivity(it.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)) }
                 activity?.finish()
             } catch (e: Exception) { error = R.string.rs_failed; preview = null }
