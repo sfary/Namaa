@@ -82,6 +82,11 @@ object Routes {
     const val DOCUMENT_EDITOR = "document/edit/{id}?project={project}&asset={asset}"
     fun documentDetail(id: Long) = "document/$id"
     fun documentEditor(id: Long, projectId: Long? = null, assetId: Long? = null) = "document/edit/$id?project=${projectId ?: 0}&asset=${assetId ?: 0}"
+    const val HOME_CUSTOMIZE = "home/customize"
+    const val REPORTS = "reports"
+    const val REVIEWS = "reviews"
+    const val REVIEW_EDITOR = "review/{type}/{start}"
+    fun reviewEditor(type: com.sfary.namaa.data.db.entity.ReviewPeriod, start: java.time.LocalDate) = "review/${type.name}/${start.toEpochDay()}"
     const val PROJECTS = "projects"
     const val PROJECT_DETAIL = "project/{id}"
     const val PROJECT_EDITOR = "project/edit/{id}"
@@ -144,5 +149,5 @@ enum class Module(@param:StringRes val title: Int, val icon: ImageVector, val ph
     PROJECTS(R.string.module_projects, Icons.Filled.Work, 6, Routes.PROJECTS),
     DOCUMENTS(R.string.module_documents, Icons.Filled.Folder, 6, Routes.DOCUMENTS),
     ASSETS(R.string.module_assets, Icons.Filled.Inventory2, 6, Routes.ASSETS),
-    REPORTS(R.string.module_reports, Icons.Filled.Assessment, 7, null),
+    REPORTS(R.string.module_reports, Icons.Filled.Assessment, 7, Routes.REPORTS),
 }

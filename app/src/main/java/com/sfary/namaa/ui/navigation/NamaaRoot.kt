@@ -113,6 +113,14 @@ fun NamaaRoot(navController: NavHostController = rememberNavController(), deepLi
             }
             composable(Routes.REMINDER_EDITOR) { e -> ReminderEditorScreen(navController, e.longArg("id")) }
             composable(Routes.NOTIFICATION_SETTINGS) { NotificationSettingsScreen(navController) }
+            composable(Routes.HOME_CUSTOMIZE) { com.sfary.namaa.ui.home.CustomizeDashboardScreen(navController) }
+            composable(Routes.REPORTS) { com.sfary.namaa.ui.reports.ReportsScreen(navController) }
+            composable(Routes.REVIEWS) { com.sfary.namaa.ui.reports.ReviewsScreen(navController) }
+            composable(Routes.REVIEW_EDITOR) { e ->
+                com.sfary.namaa.ui.reports.ReviewEditorScreen(navController,
+                    enumOrNull<com.sfary.namaa.data.db.entity.ReviewPeriod>(e.arguments?.getString("type")) ?: com.sfary.namaa.data.db.entity.ReviewPeriod.WEEKLY,
+                    java.time.LocalDate.ofEpochDay(e.longArg("start")))
+            }
             composable(Routes.PROJECTS) { ProjectsScreen(navController) }
             composable(Routes.PROJECT_DETAIL) { e -> ProjectDetailScreen(navController, e.longArg("id")) }
             composable(Routes.PROJECT_EDITOR) { e -> ProjectEditorScreen(navController, e.longArg("id")) }
