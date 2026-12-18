@@ -25,6 +25,7 @@ import com.sfary.namaa.data.repo.TransactionInput
 import com.sfary.namaa.domain.time.Periods
 import com.sfary.namaa.testing.TestNamaaApp
 import com.sfary.namaa.testing.waitForTag
+import com.sfary.namaa.testing.TestRoot
 import com.sfary.namaa.ui.home.dashboardFlow
 import com.sfary.namaa.ui.navigation.NamaaRoot
 import com.sfary.namaa.ui.theme.NamaaTheme
@@ -98,17 +99,17 @@ class DashboardTest {
 
     @Test fun dashboardShowsTheSameFiguresOnScreen() {
         seed()
-        rule.setContent { NamaaTheme { NamaaRoot(rememberNavController()) } }
+        rule.setContent { TestRoot() }
         rule.waitForTag("dash_balance_USD")
-        rule.onNodeWithText("7,506.55 USD").assertIsDisplayed()
-        rule.onNodeWithTag("dash_expense_USD").assertIsDisplayed()
-        rule.onNodeWithText("123.45 USD").assertIsDisplayed()
+        rule.onNodeWithText("7,506.55 USD").performScrollTo().assertIsDisplayed()
+        rule.onNodeWithTag("dash_expense_USD").performScrollTo().assertIsDisplayed()
+        rule.onNodeWithText("123.45 USD").performScrollTo().assertIsDisplayed()
     }
 
     @Test fun hiddenCardsAreNotShown() {
         seed()
         runBlocking { c.settingsRepository.update { it.copy(hiddenDashboardCards = setOf(com.sfary.namaa.data.settings.DashboardCard.FINANCE)) } }
-        rule.setContent { NamaaTheme { NamaaRoot(rememberNavController()) } }
+        rule.setContent { TestRoot() }
         rule.waitForTag("card_goals")
         assertEquals(0, rule.onAllNodes(androidx.compose.ui.test.hasTestTag("card_finance")).fetchSemanticsNodes().size)
     }
