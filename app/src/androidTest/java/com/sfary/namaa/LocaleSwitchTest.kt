@@ -5,6 +5,7 @@ import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.hasText
 import androidx.core.os.LocaleListCompat
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
@@ -19,13 +20,12 @@ import org.junit.runner.RunWith
 class LocaleSwitchTest {
     @get:Rule val rule = createAndroidComposeRule<MainActivity>()
 
-    private fun setLocale(tag: String) {
+    private fun setLocale(tag: String, expectedHomeLabel: String) {
         InstrumentationRegistry.getInstrumentation().runOnMainSync {
             AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(tag))
         }
-        rule.waitForIdle()
-        Thread.sleep(1500) // activity recreation
-        rule.waitForIdle()
+        // The activity is recreated and checks the encrypted database before showing content.
+        rule.waitUntil(20_000) { rule.onAllNodes(hasText(expectedHomeLabel)).fetchSemanticsNodes().isNotEmpty() }
     }
 
     private fun direction(): Int {
@@ -35,11 +35,11 @@ class LocaleSwitchTest {
     }
 
     @Test fun switchingLanguageMirrorsLayout() {
-        setLocale("ar")
+        setLocale("ar", "الرئيسية")
         assertEquals(View.LAYOUT_DIRECTION_RTL, direction())
         rule.onNodeWithText("الرئيسية").assertIsDisplayed()
 
-        setLocale("en")
+        setLocale("en", "Home")
         assertEquals(View.LAYOUT_DIRECTION_LTR, direction())
         rule.onNodeWithText("Home").assertIsDisplayed()
     }
