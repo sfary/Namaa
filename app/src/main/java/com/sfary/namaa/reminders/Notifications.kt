@@ -24,6 +24,7 @@ enum class Channel(val id: String, @param:StringRes val title: Int, val importan
     DOCUMENTS("documents", R.string.channel_documents, NotificationManager.IMPORTANCE_DEFAULT),
     HABITS("habits", R.string.channel_habits, NotificationManager.IMPORTANCE_DEFAULT),
     ADHKAR("adhkar", R.string.channel_adhkar, NotificationManager.IMPORTANCE_DEFAULT),
+    MEDICATIONS("medications", R.string.channel_medications, NotificationManager.IMPORTANCE_HIGH),
     GENERAL("general", R.string.channel_general, NotificationManager.IMPORTANCE_DEFAULT),
 }
 

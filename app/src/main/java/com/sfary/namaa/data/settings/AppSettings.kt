@@ -28,6 +28,8 @@ data class AppSettings(
     val adhkarEveningMinutes: Int = 17 * 60,
     /** Light vibration on every tasbeeh counter tap. */
     val dhikrHaptics: Boolean = true,
+    /** Medication dose reminders and low-stock alerts. */
+    val notifyMedications: Boolean = true,
     val pinHash: String? = null,
     val biometricEnabled: Boolean = false,
     val autoLockSeconds: Int = 60,

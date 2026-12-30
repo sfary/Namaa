@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Medications module (phase 14): reminders and home stock only. -->
+<resources>
+    <string name="module_medications">الأدوية</string>
+    <string name="channel_medications">تذكير الأدوية</string>
+    <string name="notif_medications">مواعيد الأدوية ونقص المخزون</string>
+    <string name="rem_medication_text">حان موعد الجرعة.</string>
+    <string name="rem_stock_title">%1$s على وشك النفاد</string>
+    <string name="rem_stock_text">اشترِ كمية جديدة قبل أن ينفد.</string>
+    <string name="med_taken_action">أخذتُ الجرعة</string>
+    <string name="med_taken">أُخذت</string>
+    <string name="med_skip">تخطٍّ</string>
+    <string name="med_skipped">تم التخطي</string>
+    <string name="med_for">لـ %1$s</string>
+    <string name="med_error_times">أضف موعداً واحداً على الأقل.</string>
+    <string name="med_error_units">أدخل عدداً صحيحاً.</string>
+    <string name="med_error_days">اختر يوماً واحداً على الأقل.</string>
+    <string name="med_new">دواء جديد</string>
+    <string name="med_edit">تعديل الدواء</string>
+    <string name="med_empty">أضف أدويتك لتصلك تذكرة في موعد كل جرعة وتنبيه قبل أن ينفد المخزون في المنزل.</string>
+    <string name="med_today">اليوم</string>
+    <string name="med_today_none">لا توجد جرعات اليوم.</string>
+    <string name="med_stock_days">المتبقي %1$s · يكفي نحو %2$d يوم</string>
+    <string name="med_stock_low">على وشك النفاد</string>
+    <string name="med_inactive">متوقف</string>
+    <string name="med_refill">إضافة كمية</string>
+    <string name="med_refill_title">إضافة كمية: %1$s</string>
+    <string name="med_refill_units">كم اشتريت؟</string>
+    <string name="med_disclaimer">هذه أداة تذكير وتنظيم، وليست نصيحة طبية ولا بديلاً عن الطبيب أو الصيدلي.</string>
+    <string name="med_name">اسم الدواء</string>
+    <string name="med_dose">الجرعة (مثل حبة واحدة)</string>
+    <string name="med_units_per_dose">الوحدات لكل جرعة</string>
+    <string name="med_times">المواعيد</string>
+    <string name="med_add_time">إضافة موعد</string>
+    <string name="med_new_time">موعد جديد (اضغط للاختيار)</string>
+    <string name="med_every_day">كل يوم</string>
+    <string name="med_start">تاريخ البدء</string>
+    <string name="med_end">تاريخ الانتهاء (اختياري)</string>
+    <string name="med_for_whom">لمن (اختياري)</string>
+    <string name="med_track_stock">متابعة المخزون في المنزل</string>
+    <string name="med_track_stock_hint">تُخصم كل جرعة تؤكد أخذها من المخزون، ويصلك تنبيه قبل نفاده.</string>
+    <string name="med_stock_now">الكمية الموجودة الآن</string>
+    <string name="med_unit_label">الوحدة (حبة، مل…)</string>
+    <string name="med_low_days">نبّهني عندما يكفي أقل من (أيام)</string>
+    <string name="med_notes">ملاحظات</string>
+    <string name="med_active">التذكير مفعّل</string>
+    <string name="med_delete_body">حذف هذا الدواء وسجل جرعاته؟</string>
+</resources>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Medications module (phase 14): reminders and home stock only. -->
+<resources>
+    <string name="module_medications">Medications</string>
+    <string name="channel_medications">Medication reminders</string>
+    <string name="notif_medications">Medication doses and low stock</string>
+    <string name="rem_medication_text">Time for your dose.</string>
+    <string name="rem_stock_title">%1$s is running low</string>
+    <string name="rem_stock_text">Buy more before it runs out.</string>
+    <string name="med_taken_action">Taken</string>
+    <string name="med_taken">Taken</string>
+    <string name="med_skip">Skip</string>
+    <string name="med_skipped">Skipped</string>
+    <string name="med_for">for %1$s</string>
+    <string name="med_error_times">Add at least one time.</string>
+    <string name="med_error_units">Enter a valid whole number.</string>
+    <string name="med_error_days">Choose at least one day.</string>
+    <string name="med_new">New medicine</string>
+    <string name="med_edit">Edit medicine</string>
+    <string name="med_empty">Add your medicines to get a reminder at each dose time and an alert before the stock at home runs out.</string>
+    <string name="med_today">Today</string>
+    <string name="med_today_none">No doses today.</string>
+    <string name="med_stock_days">%1$s left · about %2$d days</string>
+    <string name="med_stock_low">Running low</string>
+    <string name="med_inactive">Stopped</string>
+    <string name="med_refill">Add stock</string>
+    <string name="med_refill_title">Add stock: %1$s</string>
+    <string name="med_refill_units">How many did you buy?</string>
+    <string name="med_disclaimer">This is a reminder and organising tool. It is not medical advice and does not replace your doctor or pharmacist.</string>
+    <string name="med_name">Medicine name</string>
+    <string name="med_dose">Dose (for example 1 tablet)</string>
+    <string name="med_units_per_dose">Units per dose</string>
+    <string name="med_times">Times</string>
+    <string name="med_add_time">Add a time</string>
+    <string name="med_new_time">New time (tap to choose)</string>
+    <string name="med_every_day">Every day</string>
+    <string name="med_start">Start date</string>
+    <string name="med_end">End date (optional)</string>
+    <string name="med_for_whom">For whom (optional)</string>
+    <string name="med_track_stock">Track the stock at home</string>
+    <string name="med_track_stock_hint">Each dose marked as taken comes off the stock, and you get an alert before it runs out.</string>
+    <string name="med_stock_now">Units at home now</string>
+    <string name="med_unit_label">Unit (tablet, ml…)</string>
+    <string name="med_low_days">Alert when it lasts fewer than (days)</string>
+    <string name="med_notes">Notes</string>
+    <string name="med_active">Reminders on</string>
+    <string name="med_delete_body">Delete this medicine and its dose history?</string>
+</resources>

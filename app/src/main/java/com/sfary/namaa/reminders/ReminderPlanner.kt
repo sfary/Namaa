@@ -7,6 +7,8 @@ import com.sfary.namaa.data.repo.FinanceRepository
 import com.sfary.namaa.data.repo.occurrences
 import com.sfary.namaa.data.repo.rule
 import com.sfary.namaa.data.repo.toPeriod
+import com.sfary.namaa.data.repo.schedule
+import com.sfary.namaa.data.repo.stock
 import com.sfary.namaa.data.settings.AppSettings
 import com.sfary.namaa.domain.habits.HabitStats
 import com.sfary.namaa.domain.time.DateRange
@@ -26,6 +28,8 @@ data class PlannedReminder(
     /** Id of the task (DONE completes it) or habit (DONE checks in), if the notification offers a Done action. */
     val doneTaskId: Long? = null,
     val doneHabitId: Long? = null,
+    /** Medicine id: the notification offers "Taken", which marks the dose at [at] as taken. */
+    val doneMedicationId: Long? = null,
 )
 
 /**
@@ -121,6 +125,7 @@ class ReminderPlanner(private val context: Context, private val db: () -> NamaaD
 
         if (s.notifyAdhkar) planAdhkar(range, s, ::add)
         if (s.notifyFinance) planSubscriptions(range, defaultTime, f, ::add)
+        if (s.notifyMedications) planMedications(now, end, defaultTime, ::add)
 
         // Snoozed reminders survive restarts because they live in the database.
         dao.activeSnoozes(System.currentTimeMillis()).forEach { sn ->
@@ -168,6 +173,26 @@ class ReminderPlanner(private val context: Context, private val db: () -> NamaaD
             sub.trialEndsOn?.let { end ->
                 add(PlannedReminder("trial:${sub.id}:$end", end.minusDays(1).atTime(at), Channel.FINANCE, sub.name,
                     context.getString(R.string.rem_trial_text, f.date(end)), "namaa://subscription/${sub.id}"))
+            }
+        }
+    }
+
+    /** Each pending dose of an active medicine, and one low-stock alert a day while the stock is low. */
+    private suspend fun planMedications(now: LocalDateTime, end: LocalDateTime, at: LocalTime, add: (PlannedReminder) -> Unit) {
+        val repo = com.sfary.namaa.data.repo.MedicationRepository(db, com.sfary.namaa.core.TimeProvider())
+        val handled = repo.handledDoses(now.toLocalDate().atStartOfDay(), end.plusDays(1))
+        repo.active().forEach { m ->
+            val schedule = runCatching { m.schedule() }.getOrNull() ?: return@forEach
+            val text = listOf(m.dose, m.forWhom.takeIf { it.isNotBlank() }?.let { context.getString(R.string.med_for, it) }).filterNotNull().filter { it.isNotBlank() }
+                .joinToString(" · ").ifBlank { context.getString(R.string.rem_medication_text) }
+            schedule.doses(now.toLocalDate(), end.toLocalDate()).filter { (m.id to it) !in handled }.forEach { dose ->
+                add(PlannedReminder("med:${m.id}:$dose", dose, Channel.MEDICATIONS, m.name, text, "namaa://medications", doneMedicationId = m.id))
+            }
+            if (m.stock()?.low == true) {
+                DateRange(now.toLocalDate(), end.toLocalDate()).dates().forEach { d ->
+                    add(PlannedReminder("medstock:${m.id}:$d", d.atTime(at), Channel.MEDICATIONS, context.getString(R.string.rem_stock_title, m.name),
+                        context.getString(R.string.rem_stock_text), "namaa://medications"))
+                }
             }
         }
     }

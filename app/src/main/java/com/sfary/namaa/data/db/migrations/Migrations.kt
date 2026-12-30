@@ -50,4 +50,16 @@ val MIGRATION_3_4 = object : Migration(3, 4) {
     }
 }
 
-val ALL_MIGRATIONS = arrayOf(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4)
+/** v4 → v5: medications (dose times, home stock) and the record of taken or skipped doses. */
+val MIGRATION_4_5 = object : Migration(4, 5) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        listOf(
+            "CREATE TABLE IF NOT EXISTS `medications` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `name` TEXT NOT NULL, `dose` TEXT NOT NULL, `unitsPerDose` INTEGER NOT NULL, `timesOfDay` TEXT NOT NULL, `daysMask` INTEGER NOT NULL, `startDate` INTEGER NOT NULL, `endDate` INTEGER, `forWhom` TEXT NOT NULL, `stockUnits` INTEGER, `unitLabel` TEXT NOT NULL, `lowStockDays` INTEGER NOT NULL, `notes` TEXT NOT NULL, `isActive` INTEGER NOT NULL, `createdAt` INTEGER NOT NULL, `updatedAt` INTEGER NOT NULL)",
+            "CREATE INDEX IF NOT EXISTS `index_medications_isActive` ON `medications` (`isActive`)",
+            "CREATE TABLE IF NOT EXISTS `medication_doses` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `medicationId` INTEGER NOT NULL, `scheduledAt` TEXT NOT NULL, `status` TEXT NOT NULL, `actedAt` INTEGER NOT NULL, FOREIGN KEY(`medicationId`) REFERENCES `medications`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+            "CREATE UNIQUE INDEX IF NOT EXISTS `index_medication_doses_medicationId_scheduledAt` ON `medication_doses` (`medicationId`, `scheduledAt`)",
+        ).forEach(db::execSQL)
+    }
+}
+
+val ALL_MIGRATIONS = arrayOf(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5)

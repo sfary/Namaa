@@ -12,6 +12,7 @@ import androidx.compose.material.icons.filled.Flag
 import androidx.compose.material.icons.filled.Folder
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Inventory2
+import androidx.compose.material.icons.filled.Medication
 import androidx.compose.material.icons.filled.MoreHoriz
 import androidx.compose.material.icons.filled.WbTwilight
 import androidx.compose.material.icons.filled.Work
@@ -34,6 +35,9 @@ object Routes {
     const val ADHKAR_COUNTER = "adhkar/counter"
     const val ADHKAR_GOALS = "adhkar/goals"
     const val SUBSCRIPTIONS = "subscriptions"
+    const val MEDICATIONS = "medications"
+    const val MEDICATION_EDITOR = "medication/edit/{id}"
+    fun medicationEditor(id: Long) = "medication/edit/$id"
     const val SUBSCRIPTION_DETAIL = "subscription/{id}"
     const val SUBSCRIPTION_EDITOR = "subscription/edit/{id}"
     fun subscriptionDetail(id: Long) = "subscription/$id"
@@ -131,6 +135,7 @@ object Routes {
             Regex("(calendar|settings/notifications|home|planner|finance)") to { p: String -> p },
             Regex("adhkar(/(counter|goals|session/(MORNING|EVENING)))?") to { p: String -> p },
             Regex("subscription/\\d+") to { p: String -> p },
+            Regex("medications") to { p: String -> p },
         )
         return known.firstOrNull { it.first.matches(path) }?.second?.invoke(path) ?: HOME
     }
@@ -168,6 +173,7 @@ enum class Module(@param:StringRes val title: Int, val icon: ImageVector, val ph
     GOALS(R.string.module_goals, Icons.Filled.Flag, 4, Routes.GOALS),
     ADHKAR(R.string.module_adhkar, Icons.Filled.WbTwilight, 12, Routes.ADHKAR),
     SUBSCRIPTIONS(R.string.module_subscriptions, Icons.Filled.Autorenew, 13, Routes.SUBSCRIPTIONS),
+    MEDICATIONS(R.string.module_medications, Icons.Filled.Medication, 14, Routes.MEDICATIONS),
     PROJECTS(R.string.module_projects, Icons.Filled.Work, 6, Routes.PROJECTS),
     DOCUMENTS(R.string.module_documents, Icons.Filled.Folder, 6, Routes.DOCUMENTS),
     ASSETS(R.string.module_assets, Icons.Filled.Inventory2, 6, Routes.ASSETS),

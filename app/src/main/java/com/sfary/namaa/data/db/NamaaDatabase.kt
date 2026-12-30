@@ -10,6 +10,7 @@ import androidx.sqlite.db.SupportSQLiteOpenHelper
 import com.sfary.namaa.data.db.dao.ActivityDao
 import com.sfary.namaa.data.db.dao.AdhkarDao
 import com.sfary.namaa.data.db.dao.SubscriptionDao
+import com.sfary.namaa.data.db.dao.MedicationDao
 import com.sfary.namaa.data.db.dao.AttachmentDao
 import com.sfary.namaa.data.db.dao.CalendarDao
 import com.sfary.namaa.data.db.dao.FinanceDao
@@ -29,6 +30,8 @@ import com.sfary.namaa.data.db.entity.DhikrCounterEntity
 import com.sfary.namaa.data.db.entity.DhikrEntity
 import com.sfary.namaa.data.db.entity.DhikrGoalEntity
 import com.sfary.namaa.data.db.entity.SubscriptionEntity
+import com.sfary.namaa.data.db.entity.MedicationEntity
+import com.sfary.namaa.data.db.entity.MedicationDoseEntity
 import com.sfary.namaa.data.db.entity.SubscriptionRenewalEntity
 import com.sfary.namaa.data.db.entity.AssetEntity
 import com.sfary.namaa.data.db.entity.AttachmentEntity
@@ -75,6 +78,8 @@ import com.sfary.namaa.data.db.entity.TransactionEntity
         DhikrEntity::class, DhikrCountEntity::class, DhikrGoalEntity::class, DhikrCounterEntity::class, AdhkarProgressEntity::class,
         // v4: subscriptions
         SubscriptionEntity::class, SubscriptionRenewalEntity::class,
+        // v5: medications (reminders and home stock)
+        MedicationEntity::class, MedicationDoseEntity::class,
     ],
 )
 @TypeConverters(Converters::class)
@@ -93,9 +98,10 @@ abstract class NamaaDatabase : RoomDatabase() {
     abstract fun reportsDao(): ReportsDao
     abstract fun adhkarDao(): AdhkarDao
     abstract fun subscriptionDao(): SubscriptionDao
+    abstract fun medicationDao(): MedicationDao
 
     companion object {
-        const val SCHEMA_VERSION = 4
+        const val SCHEMA_VERSION = 5
         const val FILE_NAME = "namaa.db"
 
         /** All migrations, in order. Destructive fallback is never enabled. */
