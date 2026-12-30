@@ -1,4 +1,4 @@
-# Test Report — Namaa 1.0.0
+# Test Report — Tadbeer Life 1.0.0
 
 All tests run automatically on every push in GitHub Actions (`.github/workflows/namaa-android.yml`):
 JVM domain tests → Robolectric/unit tests → lint → debug/release APK + AAB → instrumented tests on an Android 14 (API 34)

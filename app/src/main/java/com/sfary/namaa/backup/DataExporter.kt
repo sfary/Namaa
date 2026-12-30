@@ -12,9 +12,9 @@ import java.util.zip.ZipEntry
 import java.util.zip.ZipOutputStream
 
 enum class ExportKind(val fileName: String, val mime: String) {
-    TRANSACTIONS("namaa-transactions.csv", "text/csv"),
-    TASKS("namaa-tasks.csv", "text/csv"),
-    NOTES("namaa-notes.zip", "application/zip"),
+    TRANSACTIONS("tadbeer-transactions.csv", "text/csv"),
+    TASKS("tadbeer-tasks.csv", "text/csv"),
+    NOTES("tadbeer-notes.zip", "application/zip"),
 }
 
 /** Plain, readable exports for use in other apps. These files are NOT encrypted. */

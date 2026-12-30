@@ -1,8 +1,11 @@
-# NAMAA | نماء — Personal Life Center
+# Tadbeer Life | تدبير حياتي — Personal Life Center
 
-Native Android app by **Mohammed Ali Hamad · Sfary Technology** · first release 2026 · version 1.0.0
+Native Android app by **Mohammed Ali Hamad** (independent developer) · first release 2026 · version 1.0.0
 
-Namaa brings notes, money, goals, tasks and habits, calendar and reminders, projects, a document vault,
+Package (applicationId) `io.github.sfary.tadbeer`. The app was developed under the working name *Namaa*; the Kotlin
+namespace `com.sfary.namaa` and some internal identifiers keep that name, which users never see.
+
+Tadbeer Life brings notes, money, goals, tasks and habits, calendar and reminders, projects, a document vault,
 assets, reports and personal reviews into one private, offline app. Arabic (RTL) and English (LTR).
 
 - **Offline and private:** no internet permission, no account, no cloud, no analytics, no AI.

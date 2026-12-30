@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Namaa mark: a rising sprout (نماء = growth). 108dp adaptive-icon canvas, artwork inside the 72dp safe zone. -->
+<!-- Tadbeer Life mark: a helm (تدبير = steering and managing one's affairs). 108dp adaptive-icon canvas,
+     artwork inside the 66dp safe zone. Also used as the monochrome (themed) icon layer. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp" android:height="108dp"
     android:viewportWidth="108" android:viewportHeight="108">
-    <path android:fillColor="#FFFFFF" android:pathData="M52,80 L56,80 L56,50 Q56,47 54,45 Q52,47 52,50 Z" />
-    <path android:fillColor="#FFFFFF" android:pathData="M56,55 C58,41 68,33 81,33 C81,47 71,56 56,56 Z" />
-    <path android:fillColor="#CFE0FF" android:pathData="M52,63 C50,51 41,44 28,44 C28,57 38,64 52,64 Z" />
-    <path android:fillColor="#00000000" android:strokeColor="#CFE0FF" android:strokeWidth="2.5"
-        android:strokeLineCap="round" android:pathData="M38,80 L70,80" />
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="3.6" android:strokeLineCap="round" android:pathData="M54.00,48.00 L54.00,30.50 M58.24,49.76 L70.62,37.38 M60.00,54.00 L77.50,54.00 M58.24,58.24 L70.62,70.62 M54.00,60.00 L54.00,77.50 M49.76,58.24 L37.38,70.62 M48.00,54.00 L30.50,54.00 M49.76,49.76 L37.38,37.38" />
+    <path android:fillColor="#FFFFFF" android:pathData="M69.14,35.26 a3.60,3.60 0 1,0 7.20,0 a3.60,3.60 0 1,0 -7.20,0 Z M76.90,54.00 a3.60,3.60 0 1,0 7.20,0 a3.60,3.60 0 1,0 -7.20,0 Z M69.14,72.74 a3.60,3.60 0 1,0 7.20,0 a3.60,3.60 0 1,0 -7.20,0 Z M50.40,80.50 a3.60,3.60 0 1,0 7.20,0 a3.60,3.60 0 1,0 -7.20,0 Z M31.66,72.74 a3.60,3.60 0 1,0 7.20,0 a3.60,3.60 0 1,0 -7.20,0 Z M23.90,54.00 a3.60,3.60 0 1,0 7.20,0 a3.60,3.60 0 1,0 -7.20,0 Z M31.66,35.26 a3.60,3.60 0 1,0 7.20,0 a3.60,3.60 0 1,0 -7.20,0 Z" />
+    <path android:fillColor="#1E6BFF" android:pathData="M50.40,27.50 a3.60,3.60 0 1,0 7.20,0 a3.60,3.60 0 1,0 -7.20,0 Z" />
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="5" android:pathData="M38.50,54.00 a15.50,15.50 0 1,0 31.00,0 a15.50,15.50 0 1,0 -31.00,0 Z" />
+    <path android:fillColor="#1E6BFF" android:pathData="M48.40,54.00 a5.60,5.60 0 1,0 11.20,0 a5.60,5.60 0 1,0 -11.20,0 Z" />
 </vector>

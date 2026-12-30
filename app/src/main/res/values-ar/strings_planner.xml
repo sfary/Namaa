@@ -116,7 +116,7 @@
     <string name="task_overdue">متأخرة</string>
     <string name="task_empty_today">لا شيء مستحق اليوم</string>
     <string name="task_empty">لا توجد مهام هنا</string>
-    <string name="task_empty_body">أضف مهمة وحدد لها تاريخاً وسيذكرك نماء بها.</string>
+    <string name="task_empty_body">أضف مهمة وحدد لها تاريخاً وسيذكّرك التطبيق بها.</string>
     <string name="task_delete_confirm">حذف هذه المهمة ومهامها الفرعية؟</string>
     <string name="task_completed_next">تم. الموعد التالي: %1$s</string>
     <string name="task_subtasks_count">%1$d/%2$d</string>

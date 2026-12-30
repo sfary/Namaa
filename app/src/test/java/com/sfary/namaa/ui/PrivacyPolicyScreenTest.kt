@@ -30,7 +30,7 @@ class PrivacyPolicyScreenTest {
 
     @Test fun showsEverySectionInEnglish() {
         rule.setContent { NamaaTheme { PrivacyPolicyScreen(onBack = {}) } }
-        rule.onNodeWithText("Last updated: 18 December 2026").assertIsDisplayed()
+        rule.onNodeWithText("Last updated: 30 December 2026").assertIsDisplayed()
         PrivacyPolicy.sections.forEach { (title, _) -> rule.onNodeWithText(context.getString(title)).performScrollTo().assertIsDisplayed() }
         rule.onNodeWithText("Contact").performScrollTo().assertIsDisplayed()
         rule.onNodeWithTag("privacy_url").performScrollTo().assertIsDisplayed()
@@ -40,7 +40,9 @@ class PrivacyPolicyScreenTest {
     @Test fun policyNamesTheDeveloperAndStatesNoDataCollection() {
         val all = PrivacyPolicy.sections.joinToString("\n") { (t, b) -> context.getString(t) + "\n" + context.getString(b) }
         assertTrue(all.contains("Mohammed Ali Hamad"))
-        assertTrue(all.contains("Sfary Technology"))
+        assertTrue(all.contains("independent developer"))
+        assertTrue(!all.contains("Sfary Technology"))
+        assertTrue(all.contains("Tadbeer Life"))
         assertTrue(all.contains("does not collect, transmit, sell or share"))
         assertTrue(all.contains("https://github.com/sfary/Namaa/issues"))
     }
@@ -49,7 +51,7 @@ class PrivacyPolicyScreenTest {
     @Config(qualifiers = "ar")
     fun showsArabicPolicy() {
         rule.setContent { NamaaTheme { PrivacyPolicyScreen(onBack = {}) } }
-        rule.onNodeWithText("آخر تحديث: 18 ديسمبر 2026").assertIsDisplayed()
+        rule.onNodeWithText("آخر تحديث: 30 ديسمبر 2026").assertIsDisplayed()
         rule.onNodeWithText("الخلاصة").performScrollTo().assertIsDisplayed()
         rule.onNodeWithText("التواصل").performScrollTo().assertIsDisplayed()
         assertEquals("سياسة الخصوصية", context.getString(R.string.privacy_policy_title))

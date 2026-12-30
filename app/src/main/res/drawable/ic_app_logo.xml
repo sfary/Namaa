@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Full-colour logo used inside the app (About, lock screen): the helm on a navy rounded square. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp" android:height="96dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#0B1F3A" android:pathData="M30,6 L78,6 Q102,6 102,30 L102,78 Q102,102 78,102 L30,102 Q6,102 6,78 L6,30 Q6,6 30,6 Z" />
+    <group android:pivotX="54" android:pivotY="54" android:scaleX="1.3" android:scaleY="1.3">
+        <path android:strokeColor="#FFFFFF" android:strokeWidth="3.6" android:strokeLineCap="round" android:pathData="M54.00,48.00 L54.00,30.50 M58.24,49.76 L70.62,37.38 M60.00,54.00 L77.50,54.00 M58.24,58.24 L70.62,70.62 M54.00,60.00 L54.00,77.50 M49.76,58.24 L37.38,70.62 M48.00,54.00 L30.50,54.00 M49.76,49.76 L37.38,37.38" />
+        <path android:fillColor="#FFFFFF" android:pathData="M69.14,35.26 a3.60,3.60 0 1,0 7.20,0 a3.60,3.60 0 1,0 -7.20,0 Z M76.90,54.00 a3.60,3.60 0 1,0 7.20,0 a3.60,3.60 0 1,0 -7.20,0 Z M69.14,72.74 a3.60,3.60 0 1,0 7.20,0 a3.60,3.60 0 1,0 -7.20,0 Z M50.40,80.50 a3.60,3.60 0 1,0 7.20,0 a3.60,3.60 0 1,0 -7.20,0 Z M31.66,72.74 a3.60,3.60 0 1,0 7.20,0 a3.60,3.60 0 1,0 -7.20,0 Z M23.90,54.00 a3.60,3.60 0 1,0 7.20,0 a3.60,3.60 0 1,0 -7.20,0 Z M31.66,35.26 a3.60,3.60 0 1,0 7.20,0 a3.60,3.60 0 1,0 -7.20,0 Z" />
+        <path android:fillColor="#1E6BFF" android:pathData="M50.40,27.50 a3.60,3.60 0 1,0 7.20,0 a3.60,3.60 0 1,0 -7.20,0 Z" />
+        <path android:strokeColor="#FFFFFF" android:strokeWidth="5" android:pathData="M38.50,54.00 a15.50,15.50 0 1,0 31.00,0 a15.50,15.50 0 1,0 -31.00,0 Z" />
+        <path android:fillColor="#1E6BFF" android:pathData="M48.40,54.00 a5.60,5.60 0 1,0 11.20,0 a5.60,5.60 0 1,0 -11.20,0 Z" />
+    </group>
+</vector>

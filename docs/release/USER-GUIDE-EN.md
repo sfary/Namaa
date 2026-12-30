@@ -1,9 +1,9 @@
-# Namaa User Guide (English)
+# Tadbeer Life User Guide (English)
 
-**NAMAA | نماء — Personal Life Center** · version 1.0.0 · Sfary Technology
+**Tadbeer Life | تدبير حياتي — Personal Life Center** · version 1.0.0 · Mohammed Ali Hamad
 
-Namaa keeps your whole personal life — notes, money, goals, tasks, habits, calendar, projects, documents and assets —
-in one private app. Everything stays on your phone, encrypted. Namaa never connects to the internet.
+Tadbeer Life keeps your whole personal life — notes, money, goals, tasks, habits, calendar, projects, documents and assets —
+in one private app. Everything stays on your phone, encrypted. Tadbeer Life never connects to the internet.
 
 ## 1. Getting around
 The bottom bar has five places:
@@ -39,7 +39,7 @@ Tap ⚙ (tune icon) to **show, hide or reorder** cards. Every number comes from 
 4. **Categories**: rename the built-in ones or add your own; mark expenses fixed or variable.
 5. **Budgets**: monthly or annual, for one category or all spending, with an alert threshold (e.g. 80%). You get a
    notification when spending reaches the threshold and when it goes over.
-6. **Recurring income & bills**: salary, rent, subscriptions. Namaa reminds you before the due date; tap *Mark paid* /
+6. **Recurring income & bills**: salary, rent, subscriptions. Tadbeer Life reminds you before the due date; tap *Mark paid* /
    *Mark received* to record the real transaction (or *Skip*). Monthly items on the 31st fall on the last day of shorter months.
 7. **Debts & obligations**: money you owe or that is owed to you, with due dates, installments and **partial payments**
    (optionally recorded in an account). A debt closes automatically when fully paid.
@@ -47,14 +47,14 @@ Tap ⚙ (tune icon) to **show, hide or reorder** cards. Every number comes from 
 9. **Financial reports**: daily, weekly, monthly or annual income vs expenses, expenses by category, savings rate,
    12-month trend, balances, budget performance and debts.
 
-> Different currencies are always shown separately. Namaa never converts between currencies.
+> Different currencies are always shown separately. Tadbeer Life never converts between currencies.
 
 ## 5. Goals
 Create a goal with a category, dates, priority and status, and choose how progress is measured:
 **manual %**, **target value** (e.g. 24 books), **savings amount** (optionally linked to a savings account — its balance
 becomes the progress), **milestones** or **tasks**. The goal page gathers milestones, related tasks, money (record savings
 or goal expenses), linked notes and documents, files and the full **history**. For savings goals with a target date,
-Namaa shows how much you need to save per month.
+Tadbeer Life shows how much you need to save per month.
 
 ## 6. Planner: tasks and habits
 - **Quick add** a task for today at the top of *Today*.
@@ -71,7 +71,7 @@ dates, document expiry and maintenance. Add **events** (with location, repeat an
 
 Reminders keep their local clock time when you change time zone, and are scheduled again after the phone restarts.
 **Important:** reminders depend on Android. Allow notifications and, on Android 12+, *Exact alarms*
-(Settings → Notifications shows the current state). Some phones delay background work to save battery — allow Namaa
+(Settings → Notifications shows the current state). Some phones delay background work to save battery — allow Tadbeer Life
 to run unrestricted if reminders arrive late.
 
 ## 8. Projects
@@ -96,26 +96,26 @@ lessons and plans, and rate how it felt.
 
 ## 12. Settings
 Language, theme, primary currency, date format, digits (Western or Arabic-Indic), first day of week, notifications,
-security, backup, restore, export, storage and **About Namaa**.
+security, backup, restore, export, storage and **About Tadbeer Life**.
 
 ### Security
 - **PIN lock** (4–8 digits) and optional **biometric** unlock. The app locks when opened and after the delay you choose.
   After 5 wrong PINs you must wait 30 seconds, then longer.
-- **Block screenshots** hides Namaa in the recent-apps view.
-- There is **no PIN recovery**: if you forget it, uninstall Namaa (which erases its data) and restore your backup.
+- **Block screenshots** hides Tadbeer Life in the recent-apps view.
+- There is **no PIN recovery**: if you forget it, uninstall Tadbeer Life (which erases its data) and restore your backup.
 
 ### Backup & restore — please read
-- **Backup** creates one encrypted file (`.namaabak`) with all data and attachments, protected by a password you choose.
-  Namaa checks the file again after writing it and only then says *Backup created and verified*.
+- **Backup** creates one encrypted file (`.tadbeerbak`) with all data and attachments, protected by a password you choose.
+  Tadbeer Life checks the file again after writing it and only then says *Backup created and verified*.
   Save it **outside the phone** (computer, USB drive, your own cloud). **Without the password nobody can open it — not even you.**
 - **Restore** checks the whole file first, shows what it contains, and asks before replacing your data. If anything goes
   wrong during the restore, your previous data is put back automatically.
 - **Export** creates readable CSV files (transactions, tasks) and a ZIP of Markdown notes. Exports are **not** encrypted.
 
 ### Where your data lives
-All data is stored only on this phone in Namaa's private, encrypted storage. Namaa has no internet permission and Android
-cloud backup is off for Namaa. **Uninstalling Namaa or "Clear storage" deletes everything permanently.** Keep a recent backup.
+All data is stored only on this phone in Tadbeer Life's private, encrypted storage. Tadbeer Life has no internet permission and Android
+cloud backup is off for Tadbeer Life. **Uninstalling Tadbeer Life or "Clear storage" deletes everything permanently.** Keep a recent backup.
 
 ### Privacy policy
-Available offline in Settings → Privacy policy and from About Namaa. Online copy:
+Available offline in Settings → Privacy policy and from About Tadbeer Life. Online copy:
 https://sfary.github.io/Namaa/privacy-policy/

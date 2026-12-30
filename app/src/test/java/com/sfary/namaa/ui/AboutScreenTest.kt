@@ -1,7 +1,10 @@
 package com.sfary.namaa.ui
 
 import androidx.activity.ComponentActivity
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -25,13 +28,15 @@ class AboutScreenTest {
 
     @Test fun showsIdentityInEnglish() {
         show()
-        rule.onNodeWithText("NAMAA | نماء").assertIsDisplayed()
+        rule.onNodeWithText("Tadbeer Life | تدبير حياتي").assertIsDisplayed()
         rule.onNodeWithText("Personal Life Center").assertIsDisplayed()
         rule.onNodeWithText("Organize Your Life. Manage Your Future.").assertIsDisplayed()
         rule.onNodeWithText("Mohammed Ali Hamad").performScrollTo().assertIsDisplayed()
-        rule.onNodeWithText("Sfary Technology").performScrollTo().assertIsDisplayed()
         rule.onNodeWithText("2026").performScrollTo().assertIsDisplayed()
-        rule.onNodeWithText("© 2026 Sfary Technology. All rights reserved.").performScrollTo().assertIsDisplayed()
+        rule.onNodeWithText("© 2026 Mohammed Ali Hamad. All rights reserved.").performScrollTo().assertIsDisplayed()
+        // Published under a personal developer account: no company is named anywhere on the screen.
+        rule.onAllNodesWithText("Sfary", substring = true).assertCountEquals(0)
+        rule.onAllNodesWithTag("about_company").assertCountEquals(0)
     }
 
     @Test fun versionComesFromBuildConfig() {
@@ -51,5 +56,6 @@ class AboutScreenTest {
         rule.onNodeWithText("مركز الحياة الشخصية").assertIsDisplayed()
         rule.onNodeWithText("نظّم حياتك. أدِر مستقبلك.").assertIsDisplayed()
         rule.onNodeWithText("Mohammed Ali Hamad").performScrollTo().assertIsDisplayed()
+        rule.onNodeWithText("© 2026 Mohammed Ali Hamad. جميع الحقوق محفوظة.").performScrollTo().assertIsDisplayed()
     }
 }

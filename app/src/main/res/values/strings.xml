@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Namaa</string>
-    <string name="app_name_full" translatable="false">NAMAA | نماء</string>
-    <string name="app_name_en" translatable="false">NAMAA</string>
-    <string name="app_name_ar" translatable="false">نماء</string>
+    <string name="app_name">Tadbeer Life</string>
+    <string name="app_name_full" translatable="false">Tadbeer Life | تدبير حياتي</string>
+    <string name="app_name_en" translatable="false">Tadbeer Life</string>
+    <string name="app_name_ar" translatable="false">تدبير حياتي</string>
     <string name="app_subtitle">Personal Life Center</string>
     <string name="app_tagline">Organize Your Life. Manage Your Future.</string>
 
@@ -20,7 +20,7 @@
     <string name="module_assets">Assets &amp; Maintenance</string>
     <string name="module_reports">Reports &amp; Review</string>
     <string name="module_settings">Settings</string>
-    <string name="module_about">About Namaa</string>
+    <string name="module_about">About Tadbeer Life</string>
     <string name="module_pending_title">Not available yet</string>
     <string name="module_pending_body">This module is being built in development phase %1$d. Nothing is shown here until it works with your real data.</string>
 
@@ -76,17 +76,16 @@
 
     <!-- Data ownership statement -->
     <string name="data_statement_title">Where your data lives</string>
-    <string name="data_statement_body">All of your information is stored only on this device, inside Namaa\'s private, encrypted storage. Namaa has no internet permission, no account and no cloud service, and Android cloud backup is turned off for Namaa.\n\nUninstalling Namaa, or using \"Clear storage\" in Android settings, permanently deletes all data, including attachments and encryption keys. Nobody can recover it.\n\nThe only way to keep your data is an encrypted backup file that you create in Settings → Backup and store somewhere safe. Remember its password: it cannot be recovered.</string>
+    <string name="data_statement_body">All of your information is stored only on this device, inside Tadbeer Life\'s private, encrypted storage. Tadbeer Life has no internet permission, no account and no cloud service, and Android cloud backup is turned off for Tadbeer Life.\n\nUninstalling Tadbeer Life, or using \"Clear storage\" in Android settings, permanently deletes all data, including attachments and encryption keys. Nobody can recover it.\n\nThe only way to keep your data is an encrypted backup file that you create in Settings → Backup and store somewhere safe. Remember its password: it cannot be recovered.</string>
 
     <!-- About -->
     <string name="about_version">Version</string>
     <string name="about_build">Build number</string>
     <string name="about_first_release">First release</string>
     <string name="about_developer">Developed by</string>
-    <string name="about_company">Company</string>
-    <string name="about_description">Namaa brings your notes, money, goals, tasks, calendar, projects, documents and assets together in one private place on your phone. It works completely offline and keeps every piece of your information on your device.</string>
+    <string name="about_description">Tadbeer Life brings your notes, money, goals, tasks, calendar, projects, documents and assets together in one private place on your phone. It works completely offline and keeps every piece of your information on your device.</string>
     <string name="about_privacy_policy">Privacy policy</string>
-    <string name="about_copyright">© %1$s Sfary Technology. All rights reserved.</string>
+    <string name="about_copyright">© %1$s %2$s. All rights reserved.</string>
     <string name="about_offline_badge">Offline · Private · No AI in this version</string>
 
     <string name="day_saturday">Saturday</string>

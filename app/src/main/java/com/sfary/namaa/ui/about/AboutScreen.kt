@@ -49,7 +49,7 @@ fun AboutScreen(onBack: () -> Unit, onOpenPrivacyPolicy: () -> Unit = {}) {
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(Spacing.md),
         ) {
-            Image(painterResource(R.drawable.ic_namaa_logo), contentDescription = stringResource(R.string.app_name), modifier = Modifier.size(96.dp))
+            Image(painterResource(R.drawable.ic_app_logo), contentDescription = stringResource(R.string.app_name), modifier = Modifier.size(96.dp))
             Text(
                 stringResource(R.string.app_name_full),
                 style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold,
@@ -75,8 +75,6 @@ fun AboutScreen(onBack: () -> Unit, onOpenPrivacyPolicy: () -> Unit = {}) {
                 ThinDivider()
                 LabeledValue(stringResource(R.string.about_developer), stringResource(R.string.identity_developer), Modifier.testTag("about_developer"))
                 ThinDivider()
-                LabeledValue(stringResource(R.string.about_company), stringResource(R.string.identity_company), Modifier.testTag("about_company"))
-                ThinDivider()
                 LabeledValue(
                     stringResource(R.string.about_privacy_policy), stringResource(R.string.privacy_view),
                     Modifier.clickable(onClick = onOpenPrivacyPolicy).testTag("about_privacy"), valueColor = MaterialTheme.colorScheme.primary,
@@ -87,7 +85,7 @@ fun AboutScreen(onBack: () -> Unit, onOpenPrivacyPolicy: () -> Unit = {}) {
             }
             Spacer(Modifier.height(Spacing.sm))
             Text(
-                stringResource(R.string.about_copyright, stringResource(R.string.identity_first_release)),
+                stringResource(R.string.about_copyright, stringResource(R.string.identity_first_release), stringResource(R.string.identity_developer)),
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().testTag("about_copyright"),
             )

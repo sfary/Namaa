@@ -107,7 +107,7 @@ class BackupManager(
                     hashes.forEach { (name, h) -> setProperty("sha256.$name", h.first); setProperty("size.$name", h.second.toString()) }
                 }
                 zip.putNextEntry(ZipEntry(MANIFEST))
-                manifest.store(NonClosing(zip), "Namaa backup manifest")
+                manifest.store(NonClosing(zip), "Tadbeer Life backup manifest")
                 zip.closeEntry()
             }
         }
@@ -241,6 +241,6 @@ class BackupManager(
         const val DB_ENTRY = "database/namaa.db"
         const val ATT_PREFIX = "attachments/"
         const val MIME = "application/octet-stream"
-        fun suggestedName(now: java.time.LocalDateTime) = "namaa-backup-" + now.toString().take(16).replace(":", "").replace("T", "-") + ".namaabak"
+        fun suggestedName(now: java.time.LocalDateTime) = "tadbeer-backup-" + now.toString().take(16).replace(":", "").replace("T", "-") + ".tadbeerbak"
     }
 }

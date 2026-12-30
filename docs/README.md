@@ -1,4 +1,7 @@
-# Namaa documentation
+# Tadbeer Life documentation
+
+The app was renamed from *Namaa* to *Tadbeer Life* (تدبير حياتي) in phase 11. Phase reports 0–10 keep the original
+name as a historical record.
 
 | Phase | Document |
 |-------|----------|

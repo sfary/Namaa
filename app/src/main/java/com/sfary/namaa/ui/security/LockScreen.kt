@@ -89,7 +89,7 @@ fun LockScreen(biometricEnabled: Boolean, message: String? = null, onUnlocked: (
 
     Surface(Modifier.fillMaxSize().testTag("lock_screen"), color = MaterialTheme.colorScheme.background) {
         Column(Modifier.fillMaxSize().padding(Spacing.xl), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
-            Image(painterResource(R.drawable.ic_namaa_logo), contentDescription = null, modifier = Modifier.size(72.dp))
+            Image(painterResource(R.drawable.ic_app_logo), contentDescription = null, modifier = Modifier.size(72.dp))
             Spacer(Modifier.height(Spacing.lg))
             Text(message ?: stringResource(R.string.lock_title), style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
             Spacer(Modifier.height(Spacing.md))

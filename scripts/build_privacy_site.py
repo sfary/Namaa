@@ -107,13 +107,13 @@ def page(en: dict, ar: dict) -> str:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Namaa | نماء – {html.escape(en['privacy_policy_title'])} | {html.escape(ar['privacy_policy_title'])}</title>
-<meta name="description" content="Privacy Policy of the Namaa | نماء – Personal Life Center Android app by Sfary Technology.">
+<title>Tadbeer Life | تدبير حياتي – {html.escape(en['privacy_policy_title'])} | {html.escape(ar['privacy_policy_title'])}</title>
+<meta name="description" content="Privacy Policy of the Tadbeer Life | تدبير حياتي – Personal Life Center Android app by Mohammed Ali Hamad.">
 <style>{STYLE}</style>
 </head>
 <body>
 <header>
-<div class="brand">NAMAA | نماء</div>
+<div class="brand">Tadbeer Life | تدبير حياتي</div>
 <div class="sub">Personal Life Center · مركز الحياة الشخصية</div>
 <nav><a href="#en">English</a><a href="#ar" lang="ar">العربية</a></nav>
 </header>
@@ -121,7 +121,7 @@ def page(en: dict, ar: dict) -> str:
 {article("en", en)}
 {article("ar", ar)}
 </main>
-<footer>© 2026 Sfary Technology</footer>
+<footer>© 2026 Mohammed Ali Hamad</footer>
 </body>
 </html>
 """
@@ -132,11 +132,11 @@ INDEX = """<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Namaa | نماء</title>
+<title>Tadbeer Life | تدبير حياتي</title>
 <meta http-equiv="refresh" content="0; url=privacy-policy/">
 <link rel="canonical" href="privacy-policy/">
 </head>
-<body><p><a href="privacy-policy/">Namaa privacy policy · سياسة خصوصية نماء</a></p></body>
+<body><p><a href="privacy-policy/">Tadbeer Life privacy policy · سياسة خصوصية تدبير حياتي</a></p></body>
 </html>
 """
 

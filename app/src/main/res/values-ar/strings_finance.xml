@@ -137,7 +137,7 @@
     <string name="fin_assets_value">الأصول</string>
     <string name="fin_liabilities">الالتزامات (علي)</string>
     <string name="fin_receivables">المستحقات (لي)</string>
-    <string name="fin_net_worth_note">تُعرض المجاميع لكل عملة على حدة؛ لا يحوّل نماء بين العملات أبداً.</string>
+    <string name="fin_net_worth_note">تُعرض المجاميع لكل عملة على حدة؛ لا يحوّل التطبيق بين العملات أبداً.</string>
     <string name="fin_reports">التقارير المالية</string>
     <string name="fin_by_category">المصروفات حسب التصنيف</string>
     <string name="fin_income_by_category">الدخل حسب المصدر</string>

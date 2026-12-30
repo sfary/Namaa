@@ -1,7 +1,7 @@
-# Namaa 1.0.0 — Release Notes
+# Tadbeer Life 1.0.0 — Release Notes
 
-**NAMAA | نماء — Personal Life Center** · Sfary Technology · Developed by Mohammed Ali Hamad · First release 2026
-Version name `1.0.0`, build number (versionCode) `1`, package `com.sfary.namaa`, Android 8.0+ (API 26), target API 36.
+**Tadbeer Life | تدبير حياتي — Personal Life Center** · Developed by Mohammed Ali Hamad · First release 2026
+Version name `1.0.0`, build number (versionCode) `1`, package `io.github.sfary.tadbeer`, Android 8.0+ (API 26), target API 36.
 
 ## What's in 1.0.0
 | Module | Highlights |
@@ -30,7 +30,7 @@ Version name `1.0.0`, build number (versionCode) `1`, package `com.sfary.namaa`,
 Schema version 2 (v1 → v2 migration adds anchor dates for recurring bills and tasks). See [DATABASE.md](DATABASE.md).
 
 ## Known limitations
-- Reminder timing depends on Android: Doze, battery optimisation, or turned-off notification / exact-alarm permissions can delay or block reminders. Namaa shows the permission state but cannot guarantee delivery.
+- Reminder timing depends on Android: Doze, battery optimisation, or turned-off notification / exact-alarm permissions can delay or block reminders. Tadbeer Life shows the permission state but cannot guarantee delivery.
 - Currencies are not converted (no exchange rates offline); totals are shown per currency.
 - Rich text is a Markdown subset, not a WYSIWYG editor.
 - No home-screen widgets, cloud sync or tablet-specific layouts in 1.0.0.

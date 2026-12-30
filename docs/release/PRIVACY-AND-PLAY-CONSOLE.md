@@ -5,7 +5,7 @@
 |------|----------|
 | Source text (English) | `app/src/main/res/values/strings_privacy.xml` |
 | Source text (Arabic) | `app/src/main/res/values-ar/strings_privacy.xml` |
-| In the app (offline) | Settings → Privacy policy, and Settings → About Namaa → Privacy policy |
+| In the app (offline) | Settings → Privacy policy, and Settings → About Tadbeer Life → Privacy policy |
 | Public web page | https://sfary.github.io/Namaa/privacy-policy/ (English and Arabic on one page) |
 
 The web page is generated from the same strings by `scripts/build_privacy_site.py` and published by
@@ -14,24 +14,24 @@ The Android CI also runs the generator and fails if the two languages do not hav
 
 To change the policy: edit both `strings_privacy.xml` files, update `privacy_last_updated` in both, and push to `main`.
 
-## Google Play requirements and how Namaa meets them
-| Requirement | Namaa |
+## Google Play requirements and how Tadbeer Life meets them
+| Requirement | Tadbeer Life |
 |-------------|-------|
 | Public, active URL (not a PDF, no sign-in, not geofenced) | GitHub Pages URL above (the repository is public) |
 | Linked in Play Console | Paste the URL in **App content → Privacy policy** |
 | Available inside the app | Settings → Privacy policy (works offline) |
-| Names the app and the developer entity | Namaa; Mohammed Ali Hamad, Sfary Technology |
+| Names the app and the developer | Tadbeer Life; Mohammed Ali Hamad (independent developer) |
 | Contact for privacy questions | GitHub issues link, and the developer email shown on the Play listing |
 | Data accessed, collected, used and shared | Sections 1–7 |
 | Security practices | Section 3 |
 | Retention and deletion | Section 8 |
 | Matches the Data safety form | See the answers below |
 
-Make sure the developer name on the Play listing matches the policy (Mohammed Ali Hamad / Sfary Technology),
+Publish from a **personal** developer account. Make sure the developer name on the Play listing matches the policy (Mohammed Ali Hamad),
 and set a developer contact email in Play Console: the policy points to it.
 
 ## Suggested Data safety answers
-Google counts data as "collected" only when it is sent off the device. Namaa has no internet permission and
+Google counts data as "collected" only when it is sent off the device. Tadbeer Life has no internet permission and
 sends nothing, so:
 
 | Question | Answer |
@@ -56,7 +56,7 @@ by the app. Opening the online policy hands a link to the user's browser; the ap
 | Health | None |
 | Government app | No |
 | Foreground service permissions | Not required: no foreground service types are declared (WorkManager adds the generic permission only) |
-| Exact alarms | Namaa uses `SCHEDULE_EXACT_ALARM` (user-granted, not `USE_EXACT_ALARM`) for calendar and task reminders. No declaration form is needed; on Android 14+ the user is asked to allow it in Settings → Notifications. |
+| Exact alarms | Tadbeer Life uses `SCHEDULE_EXACT_ALARM` (user-granted, not `USE_EXACT_ALARM`) for calendar and task reminders. No declaration form is needed; on Android 14+ the user is asked to allow it in Settings → Notifications. |
 
 ## Permissions in the release build
 POST_NOTIFICATIONS, SCHEDULE_EXACT_ALARM, RECEIVE_BOOT_COMPLETED, USE_BIOMETRIC, USE_FINGERPRINT (added by

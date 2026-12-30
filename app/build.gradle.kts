@@ -7,7 +7,7 @@ plugins {
     alias(libs.plugins.ksp)
 }
 
-// Release signing is read from namaa/release-signing.properties (never committed) or environment
+// Release signing is read from release-signing.properties (never committed) or environment
 // variables. Without them the release build is signed with the debug key, which is fine for
 // testing but must be replaced for store distribution.
 val signingProps = Properties().apply {
@@ -23,7 +23,8 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.sfary.namaa"
+        // The store identity (applicationId) is Tadbeer Life; the Kotlin namespace keeps its original name.
+        applicationId = "io.github.sfary.tadbeer"
         minSdk = 26
         targetSdk = 36
         versionCode = 1

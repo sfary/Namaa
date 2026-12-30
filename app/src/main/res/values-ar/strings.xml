@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">نماء</string>
+    <string name="app_name">تدبير حياتي</string>
     <string name="app_subtitle">مركز الحياة الشخصية</string>
     <string name="app_tagline">نظّم حياتك. أدِر مستقبلك.</string>
 
@@ -16,7 +16,7 @@
     <string name="module_assets">الأصول والصيانة</string>
     <string name="module_reports">التقارير والمراجعة</string>
     <string name="module_settings">الإعدادات</string>
-    <string name="module_about">حول نماء</string>
+    <string name="module_about">حول تدبير حياتي</string>
     <string name="module_pending_title">غير متاح بعد</string>
     <string name="module_pending_body">يجري بناء هذه الوحدة في مرحلة التطوير %1$d. لن يظهر هنا شيء حتى تعمل ببياناتك الحقيقية.</string>
 
@@ -69,16 +69,15 @@
     <string name="settings_search_currency">ابحث عن عملة</string>
 
     <string name="data_statement_title">أين تُحفظ بياناتك</string>
-    <string name="data_statement_body">تُحفظ جميع معلوماتك على هذا الجهاز فقط، داخل التخزين الخاص والمشفّر لتطبيق نماء. لا يملك نماء صلاحية الوصول إلى الإنترنت، ولا يتطلب حساباً أو خدمة سحابية، كما أن النسخ الاحتياطي السحابي في أندرويد معطّل لتطبيق نماء.\n\nإلغاء تثبيت نماء، أو استخدام \"مسح مساحة التخزين\" في إعدادات أندرويد، يحذف جميع البيانات نهائياً، بما في ذلك المرفقات ومفاتيح التشفير، ولا يمكن لأحد استرجاعها.\n\nالطريقة الوحيدة للاحتفاظ ببياناتك هي ملف نسخة احتياطية مشفّر تُنشئه من الإعدادات ← النسخ الاحتياطي وتحفظه في مكان آمن. تذكّر كلمة مرورها، فلا يمكن استرجاعها.</string>
+    <string name="data_statement_body">تُحفظ جميع معلوماتك على هذا الجهاز فقط، داخل التخزين الخاص والمشفّر لتطبيق تدبير حياتي. لا يملك التطبيق صلاحية الوصول إلى الإنترنت، ولا يتطلب حساباً أو خدمة سحابية، كما أن النسخ الاحتياطي السحابي في أندرويد معطّل للتطبيق.\n\nإلغاء تثبيت التطبيق، أو استخدام \"مسح مساحة التخزين\" في إعدادات أندرويد، يحذف جميع البيانات نهائياً، بما في ذلك المرفقات ومفاتيح التشفير، ولا يمكن لأحد استرجاعها.\n\nالطريقة الوحيدة للاحتفاظ ببياناتك هي ملف نسخة احتياطية مشفّر تُنشئه من الإعدادات ← النسخ الاحتياطي وتحفظه في مكان آمن. تذكّر كلمة مرورها، فلا يمكن استرجاعها.</string>
 
     <string name="about_version">الإصدار</string>
     <string name="about_build">رقم البناء</string>
     <string name="about_first_release">الإصدار الأول</string>
     <string name="about_developer">تطوير</string>
-    <string name="about_company">الشركة</string>
-    <string name="about_description">يجمع نماء ملاحظاتك وأموالك وأهدافك ومهامك وتقويمك ومشاريعك ومستنداتك وأصولك في مكان واحد خاص على هاتفك. يعمل بالكامل دون اتصال بالإنترنت ويحتفظ بكل معلوماتك على جهازك.</string>
+    <string name="about_description">يجمع تدبير حياتي ملاحظاتك وأموالك وأهدافك ومهامك وتقويمك ومشاريعك ومستنداتك وأصولك في مكان واحد خاص على هاتفك. يعمل بالكامل دون اتصال بالإنترنت ويحتفظ بكل معلوماتك على جهازك.</string>
     <string name="about_privacy_policy">سياسة الخصوصية</string>
-    <string name="about_copyright">© %1$s Sfary Technology. جميع الحقوق محفوظة.</string>
+    <string name="about_copyright">© %1$s %2$s. جميع الحقوق محفوظة.</string>
     <string name="about_offline_badge">دون إنترنت · خاص · بلا ذكاء اصطناعي في هذا الإصدار</string>
 
     <string name="day_saturday">السبت</string>

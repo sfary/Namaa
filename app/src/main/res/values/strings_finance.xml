@@ -137,7 +137,7 @@
     <string name="fin_assets_value">Assets</string>
     <string name="fin_liabilities">Liabilities (I owe)</string>
     <string name="fin_receivables">Receivables (owed to me)</string>
-    <string name="fin_net_worth_note">Totals are kept separate per currency; Namaa never converts currencies.</string>
+    <string name="fin_net_worth_note">Totals are kept separate per currency; Tadbeer Life never converts currencies.</string>
     <string name="fin_reports">Financial reports</string>
     <string name="fin_by_category">Expenses by category</string>
     <string name="fin_income_by_category">Income by source</string>

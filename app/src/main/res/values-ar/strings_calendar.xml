@@ -56,7 +56,7 @@
     <string name="notif_exact_off">غير مسموح: قد يؤخر أندرويد التذكيرات بضع دقائق</string>
     <string name="notif_open_settings">فتح الإعدادات</string>
     <string name="notif_battery">تحسين البطارية</string>
-    <string name="notif_battery_body">توقف بعض الهواتف التذكيرات في الخلفية لتوفير البطارية. إذا تأخرت التذكيرات أو لم تصل، اسمح لنماء بالعمل دون قيود في إعدادات البطارية.</string>
+    <string name="notif_battery_body">توقف بعض الهواتف التذكيرات في الخلفية لتوفير البطارية. إذا تأخرت التذكيرات أو لم تصل، اسمح للتطبيق بالعمل دون قيود في إعدادات البطارية.</string>
     <string name="notif_types">ذكّرني بـ</string>
     <string name="notif_tasks">المهام</string>
     <string name="notif_calendar">الأحداث والتذكيرات المخصصة</string>
@@ -66,7 +66,7 @@
     <string name="notif_default_time">وقت التذكير الافتراضي</string>
     <string name="notif_document_days">التذكير قبل انتهاء المستند (أيام)</string>
     <string name="notif_test">إرسال إشعار تجريبي</string>
-    <string name="notif_test_title">اختبار نماء</string>
+    <string name="notif_test_title">اختبار تدبير حياتي</string>
     <string name="notif_test_body">الإشعارات تعمل.</string>
     <string name="notif_test_failed">تعذّر عرض الإشعار. تحقق من الإذن أعلاه.</string>
     <string name="notif_scheduled">%1$d تذكيراً مجدولاً للأيام الـ14 القادمة</string>

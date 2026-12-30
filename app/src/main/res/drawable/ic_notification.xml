@@ -1,8 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Status-bar icon: white helm silhouette. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp" android:height="24dp"
     android:viewportWidth="108" android:viewportHeight="108">
-    <path android:fillColor="#FFFFFF" android:pathData="M50,86 L58,86 L58,50 Q58,45 54,41 Q50,45 50,50 Z" />
-    <path android:fillColor="#FFFFFF" android:pathData="M58,57 C60,38 74,26 92,26 C92,45 78,58 58,58 Z" />
-    <path android:fillColor="#FFFFFF" android:pathData="M50,66 C48,49 35,40 16,40 C16,58 30,68 50,68 Z" />
+    <group android:pivotX="54" android:pivotY="54" android:scaleX="1.5" android:scaleY="1.5">
+        <path android:strokeColor="#FFFFFF" android:strokeWidth="3.6" android:strokeLineCap="round" android:pathData="M54.00,48.00 L54.00,30.50 M58.24,49.76 L70.62,37.38 M60.00,54.00 L77.50,54.00 M58.24,58.24 L70.62,70.62 M54.00,60.00 L54.00,77.50 M49.76,58.24 L37.38,70.62 M48.00,54.00 L30.50,54.00 M49.76,49.76 L37.38,37.38" />
+        <path android:fillColor="#FFFFFF" android:pathData="M69.14,35.26 a3.60,3.60 0 1,0 7.20,0 a3.60,3.60 0 1,0 -7.20,0 Z M76.90,54.00 a3.60,3.60 0 1,0 7.20,0 a3.60,3.60 0 1,0 -7.20,0 Z M69.14,72.74 a3.60,3.60 0 1,0 7.20,0 a3.60,3.60 0 1,0 -7.20,0 Z M50.40,80.50 a3.60,3.60 0 1,0 7.20,0 a3.60,3.60 0 1,0 -7.20,0 Z M31.66,72.74 a3.60,3.60 0 1,0 7.20,0 a3.60,3.60 0 1,0 -7.20,0 Z M23.90,54.00 a3.60,3.60 0 1,0 7.20,0 a3.60,3.60 0 1,0 -7.20,0 Z M31.66,35.26 a3.60,3.60 0 1,0 7.20,0 a3.60,3.60 0 1,0 -7.20,0 Z" />
+        <path android:fillColor="#FFFFFF" android:pathData="M50.40,27.50 a3.60,3.60 0 1,0 7.20,0 a3.60,3.60 0 1,0 -7.20,0 Z" />
+        <path android:strokeColor="#FFFFFF" android:strokeWidth="5" android:pathData="M38.50,54.00 a15.50,15.50 0 1,0 31.00,0 a15.50,15.50 0 1,0 -31.00,0 Z" />
+        <path android:fillColor="#FFFFFF" android:pathData="M48.40,54.00 a5.60,5.60 0 1,0 11.20,0 a5.60,5.60 0 1,0 -11.20,0 Z" />
+    </group>
 </vector>
