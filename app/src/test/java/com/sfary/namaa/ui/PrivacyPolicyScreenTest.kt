@@ -2,6 +2,7 @@ package com.sfary.namaa.ui
 
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -33,8 +34,7 @@ class PrivacyPolicyScreenTest {
         rule.onNodeWithText("Last updated: 30 December 2026").assertIsDisplayed()
         PrivacyPolicy.sections.forEach { (title, _) -> rule.onNodeWithText(context.getString(title)).performScrollTo().assertIsDisplayed() }
         rule.onNodeWithText("Contact").performScrollTo().assertIsDisplayed()
-        rule.onNodeWithTag("privacy_url").performScrollTo().assertIsDisplayed()
-        rule.onNodeWithText("https://sfary.github.io/Namaa/privacy-policy/").assertIsDisplayed()
+        rule.onNodeWithTag("privacy_url").performScrollTo().assertIsDisplayed().assertTextEquals("https://sfary.github.io/Namaa/privacy-policy/")
     }
 
     @Test fun policyNamesTheDeveloperAndStatesNoDataCollection() {
