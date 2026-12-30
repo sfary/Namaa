@@ -186,6 +186,7 @@ fun linkTypeLabel(t: OwnerType): String = stringResource(
         OwnerType.HABIT -> R.string.link_type_habit
         OwnerType.MAINTENANCE -> R.string.link_type_asset
         OwnerType.ACCOUNT -> R.string.link_type_account
+        OwnerType.MEMBER -> R.string.link_type_member
     },
 )
 

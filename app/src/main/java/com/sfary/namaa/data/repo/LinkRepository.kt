@@ -39,7 +39,7 @@ class LinkRepository(private val dbProvider: () -> NamaaDatabase, private val ti
 
 /** Which record types can be link targets, and how to find their titles. Extended as modules are added. */
 object LinkTargets {
-    val supported: List<OwnerType> = listOf(OwnerType.NOTE, OwnerType.GOAL, OwnerType.TASK, OwnerType.PROJECT, OwnerType.DOCUMENT, OwnerType.ASSET, OwnerType.EVENT, OwnerType.HABIT, OwnerType.DEBT)
+    val supported: List<OwnerType> = listOf(OwnerType.NOTE, OwnerType.GOAL, OwnerType.TASK, OwnerType.PROJECT, OwnerType.DOCUMENT, OwnerType.ASSET, OwnerType.EVENT, OwnerType.HABIT, OwnerType.DEBT, OwnerType.MEMBER)
 
     suspend fun title(db: NamaaDatabase, type: OwnerType, id: Long): String? = when (type) {
         OwnerType.NOTE -> db.noteDao().get(id)?.takeIf { it.deletedAt == null }?.let { it.title.ifBlank { "#${it.id}" } }
@@ -52,10 +52,12 @@ object LinkTargets {
         OwnerType.DOCUMENT -> db.vaultDao().document(id)?.title
         OwnerType.ASSET -> db.vaultDao().asset(id)?.name
         OwnerType.EVENT -> db.calendarDao().event(id)?.title
+        OwnerType.MEMBER -> db.familyDao().member(id)?.name
         else -> null
     }
 
-    suspend fun search(db: NamaaDatabase, type: OwnerType, q: String): List<LinkedItem> = db.linkSearchDao().let { dao ->
+    suspend fun search(db: NamaaDatabase, type: OwnerType, q: String): List<LinkedItem> =
+        if (type == OwnerType.MEMBER) db.familyDao().searchMembers(q).map { LinkedItem(type, it.id, it.name) } else db.linkSearchDao().let { dao ->
         when (type) {
             OwnerType.NOTE -> db.noteDao().searchTitles(q)
             OwnerType.GOAL -> dao.goals(q)

@@ -62,4 +62,18 @@ val MIGRATION_4_5 = object : Migration(4, 5) {
     }
 }
 
-val ALL_MIGRATIONS = arrayOf(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5)
+/** v5 → v6: family members, occasions and gift ideas. */
+val MIGRATION_5_6 = object : Migration(5, 6) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        listOf(
+            "CREATE TABLE IF NOT EXISTS `family_members` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `name` TEXT NOT NULL, `relation` TEXT NOT NULL, `birthDate` INTEGER, `notes` TEXT NOT NULL, `createdAt` INTEGER NOT NULL, `updatedAt` INTEGER NOT NULL)",
+            "CREATE TABLE IF NOT EXISTS `occasions` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `title` TEXT NOT NULL, `type` TEXT NOT NULL, `date` INTEGER NOT NULL, `yearly` INTEGER NOT NULL, `memberId` INTEGER, `remindDaysBefore` INTEGER NOT NULL, `budgetMinor` INTEGER, `currency` TEXT, `notes` TEXT NOT NULL, `createdAt` INTEGER NOT NULL, `updatedAt` INTEGER NOT NULL, FOREIGN KEY(`memberId`) REFERENCES `family_members`(`id`) ON UPDATE NO ACTION ON DELETE SET NULL )",
+            "CREATE INDEX IF NOT EXISTS `index_occasions_memberId` ON `occasions` (`memberId`)",
+            "CREATE TABLE IF NOT EXISTS `gift_ideas` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `memberId` INTEGER, `occasionId` INTEGER, `title` TEXT NOT NULL, `priceMinor` INTEGER, `currency` TEXT, `isBought` INTEGER NOT NULL, `createdAt` INTEGER NOT NULL, FOREIGN KEY(`memberId`) REFERENCES `family_members`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE , FOREIGN KEY(`occasionId`) REFERENCES `occasions`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+            "CREATE INDEX IF NOT EXISTS `index_gift_ideas_memberId` ON `gift_ideas` (`memberId`)",
+            "CREATE INDEX IF NOT EXISTS `index_gift_ideas_occasionId` ON `gift_ideas` (`occasionId`)",
+        ).forEach(db::execSQL)
+    }
+}
+
+val ALL_MIGRATIONS = arrayOf(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6)

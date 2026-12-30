@@ -126,6 +126,7 @@ class ReminderPlanner(private val context: Context, private val db: () -> NamaaD
         if (s.notifyAdhkar) planAdhkar(range, s, ::add)
         if (s.notifyFinance) planSubscriptions(range, defaultTime, f, ::add)
         if (s.notifyMedications) planMedications(now, end, defaultTime, ::add)
+        if (s.notifyFamily) planFamily(today, defaultTime, ::add)
 
         // Snoozed reminders survive restarts because they live in the database.
         dao.activeSnoozes(System.currentTimeMillis()).forEach { sn ->
@@ -193,6 +194,21 @@ class ReminderPlanner(private val context: Context, private val db: () -> NamaaD
                     add(PlannedReminder("medstock:${m.id}:$d", d.atTime(at), Channel.MEDICATIONS, context.getString(R.string.rem_stock_title, m.name),
                         context.getString(R.string.rem_stock_text), "namaa://medications"))
                 }
+            }
+        }
+    }
+
+    /** Birthdays and occasions: N days before and on the day, at the default reminder time. */
+    private suspend fun planFamily(today: LocalDate, at: LocalTime, add: (PlannedReminder) -> Unit) {
+        com.sfary.namaa.data.repo.FamilyRepository.upcoming(db().familyDao().members(), db().familyDao().occasions(), today, HORIZON_DAYS + 61).forEach { o ->
+            val title = when (o.kind) {
+                com.sfary.namaa.data.repo.UpcomingKind.BIRTHDAY -> context.getString(R.string.fam_birthday_of, o.title)
+                else -> o.title
+            }
+            val link = if (o.kind == com.sfary.namaa.data.repo.UpcomingKind.BIRTHDAY) "namaa://family/member/${o.sourceId}" else "namaa://family/occasion/${o.sourceId}"
+            listOf(o.remindDaysBefore.toLong(), 0L).distinct().forEach { before ->
+                val text = if (before == 0L) context.getString(R.string.rem_occasion_today) else context.getString(R.string.rem_occasion_soon, before.toInt())
+                add(PlannedReminder("fam:${o.kind.name}:${o.sourceId}:${o.next}:$before", o.next.minusDays(before).atTime(at), Channel.FAMILY, title, text, link))
             }
         }
     }

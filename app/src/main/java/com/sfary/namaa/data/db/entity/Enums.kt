@@ -1,7 +1,7 @@
 package com.sfary.namaa.data.db.entity
 
 /** Enums are stored by name (TEXT), so reordering constants never corrupts data. */
-enum class OwnerType { NOTE, TRANSACTION, GOAL, TASK, PROJECT, DOCUMENT, ASSET, EVENT, DEBT, HABIT, MAINTENANCE, ACCOUNT }
+enum class OwnerType { NOTE, TRANSACTION, GOAL, TASK, PROJECT, DOCUMENT, ASSET, EVENT, DEBT, HABIT, MAINTENANCE, ACCOUNT, MEMBER }
 
 enum class NoteKind { NOTE, JOURNAL }
 

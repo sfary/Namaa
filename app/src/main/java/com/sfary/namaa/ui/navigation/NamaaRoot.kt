@@ -146,6 +146,9 @@ fun NamaaRoot(navController: NavHostController = rememberNavController(), deepLi
             composable(Routes.DATA_STATEMENT) { DataStatementScreen(onBack = { navController.popBackStack() }) }
             composable(Routes.NOTES) { NotesScreen(navController) }
             composable(Routes.ADHKAR) { com.sfary.namaa.ui.adhkar.AdhkarHomeScreen(navController) }
+            composable(Routes.FAMILY) { com.sfary.namaa.ui.family.FamilyScreen(navController) }
+            composable(Routes.MEMBER_EDITOR) { e -> com.sfary.namaa.ui.family.MemberEditorScreen(navController, e.longArg("id")) }
+            composable(Routes.OCCASION_EDITOR) { e -> com.sfary.namaa.ui.family.OccasionEditorScreen(navController, e.longArg("id")) }
             composable(Routes.MEDICATIONS) { com.sfary.namaa.ui.medications.MedicationsScreen(navController) }
             composable(Routes.MEDICATION_EDITOR) { e -> com.sfary.namaa.ui.medications.MedicationEditorScreen(navController, e.longArg("id")) }
             composable(Routes.SUBSCRIPTIONS) { com.sfary.namaa.ui.subscriptions.SubscriptionsScreen(navController) }

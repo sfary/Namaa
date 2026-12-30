@@ -46,6 +46,7 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
             adhkarEveningMinutes = p[K.adhkarEvening] ?: d.adhkarEveningMinutes,
             dhikrHaptics = p[K.dhikrHaptics] ?: d.dhikrHaptics,
             notifyMedications = p[K.notifyMedications] ?: d.notifyMedications,
+            notifyFamily = p[K.notifyFamily] ?: d.notifyFamily,
             pinHash = p[K.pinHash],
             biometricEnabled = p[K.biometric] ?: d.biometricEnabled,
             autoLockSeconds = p[K.autoLock] ?: d.autoLockSeconds,
@@ -76,6 +77,7 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
         p[K.adhkarEvening] = s.adhkarEveningMinutes
         p[K.dhikrHaptics] = s.dhikrHaptics
         p[K.notifyMedications] = s.notifyMedications
+        p[K.notifyFamily] = s.notifyFamily
         if (s.pinHash != null) p[K.pinHash] = s.pinHash else p.remove(K.pinHash)
         p[K.biometric] = s.biometricEnabled
         p[K.autoLock] = s.autoLockSeconds
@@ -105,6 +107,7 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
         val adhkarEvening = intPreferencesKey("adhkar_evening_minutes")
         val dhikrHaptics = booleanPreferencesKey("dhikr_haptics")
         val notifyMedications = booleanPreferencesKey("notify_medications")
+        val notifyFamily = booleanPreferencesKey("notify_family")
         val pinHash = stringPreferencesKey("pin_hash")
         val biometric = booleanPreferencesKey("biometric")
         val autoLock = intPreferencesKey("auto_lock_seconds")

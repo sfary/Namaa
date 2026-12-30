@@ -8,6 +8,7 @@ import androidx.compose.material.icons.filled.Assessment
 import androidx.compose.material.icons.filled.Autorenew
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.Checklist
+import androidx.compose.material.icons.filled.FamilyRestroom
 import androidx.compose.material.icons.filled.Flag
 import androidx.compose.material.icons.filled.Folder
 import androidx.compose.material.icons.filled.Home
@@ -36,6 +37,11 @@ object Routes {
     const val ADHKAR_GOALS = "adhkar/goals"
     const val SUBSCRIPTIONS = "subscriptions"
     const val MEDICATIONS = "medications"
+    const val FAMILY = "family"
+    const val MEMBER_EDITOR = "family/member/{id}"
+    const val OCCASION_EDITOR = "family/occasion/{id}"
+    fun memberEditor(id: Long) = "family/member/$id"
+    fun occasionEditor(id: Long) = "family/occasion/$id"
     const val MEDICATION_EDITOR = "medication/edit/{id}"
     fun medicationEditor(id: Long) = "medication/edit/$id"
     const val SUBSCRIPTION_DETAIL = "subscription/{id}"
@@ -136,6 +142,7 @@ object Routes {
             Regex("adhkar(/(counter|goals|session/(MORNING|EVENING)))?") to { p: String -> p },
             Regex("subscription/\\d+") to { p: String -> p },
             Regex("medications") to { p: String -> p },
+            Regex("family(/(member|occasion)/\\d+)?") to { p: String -> p },
         )
         return known.firstOrNull { it.first.matches(path) }?.second?.invoke(path) ?: HOME
     }
@@ -153,6 +160,7 @@ object Routes {
         OwnerType.PROJECT -> projectDetail(id)
         OwnerType.DOCUMENT -> documentDetail(id)
         OwnerType.ASSET, OwnerType.MAINTENANCE -> assetDetail(id)
+        OwnerType.MEMBER -> memberEditor(id)
     }
 }
 
@@ -174,6 +182,7 @@ enum class Module(@param:StringRes val title: Int, val icon: ImageVector, val ph
     ADHKAR(R.string.module_adhkar, Icons.Filled.WbTwilight, 12, Routes.ADHKAR),
     SUBSCRIPTIONS(R.string.module_subscriptions, Icons.Filled.Autorenew, 13, Routes.SUBSCRIPTIONS),
     MEDICATIONS(R.string.module_medications, Icons.Filled.Medication, 14, Routes.MEDICATIONS),
+    FAMILY(R.string.module_family, Icons.Filled.FamilyRestroom, 15, Routes.FAMILY),
     PROJECTS(R.string.module_projects, Icons.Filled.Work, 6, Routes.PROJECTS),
     DOCUMENTS(R.string.module_documents, Icons.Filled.Folder, 6, Routes.DOCUMENTS),
     ASSETS(R.string.module_assets, Icons.Filled.Inventory2, 6, Routes.ASSETS),

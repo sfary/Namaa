@@ -11,6 +11,7 @@ import com.sfary.namaa.data.db.dao.ActivityDao
 import com.sfary.namaa.data.db.dao.AdhkarDao
 import com.sfary.namaa.data.db.dao.SubscriptionDao
 import com.sfary.namaa.data.db.dao.MedicationDao
+import com.sfary.namaa.data.db.dao.FamilyDao
 import com.sfary.namaa.data.db.dao.AttachmentDao
 import com.sfary.namaa.data.db.dao.CalendarDao
 import com.sfary.namaa.data.db.dao.FinanceDao
@@ -32,6 +33,9 @@ import com.sfary.namaa.data.db.entity.DhikrGoalEntity
 import com.sfary.namaa.data.db.entity.SubscriptionEntity
 import com.sfary.namaa.data.db.entity.MedicationEntity
 import com.sfary.namaa.data.db.entity.MedicationDoseEntity
+import com.sfary.namaa.data.db.entity.FamilyMemberEntity
+import com.sfary.namaa.data.db.entity.OccasionEntity
+import com.sfary.namaa.data.db.entity.GiftIdeaEntity
 import com.sfary.namaa.data.db.entity.SubscriptionRenewalEntity
 import com.sfary.namaa.data.db.entity.AssetEntity
 import com.sfary.namaa.data.db.entity.AttachmentEntity
@@ -80,6 +84,8 @@ import com.sfary.namaa.data.db.entity.TransactionEntity
         SubscriptionEntity::class, SubscriptionRenewalEntity::class,
         // v5: medications (reminders and home stock)
         MedicationEntity::class, MedicationDoseEntity::class,
+        // v6: family and occasions
+        FamilyMemberEntity::class, OccasionEntity::class, GiftIdeaEntity::class,
     ],
 )
 @TypeConverters(Converters::class)
@@ -99,9 +105,10 @@ abstract class NamaaDatabase : RoomDatabase() {
     abstract fun adhkarDao(): AdhkarDao
     abstract fun subscriptionDao(): SubscriptionDao
     abstract fun medicationDao(): MedicationDao
+    abstract fun familyDao(): FamilyDao
 
     companion object {
-        const val SCHEMA_VERSION = 5
+        const val SCHEMA_VERSION = 6
         const val FILE_NAME = "namaa.db"
 
         /** All migrations, in order. Destructive fallback is never enabled. */

@@ -8,6 +8,7 @@ import com.sfary.namaa.data.db.migrations.MIGRATION_1_2
 import com.sfary.namaa.data.db.migrations.MIGRATION_2_3
 import com.sfary.namaa.data.db.migrations.MIGRATION_3_4
 import com.sfary.namaa.data.db.migrations.MIGRATION_4_5
+import com.sfary.namaa.data.db.migrations.MIGRATION_5_6
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -57,6 +58,15 @@ class MigrationTest {
         val db = helper.runMigrationsAndValidate("mig-test-5", 5, true, MIGRATION_4_5)
         db.execSQL("INSERT INTO medications (name, dose, unitsPerDose, timesOfDay, daysMask, startDate, forWhom, unitLabel, lowStockDays, notes, isActive, createdAt, updatedAt) VALUES ('D', '', 1, '480', 0, 1, '', '', 5, '', 1, 0, 0)")
         db.query("SELECT COUNT(*) FROM medications").use { it.moveToFirst(); assertEquals(1, it.getInt(0)) }
+        db.close()
+    }
+
+    @Test fun migrate5To6AddsFamily() {
+        helper.createDatabase("mig-test-6", 5).close()
+        val db = helper.runMigrationsAndValidate("mig-test-6", 6, true, MIGRATION_5_6)
+        db.execSQL("INSERT INTO family_members (name, relation, notes, createdAt, updatedAt) VALUES ('Sara', 'DAUGHTER', '', 0, 0)")
+        db.execSQL("INSERT INTO occasions (title, type, date, yearly, memberId, remindDaysBefore, notes, createdAt, updatedAt) VALUES ('Eid', 'OCCASION', 1, 1, 1, 3, '', 0, 0)")
+        db.query("SELECT COUNT(*) FROM occasions").use { it.moveToFirst(); assertEquals(1, it.getInt(0)) }
         db.close()
     }
 

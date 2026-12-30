@@ -30,6 +30,8 @@ data class AppSettings(
     val dhikrHaptics: Boolean = true,
     /** Medication dose reminders and low-stock alerts. */
     val notifyMedications: Boolean = true,
+    /** Birthday and occasion reminders. */
+    val notifyFamily: Boolean = true,
     val pinHash: String? = null,
     val biometricEnabled: Boolean = false,
     val autoLockSeconds: Int = 60,
