@@ -5,6 +5,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Notes
 import androidx.compose.material.icons.filled.AccountBalanceWallet
 import androidx.compose.material.icons.filled.Assessment
+import androidx.compose.material.icons.filled.Autorenew
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.Checklist
 import androidx.compose.material.icons.filled.Flag
@@ -32,6 +33,11 @@ object Routes {
     const val ADHKAR_SESSION = "adhkar/session/{session}"
     const val ADHKAR_COUNTER = "adhkar/counter"
     const val ADHKAR_GOALS = "adhkar/goals"
+    const val SUBSCRIPTIONS = "subscriptions"
+    const val SUBSCRIPTION_DETAIL = "subscription/{id}"
+    const val SUBSCRIPTION_EDITOR = "subscription/edit/{id}"
+    fun subscriptionDetail(id: Long) = "subscription/$id"
+    fun subscriptionEditor(id: Long) = "subscription/edit/$id"
     fun adhkarSession(kind: com.sfary.namaa.adhkar.AdhkarSessionKind) = "adhkar/session/${kind.name}"
     const val PRIVACY_POLICY = "settings/privacy"
     const val PENDING = "pending/{module}"
@@ -124,6 +130,7 @@ object Routes {
             Regex("finance/(recurring|budgets)") to { p: String -> p },
             Regex("(calendar|settings/notifications|home|planner|finance)") to { p: String -> p },
             Regex("adhkar(/(counter|goals|session/(MORNING|EVENING)))?") to { p: String -> p },
+            Regex("subscription/\\d+") to { p: String -> p },
         )
         return known.firstOrNull { it.first.matches(path) }?.second?.invoke(path) ?: HOME
     }
@@ -160,6 +167,7 @@ enum class Module(@param:StringRes val title: Int, val icon: ImageVector, val ph
     NOTES(R.string.module_notes, Icons.AutoMirrored.Filled.Notes, 2, Routes.NOTES),
     GOALS(R.string.module_goals, Icons.Filled.Flag, 4, Routes.GOALS),
     ADHKAR(R.string.module_adhkar, Icons.Filled.WbTwilight, 12, Routes.ADHKAR),
+    SUBSCRIPTIONS(R.string.module_subscriptions, Icons.Filled.Autorenew, 13, Routes.SUBSCRIPTIONS),
     PROJECTS(R.string.module_projects, Icons.Filled.Work, 6, Routes.PROJECTS),
     DOCUMENTS(R.string.module_documents, Icons.Filled.Folder, 6, Routes.DOCUMENTS),
     ASSETS(R.string.module_assets, Icons.Filled.Inventory2, 6, Routes.ASSETS),

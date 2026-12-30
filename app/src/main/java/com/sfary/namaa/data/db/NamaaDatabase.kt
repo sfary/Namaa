@@ -9,6 +9,7 @@ import androidx.sqlite.db.SupportSQLiteDatabase
 import androidx.sqlite.db.SupportSQLiteOpenHelper
 import com.sfary.namaa.data.db.dao.ActivityDao
 import com.sfary.namaa.data.db.dao.AdhkarDao
+import com.sfary.namaa.data.db.dao.SubscriptionDao
 import com.sfary.namaa.data.db.dao.AttachmentDao
 import com.sfary.namaa.data.db.dao.CalendarDao
 import com.sfary.namaa.data.db.dao.FinanceDao
@@ -27,6 +28,8 @@ import com.sfary.namaa.data.db.entity.DhikrCountEntity
 import com.sfary.namaa.data.db.entity.DhikrCounterEntity
 import com.sfary.namaa.data.db.entity.DhikrEntity
 import com.sfary.namaa.data.db.entity.DhikrGoalEntity
+import com.sfary.namaa.data.db.entity.SubscriptionEntity
+import com.sfary.namaa.data.db.entity.SubscriptionRenewalEntity
 import com.sfary.namaa.data.db.entity.AssetEntity
 import com.sfary.namaa.data.db.entity.AttachmentEntity
 import com.sfary.namaa.data.db.entity.BudgetEntity
@@ -70,6 +73,8 @@ import com.sfary.namaa.data.db.entity.TransactionEntity
         MaintenanceRecordEntity::class, ReviewEntity::class,
         // v3: adhkar
         DhikrEntity::class, DhikrCountEntity::class, DhikrGoalEntity::class, DhikrCounterEntity::class, AdhkarProgressEntity::class,
+        // v4: subscriptions
+        SubscriptionEntity::class, SubscriptionRenewalEntity::class,
     ],
 )
 @TypeConverters(Converters::class)
@@ -87,9 +92,10 @@ abstract class NamaaDatabase : RoomDatabase() {
     abstract fun vaultDao(): VaultDao
     abstract fun reportsDao(): ReportsDao
     abstract fun adhkarDao(): AdhkarDao
+    abstract fun subscriptionDao(): SubscriptionDao
 
     companion object {
-        const val SCHEMA_VERSION = 3
+        const val SCHEMA_VERSION = 4
         const val FILE_NAME = "namaa.db"
 
         /** All migrations, in order. Destructive fallback is never enabled. */

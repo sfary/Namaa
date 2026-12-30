@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Subscriptions module (phase 13). -->
+<resources>
+    <string name="module_subscriptions">Subscriptions</string>
+    <string name="rem_subscription_text">Renews on %2$s: %1$s</string>
+    <string name="rem_trial_text">Free trial ends on %1$s</string>
+    <string name="sub_error_remind_days">Enter a number of days from 0 to 60.</string>
+    <string name="sub_new">New subscription</string>
+    <string name="sub_edit">Edit subscription</string>
+    <string name="sub_empty">Add the apps, services and plans you pay for regularly to see their total cost and get a reminder before each renewal.</string>
+    <string name="sub_totals">What you pay</string>
+    <string name="sub_per_month">Per month (average)</string>
+    <string name="sub_per_year">Per year</string>
+    <string name="sub_totals_note">Active subscriptions only. Each currency is shown on its own.</string>
+    <string name="sub_due">Renewal due</string>
+    <string name="sub_renews_today">Renews today</string>
+    <string name="sub_renews_in">Renews in %1$d days</string>
+    <string name="sub_next_renewal">Next renewal</string>
+    <string name="sub_status">Status</string>
+    <string name="sub_status_active">Active</string>
+    <string name="sub_status_paused">Paused</string>
+    <string name="sub_status_cancelled">Cancelled</string>
+    <string name="sub_trial_ends">Free trial ends</string>
+    <string name="sub_renew_record">Renewed: record the expense</string>
+    <string name="sub_renew_no_record">Renewed without recording an expense</string>
+    <string name="sub_renew_mark">Mark as renewed</string>
+    <string name="sub_no_account_note">Link an account to record each renewal as an expense.</string>
+    <string name="sub_history">Renewals</string>
+    <string name="sub_history_empty">No renewals confirmed yet.</string>
+    <string name="sub_recorded">expense recorded</string>
+    <string name="sub_delete_body">Delete this subscription and its renewal history? Expenses already recorded stay in your accounts.</string>
+    <string name="sub_name">Name</string>
+    <string name="sub_cycle">Renews every</string>
+    <string name="sub_cycle_weekly">Week</string>
+    <string name="sub_cycle_monthly">Month</string>
+    <string name="sub_cycle_quarterly">3 months</string>
+    <string name="sub_cycle_semiannual">6 months</string>
+    <string name="sub_cycle_yearly">Year</string>
+    <string name="sub_no_account">No account</string>
+    <string name="sub_remind_days">Remind me this many days before</string>
+    <string name="sub_notes">Notes (for example how to cancel)</string>
+</resources>

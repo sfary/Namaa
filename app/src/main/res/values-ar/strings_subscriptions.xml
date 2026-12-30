@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Subscriptions module (phase 13). -->
+<resources>
+    <string name="module_subscriptions">الاشتراكات</string>
+    <string name="rem_subscription_text">يتجدد في %2$s: %1$s</string>
+    <string name="rem_trial_text">تنتهي الفترة التجريبية في %1$s</string>
+    <string name="sub_error_remind_days">أدخل عدد أيام من 0 إلى 60.</string>
+    <string name="sub_new">اشتراك جديد</string>
+    <string name="sub_edit">تعديل الاشتراك</string>
+    <string name="sub_empty">أضف التطبيقات والخدمات والباقات التي تدفع لها بانتظام لترى تكلفتها الإجمالية وتصلك تذكرة قبل كل تجديد.</string>
+    <string name="sub_totals">ما تدفعه</string>
+    <string name="sub_per_month">شهرياً (متوسط)</string>
+    <string name="sub_per_year">سنوياً</string>
+    <string name="sub_totals_note">الاشتراكات النشطة فقط، وكل عملة على حدة.</string>
+    <string name="sub_due">التجديد مستحق</string>
+    <string name="sub_renews_today">يتجدد اليوم</string>
+    <string name="sub_renews_in">يتجدد بعد %1$d يوم</string>
+    <string name="sub_next_renewal">التجديد القادم</string>
+    <string name="sub_status">الحالة</string>
+    <string name="sub_status_active">نشط</string>
+    <string name="sub_status_paused">متوقف مؤقتاً</string>
+    <string name="sub_status_cancelled">ملغى</string>
+    <string name="sub_trial_ends">نهاية الفترة التجريبية</string>
+    <string name="sub_renew_record">تم التجديد: سجّل المصروف</string>
+    <string name="sub_renew_no_record">تم التجديد دون تسجيل مصروف</string>
+    <string name="sub_renew_mark">تأكيد التجديد</string>
+    <string name="sub_no_account_note">اربط حساباً لتسجيل كل تجديد كمصروف.</string>
+    <string name="sub_history">سجل التجديدات</string>
+    <string name="sub_history_empty">لم يُؤكَّد أي تجديد بعد.</string>
+    <string name="sub_recorded">سُجّل كمصروف</string>
+    <string name="sub_delete_body">حذف هذا الاشتراك وسجل تجديداته؟ تبقى المصروفات المسجلة في حساباتك.</string>
+    <string name="sub_name">الاسم</string>
+    <string name="sub_cycle">يتجدد كل</string>
+    <string name="sub_cycle_weekly">أسبوع</string>
+    <string name="sub_cycle_monthly">شهر</string>
+    <string name="sub_cycle_quarterly">3 أشهر</string>
+    <string name="sub_cycle_semiannual">6 أشهر</string>
+    <string name="sub_cycle_yearly">سنة</string>
+    <string name="sub_no_account">بدون حساب</string>
+    <string name="sub_remind_days">ذكّرني قبل التجديد بعدد أيام</string>
+    <string name="sub_notes">ملاحظات (مثل طريقة الإلغاء)</string>
+</resources>

@@ -120,6 +120,7 @@ class ReminderPlanner(private val context: Context, private val db: () -> NamaaD
         }
 
         if (s.notifyAdhkar) planAdhkar(range, s, ::add)
+        if (s.notifyFinance) planSubscriptions(range, defaultTime, f, ::add)
 
         // Snoozed reminders survive restarts because they live in the database.
         dao.activeSnoozes(System.currentTimeMillis()).forEach { sn ->
@@ -151,6 +152,22 @@ class ReminderPlanner(private val context: Context, private val db: () -> NamaaD
                     add(PlannedReminder("dhikrgoal:${g.id}:$d", d.atTime(minutes / 60, minutes % 60), Channel.ADHKAR,
                         context.getString(R.string.rem_dhikr_goal_title), text, "namaa://adhkar/counter"))
                 }
+            }
+        }
+    }
+
+    /** Renewals of active subscriptions (N days before, or on the day) and the end of free trials (the day before). */
+    private suspend fun planSubscriptions(range: DateRange, at: LocalTime, f: com.sfary.namaa.core.Formatters, add: (PlannedReminder) -> Unit) {
+        db().subscriptionDao().active().forEach { sub ->
+            val days = sub.remindDaysBefore.toLong()
+            com.sfary.namaa.domain.subscriptions.SubscriptionMath.renewalsBetween(sub.anchorDate, sub.cycle, sub.nextRenewal, range.start.plusDays(days), range.end.plusDays(days))
+                .forEach { due ->
+                    add(PlannedReminder("sub:${sub.id}:$due", due.minusDays(days).atTime(at), Channel.FINANCE, sub.name,
+                        context.getString(R.string.rem_subscription_text, f.money(sub.amountMinor, sub.currency), f.date(due)), "namaa://subscription/${sub.id}"))
+                }
+            sub.trialEndsOn?.let { end ->
+                add(PlannedReminder("trial:${sub.id}:$end", end.minusDays(1).atTime(at), Channel.FINANCE, sub.name,
+                    context.getString(R.string.rem_trial_text, f.date(end)), "namaa://subscription/${sub.id}"))
             }
         }
     }

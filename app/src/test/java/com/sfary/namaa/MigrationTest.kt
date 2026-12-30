@@ -6,6 +6,7 @@ import androidx.test.platform.app.InstrumentationRegistry
 import com.sfary.namaa.data.db.NamaaDatabase
 import com.sfary.namaa.data.db.migrations.MIGRATION_1_2
 import com.sfary.namaa.data.db.migrations.MIGRATION_2_3
+import com.sfary.namaa.data.db.migrations.MIGRATION_3_4
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -37,6 +38,16 @@ class MigrationTest {
         val db = helper.runMigrationsAndValidate("mig-test-3", 3, true, MIGRATION_2_3)
         db.query("SELECT COUNT(*) FROM dhikrs WHERE builtInKey IS NOT NULL").use { it.moveToFirst(); assertEquals(com.sfary.namaa.adhkar.AdhkarContent.counter.size, it.getInt(0)) }
         db.query("SELECT COUNT(*) FROM accounts").use { it.moveToFirst(); assertEquals("existing data is kept", 1, it.getInt(0)) }
+        db.close()
+    }
+
+    @Test fun migrate3To4AddsSubscriptions() {
+        helper.createDatabase("mig-test-4", 3).use { db ->
+            db.execSQL("INSERT INTO accounts (id, name, type, currency, openingBalanceMinor, includeInNetWorth, isArchived, sortOrder, createdAt, updatedAt) VALUES (1, 'Bank', 'BANK', 'USD', 0, 1, 0, 0, 0, 0)")
+        }
+        val db = helper.runMigrationsAndValidate("mig-test-4", 4, true, MIGRATION_3_4)
+        db.execSQL("INSERT INTO subscriptions (name, amountMinor, currency, cycle, anchorDate, nextRenewal, accountId, remindDaysBefore, status, notes, createdAt, updatedAt) VALUES ('App', 100, 'USD', 'MONTHLY', 1, 1, 1, 3, 'ACTIVE', '', 0, 0)")
+        db.query("SELECT COUNT(*) FROM subscriptions").use { it.moveToFirst(); assertEquals(1, it.getInt(0)) }
         db.close()
     }
 
