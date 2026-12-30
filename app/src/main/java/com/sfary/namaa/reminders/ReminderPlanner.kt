@@ -119,12 +119,40 @@ class ReminderPlanner(private val context: Context, private val db: () -> NamaaD
             }
         }
 
+        if (s.notifyAdhkar) planAdhkar(range, s, ::add)
+
         // Snoozed reminders survive restarts because they live in the database.
         dao.activeSnoozes(System.currentTimeMillis()).forEach { sn ->
             val at = java.time.Instant.ofEpochMilli(sn.untilEpochMs).atZone(java.time.ZoneId.systemDefault()).toLocalDateTime()
             out += PlannedReminder("snooze:${sn.reminderKey}", at, Channel.GENERAL, sn.title, sn.text, sn.deepLink)
         }
         return out.sortedBy { it.at }.take(MAX_ALARMS)
+    }
+
+    /** Morning and evening adhkar (skipped on days already completed) and daily dhikr goals (skipped once met). */
+    private suspend fun planAdhkar(range: DateRange, s: AppSettings, add: (PlannedReminder) -> Unit) {
+        val repo = com.sfary.namaa.data.repo.AdhkarRepository(db, com.sfary.namaa.core.TimeProvider())
+        listOf(
+            Triple(com.sfary.namaa.adhkar.AdhkarSessionKind.MORNING, s.adhkarMorningMinutes, R.string.rem_adhkar_morning),
+            Triple(com.sfary.namaa.adhkar.AdhkarSessionKind.EVENING, s.adhkarEveningMinutes, R.string.rem_adhkar_evening),
+        ).forEach { (kind, minutes, title) ->
+            range.dates().forEach { d ->
+                if (!repo.session(kind, d).complete) {
+                    add(PlannedReminder("adhkar:${kind.name}:$d", d.atTime(minutes / 60, minutes % 60), Channel.ADHKAR, context.getString(title),
+                        context.getString(R.string.rem_adhkar_text), "namaa://adhkar/session/${kind.name}"))
+                }
+            }
+        }
+        db().adhkarDao().dailyGoalsWithReminder().forEach { g ->
+            val minutes = g.reminderMinutes ?: return@forEach
+            val text = db().adhkarDao().dhikr(g.dhikrId)?.let { com.sfary.namaa.data.repo.dhikrText(it.builtInKey, it.text) } ?: return@forEach
+            range.dates().forEach { d ->
+                if (repo.goalDone(g, d) < g.target) {
+                    add(PlannedReminder("dhikrgoal:${g.id}:$d", d.atTime(minutes / 60, minutes % 60), Channel.ADHKAR,
+                        context.getString(R.string.rem_dhikr_goal_title), text, "namaa://adhkar/counter"))
+                }
+            }
+        }
     }
 
     companion object {

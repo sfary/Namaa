@@ -145,6 +145,13 @@ fun NamaaRoot(navController: NavHostController = rememberNavController(), deepLi
             composable(Routes.PRIVACY_POLICY) { PrivacyPolicyScreen(onBack = { navController.popBackStack() }) }
             composable(Routes.DATA_STATEMENT) { DataStatementScreen(onBack = { navController.popBackStack() }) }
             composable(Routes.NOTES) { NotesScreen(navController) }
+            composable(Routes.ADHKAR) { com.sfary.namaa.ui.adhkar.AdhkarHomeScreen(navController) }
+            composable(Routes.ADHKAR_COUNTER) { com.sfary.namaa.ui.adhkar.DhikrCounterScreen(navController) }
+            composable(Routes.ADHKAR_GOALS) { com.sfary.namaa.ui.adhkar.DhikrGoalsScreen(navController) }
+            composable(Routes.ADHKAR_SESSION) { e ->
+                val kind = enumOrNull<com.sfary.namaa.adhkar.AdhkarSessionKind>(e.arguments?.getString("session")) ?: com.sfary.namaa.adhkar.AdhkarSessionKind.MORNING
+                com.sfary.namaa.ui.adhkar.AdhkarSessionScreen(navController, kind)
+            }
             composable(Routes.NOTES_ORGANIZE) { OrganizeScreen(navController) }
             composable(Routes.NOTE_EDITOR) { entry -> NoteEditorScreen(navController, entry.longArg("id")) }
             composable(Routes.PENDING) { entry ->

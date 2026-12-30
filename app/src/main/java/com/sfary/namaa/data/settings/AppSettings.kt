@@ -22,6 +22,12 @@ data class AppSettings(
     val notifyDocuments: Boolean = true,
     val notifyHabits: Boolean = true,
     val documentReminderDays: Int = 30,
+    /** Morning and evening adhkar reminders (minutes of the day) and goal reminders. */
+    val notifyAdhkar: Boolean = true,
+    val adhkarMorningMinutes: Int = 6 * 60,
+    val adhkarEveningMinutes: Int = 17 * 60,
+    /** Light vibration on every tasbeeh counter tap. */
+    val dhikrHaptics: Boolean = true,
     val pinHash: String? = null,
     val biometricEnabled: Boolean = false,
     val autoLockSeconds: Int = 60,

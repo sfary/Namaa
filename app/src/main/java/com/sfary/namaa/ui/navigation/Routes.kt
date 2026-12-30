@@ -12,6 +12,7 @@ import androidx.compose.material.icons.filled.Folder
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Inventory2
 import androidx.compose.material.icons.filled.MoreHoriz
+import androidx.compose.material.icons.filled.WbTwilight
 import androidx.compose.material.icons.filled.Work
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.sfary.namaa.R
@@ -27,6 +28,11 @@ object Routes {
     const val SETTINGS = "settings"
     const val ABOUT = "about"
     const val DATA_STATEMENT = "settings/data"
+    const val ADHKAR = "adhkar"
+    const val ADHKAR_SESSION = "adhkar/session/{session}"
+    const val ADHKAR_COUNTER = "adhkar/counter"
+    const val ADHKAR_GOALS = "adhkar/goals"
+    fun adhkarSession(kind: com.sfary.namaa.adhkar.AdhkarSessionKind) = "adhkar/session/${kind.name}"
     const val PRIVACY_POLICY = "settings/privacy"
     const val PENDING = "pending/{module}"
     fun pending(module: Module) = "pending/${module.name}"
@@ -117,6 +123,7 @@ object Routes {
             Regex("project/\\d+") to { p: String -> p },
             Regex("finance/(recurring|budgets)") to { p: String -> p },
             Regex("(calendar|settings/notifications|home|planner|finance)") to { p: String -> p },
+            Regex("adhkar(/(counter|goals|session/(MORNING|EVENING)))?") to { p: String -> p },
         )
         return known.firstOrNull { it.first.matches(path) }?.second?.invoke(path) ?: HOME
     }
@@ -152,6 +159,7 @@ enum class TopDestination(val route: String, @param:StringRes val label: Int, va
 enum class Module(@param:StringRes val title: Int, val icon: ImageVector, val phase: Int, val route: String?) {
     NOTES(R.string.module_notes, Icons.AutoMirrored.Filled.Notes, 2, Routes.NOTES),
     GOALS(R.string.module_goals, Icons.Filled.Flag, 4, Routes.GOALS),
+    ADHKAR(R.string.module_adhkar, Icons.Filled.WbTwilight, 12, Routes.ADHKAR),
     PROJECTS(R.string.module_projects, Icons.Filled.Work, 6, Routes.PROJECTS),
     DOCUMENTS(R.string.module_documents, Icons.Filled.Folder, 6, Routes.DOCUMENTS),
     ASSETS(R.string.module_assets, Icons.Filled.Inventory2, 6, Routes.ASSETS),

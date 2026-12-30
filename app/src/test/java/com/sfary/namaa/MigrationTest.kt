@@ -5,6 +5,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.sfary.namaa.data.db.NamaaDatabase
 import com.sfary.namaa.data.db.migrations.MIGRATION_1_2
+import com.sfary.namaa.data.db.migrations.MIGRATION_2_3
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -26,6 +27,16 @@ class MigrationTest {
         db.query("SELECT anchorDate FROM scheduled_transactions WHERE id = 1").use { it.moveToFirst(); assertEquals(20484L, it.getLong(0)) }
         db.query("SELECT repeatAnchor FROM tasks WHERE id = 1").use { it.moveToFirst(); assertEquals(20480L, it.getLong(0)) }
         db.query("SELECT repeatAnchor FROM tasks WHERE id = 2").use { it.moveToFirst(); assertEquals(true, it.isNull(0)) }
+        db.close()
+    }
+
+    @Test fun migrate2To3AddsAdhkarAndSeedsBuiltInDhikrs() {
+        helper.createDatabase("mig-test-3", 2).use { db ->
+            db.execSQL("INSERT INTO accounts (id, name, type, currency, openingBalanceMinor, includeInNetWorth, isArchived, sortOrder, createdAt, updatedAt) VALUES (1, 'Bank', 'BANK', 'USD', 0, 1, 0, 0, 0, 0)")
+        }
+        val db = helper.runMigrationsAndValidate("mig-test-3", 3, true, MIGRATION_2_3)
+        db.query("SELECT COUNT(*) FROM dhikrs WHERE builtInKey IS NOT NULL").use { it.moveToFirst(); assertEquals(com.sfary.namaa.adhkar.AdhkarContent.counter.size, it.getInt(0)) }
+        db.query("SELECT COUNT(*) FROM accounts").use { it.moveToFirst(); assertEquals("existing data is kept", 1, it.getInt(0)) }
         db.close()
     }
 

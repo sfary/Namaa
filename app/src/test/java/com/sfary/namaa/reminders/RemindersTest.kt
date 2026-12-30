@@ -93,7 +93,7 @@ class RemindersTest {
 
     @Test fun settingsTogglesSilenceCategories() = runBlocking {
         seed()
-        val plan = planner.plan(now, AppSettings(notifyTasks = false, notifyCalendar = false, notifyFinance = false, notifyDocuments = false, notifyHabits = false))
+        val plan = planner.plan(now, AppSettings(notifyTasks = false, notifyCalendar = false, notifyFinance = false, notifyDocuments = false, notifyHabits = false, notifyAdhkar = false))
         assertTrue(plan.isEmpty())
     }
 

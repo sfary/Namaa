@@ -8,6 +8,7 @@ import androidx.room.TypeConverters
 import androidx.sqlite.db.SupportSQLiteDatabase
 import androidx.sqlite.db.SupportSQLiteOpenHelper
 import com.sfary.namaa.data.db.dao.ActivityDao
+import com.sfary.namaa.data.db.dao.AdhkarDao
 import com.sfary.namaa.data.db.dao.AttachmentDao
 import com.sfary.namaa.data.db.dao.CalendarDao
 import com.sfary.namaa.data.db.dao.FinanceDao
@@ -21,6 +22,11 @@ import com.sfary.namaa.data.db.dao.ReportsDao
 import com.sfary.namaa.data.db.dao.LinkSearchDao
 import com.sfary.namaa.data.db.entity.AccountEntity
 import com.sfary.namaa.data.db.entity.ActivityEntity
+import com.sfary.namaa.data.db.entity.AdhkarProgressEntity
+import com.sfary.namaa.data.db.entity.DhikrCountEntity
+import com.sfary.namaa.data.db.entity.DhikrCounterEntity
+import com.sfary.namaa.data.db.entity.DhikrEntity
+import com.sfary.namaa.data.db.entity.DhikrGoalEntity
 import com.sfary.namaa.data.db.entity.AssetEntity
 import com.sfary.namaa.data.db.entity.AttachmentEntity
 import com.sfary.namaa.data.db.entity.BudgetEntity
@@ -62,6 +68,8 @@ import com.sfary.namaa.data.db.entity.TransactionEntity
         EventEntity::class, ReminderEntity::class, SnoozeEntity::class, ScheduledAlarmEntity::class,
         ProjectEntity::class, ProjectRiskEntity::class, DocumentEntity::class, AssetEntity::class,
         MaintenanceRecordEntity::class, ReviewEntity::class,
+        // v3: adhkar
+        DhikrEntity::class, DhikrCountEntity::class, DhikrGoalEntity::class, DhikrCounterEntity::class, AdhkarProgressEntity::class,
     ],
 )
 @TypeConverters(Converters::class)
@@ -78,9 +86,10 @@ abstract class NamaaDatabase : RoomDatabase() {
     abstract fun calendarDao(): CalendarDao
     abstract fun vaultDao(): VaultDao
     abstract fun reportsDao(): ReportsDao
+    abstract fun adhkarDao(): AdhkarDao
 
     companion object {
-        const val SCHEMA_VERSION = 2
+        const val SCHEMA_VERSION = 3
         const val FILE_NAME = "namaa.db"
 
         /** All migrations, in order. Destructive fallback is never enabled. */
@@ -101,7 +110,7 @@ abstract class NamaaDatabase : RoomDatabase() {
         }
     }
 
-    /** Seeds the default (localizable) categories when the database file is first created. */
+    /** Seeds the default (localizable) categories and the built-in dhikrs when the database file is first created. */
     object SeedCallback : RoomDatabase.Callback() {
         override fun onCreate(db: SupportSQLiteDatabase) {
             DefaultData.categories.forEachIndexed { index, c ->
@@ -110,6 +119,7 @@ abstract class NamaaDatabase : RoomDatabase() {
                     arrayOf<Any?>(c.key, c.kind.name, c.costType?.name, c.iconKey, index),
                 )
             }
+            com.sfary.namaa.data.repo.AdhkarRepository.seedBuiltIns(db)
         }
     }
 }

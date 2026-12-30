@@ -23,6 +23,7 @@ enum class Channel(val id: String, @param:StringRes val title: Int, val importan
     FINANCE("finance", R.string.channel_finance, NotificationManager.IMPORTANCE_DEFAULT),
     DOCUMENTS("documents", R.string.channel_documents, NotificationManager.IMPORTANCE_DEFAULT),
     HABITS("habits", R.string.channel_habits, NotificationManager.IMPORTANCE_DEFAULT),
+    ADHKAR("adhkar", R.string.channel_adhkar, NotificationManager.IMPORTANCE_DEFAULT),
     GENERAL("general", R.string.channel_general, NotificationManager.IMPORTANCE_DEFAULT),
 }
 

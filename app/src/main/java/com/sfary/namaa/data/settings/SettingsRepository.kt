@@ -41,6 +41,10 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
             notifyDocuments = p[K.notifyDocuments] ?: d.notifyDocuments,
             notifyHabits = p[K.notifyHabits] ?: d.notifyHabits,
             documentReminderDays = p[K.documentDays] ?: d.documentReminderDays,
+            notifyAdhkar = p[K.notifyAdhkar] ?: d.notifyAdhkar,
+            adhkarMorningMinutes = p[K.adhkarMorning] ?: d.adhkarMorningMinutes,
+            adhkarEveningMinutes = p[K.adhkarEvening] ?: d.adhkarEveningMinutes,
+            dhikrHaptics = p[K.dhikrHaptics] ?: d.dhikrHaptics,
             pinHash = p[K.pinHash],
             biometricEnabled = p[K.biometric] ?: d.biometricEnabled,
             autoLockSeconds = p[K.autoLock] ?: d.autoLockSeconds,
@@ -66,6 +70,10 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
         p[K.notifyDocuments] = s.notifyDocuments
         p[K.notifyHabits] = s.notifyHabits
         p[K.documentDays] = s.documentReminderDays
+        p[K.notifyAdhkar] = s.notifyAdhkar
+        p[K.adhkarMorning] = s.adhkarMorningMinutes
+        p[K.adhkarEvening] = s.adhkarEveningMinutes
+        p[K.dhikrHaptics] = s.dhikrHaptics
         if (s.pinHash != null) p[K.pinHash] = s.pinHash else p.remove(K.pinHash)
         p[K.biometric] = s.biometricEnabled
         p[K.autoLock] = s.autoLockSeconds
@@ -90,6 +98,10 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
         val notifyDocuments = booleanPreferencesKey("notify_documents")
         val notifyHabits = booleanPreferencesKey("notify_habits")
         val documentDays = intPreferencesKey("document_reminder_days")
+        val notifyAdhkar = booleanPreferencesKey("notify_adhkar")
+        val adhkarMorning = intPreferencesKey("adhkar_morning_minutes")
+        val adhkarEvening = intPreferencesKey("adhkar_evening_minutes")
+        val dhikrHaptics = booleanPreferencesKey("dhikr_haptics")
         val pinHash = stringPreferencesKey("pin_hash")
         val biometric = booleanPreferencesKey("biometric")
         val autoLock = intPreferencesKey("auto_lock_seconds")
