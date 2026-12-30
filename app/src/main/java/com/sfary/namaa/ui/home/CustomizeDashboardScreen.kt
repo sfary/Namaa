@@ -38,6 +38,8 @@ fun dashboardCardLabel(c: DashboardCard) = stringResource(
         DashboardCard.FINANCE -> R.string.card_finance; DashboardCard.GOALS -> R.string.card_goals; DashboardCard.TASKS -> R.string.card_tasks
         DashboardCard.APPOINTMENTS -> R.string.card_appointments; DashboardCard.BILLS -> R.string.card_bills; DashboardCard.PROJECTS -> R.string.card_projects
         DashboardCard.DOCUMENTS -> R.string.card_documents; DashboardCard.HABITS -> R.string.card_habits
+        DashboardCard.ADHKAR -> R.string.module_adhkar; DashboardCard.MEDICATIONS -> R.string.module_medications
+        DashboardCard.SUBSCRIPTIONS -> R.string.module_subscriptions; DashboardCard.FAMILY -> R.string.module_family; DashboardCard.HOUSEHOLD -> R.string.module_household
     },
 )
 

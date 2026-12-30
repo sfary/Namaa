@@ -39,4 +39,9 @@
     <string name="chore_remind">Reminder time (optional)</string>
     <string name="chore_active">Active</string>
     <string name="chore_delete_body">Delete this chore and its history?</string>
+    <string name="home_no_doses">No more doses today.</string>
+    <string name="home_no_renewals">No renewals in the next 14 days.</string>
+    <string name="home_no_occasions">No birthdays or occasions in the next 14 days.</string>
+    <string name="home_no_chores">No chores due today.</string>
+    <string name="home_items_to_buy">%1$d items to buy</string>
 </resources>

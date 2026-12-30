@@ -39,4 +39,9 @@
     <string name="chore_remind">وقت التذكير (اختياري)</string>
     <string name="chore_active">مفعّلة</string>
     <string name="chore_delete_body">حذف هذه المهمة وسجلها؟</string>
+    <string name="home_no_doses">لا جرعات متبقية اليوم.</string>
+    <string name="home_no_renewals">لا تجديدات خلال 14 يوماً.</string>
+    <string name="home_no_occasions">لا أعياد ميلاد أو مناسبات خلال 14 يوماً.</string>
+    <string name="home_no_chores">لا مهام منزلية مستحقة اليوم.</string>
+    <string name="home_items_to_buy">%1$d صنف للشراء</string>
 </resources>

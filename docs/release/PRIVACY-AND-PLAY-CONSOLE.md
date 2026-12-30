@@ -51,9 +51,10 @@ by the app. Opening the online policy hands a link to the user's browser; the ap
 | Ads | The app does not contain ads |
 | App access | All functionality is available without special access (no login) |
 | Target audience | 18 and over (or 13+); the app is not designed for children |
+| Religious content | Adhkar texts from Hisn al-Muslim, shown offline; review the texts in `docs/adhkar/ADHKAR-TEXTS.md` before publishing |
 | Content rating | Complete the questionnaire: no user-generated content shared, no violence, no gambling |
-| Financial features | Personal budgeting / expense tracking only; no banking, loans or payments |
-| Health | None |
+| Financial features | Personal budgeting, expense and subscription tracking only; no banking, loans or payments |
+| Health apps declaration | The app has **medication reminders and home stock only** (no measurements, conditions or health records, nothing leaves the device). In the Health apps declaration, pick the category Play Console offers for medication reminders (shown in the form as something like *Medication and treatment management*). This is a declaration, not an approval, and the Data safety answer stays "No data collected". |
 | Government app | No |
 | Foreground service permissions | Not required: no foreground service types are declared (WorkManager adds the generic permission only) |
 | Exact alarms | Tadbeer Life uses `SCHEDULE_EXACT_ALARM` (user-granted, not `USE_EXACT_ALARM`) for calendar and task reminders. No declaration form is needed; on Android 14+ the user is asked to allow it in Settings → Notifications. |

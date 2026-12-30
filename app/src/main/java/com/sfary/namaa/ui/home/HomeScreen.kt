@@ -126,6 +126,11 @@ fun HomeScreen(nav: NavController) {
                             }
                         }
                     }
+                    DashboardCard.ADHKAR -> AdhkarCard(nav)
+                    DashboardCard.MEDICATIONS -> MedicationsCard(nav)
+                    DashboardCard.SUBSCRIPTIONS -> SubscriptionsCard(nav)
+                    DashboardCard.FAMILY -> FamilyCard(nav)
+                    DashboardCard.HOUSEHOLD -> HouseholdCard(nav)
                 }
             }
             Spacer(Modifier.height(Spacing.xl))

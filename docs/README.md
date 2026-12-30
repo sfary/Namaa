@@ -16,5 +16,13 @@ name as a historical record.
 | 8 Security & backup | [phase-8/PHASE-8-REPORT.md](phase-8/PHASE-8-REPORT.md) |
 | 9 Final integration | [phase-9/PHASE-9-REPORT.md](phase-9/PHASE-9-REPORT.md) |
 | 10 Final release | [phase-10/PHASE-10-REPORT.md](phase-10/PHASE-10-REPORT.md) |
+| 11 Identity: Tadbeer Life | [phase-11/PHASE-11-REPORT.md](phase-11/PHASE-11-REPORT.md) |
+| 12 Adhkar | [phase-12/PHASE-12-REPORT.md](phase-12/PHASE-12-REPORT.md) |
+| 13 Subscriptions | [phase-13/PHASE-13-REPORT.md](phase-13/PHASE-13-REPORT.md) |
+| 14 Medications (reminders and home stock only) | [phase-14/PHASE-14-REPORT.md](phase-14/PHASE-14-REPORT.md) |
+| 15 Family and occasions | [phase-15/PHASE-15-REPORT.md](phase-15/PHASE-15-REPORT.md) |
+| 16 Home and shopping | [phase-16/PHASE-16-REPORT.md](phase-16/PHASE-16-REPORT.md) |
+| 17 Integration and release | [phase-17/PHASE-17-REPORT.md](phase-17/PHASE-17-REPORT.md) |
 | Release documents | [release/](release/) |
+| Adhkar texts for review | [adhkar/ADHKAR-TEXTS.md](adhkar/ADHKAR-TEXTS.md) |
 | Privacy policy & Play Console | [release/PRIVACY-AND-PLAY-CONSOLE.md](release/PRIVACY-AND-PLAY-CONSOLE.md) |

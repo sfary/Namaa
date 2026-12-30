@@ -7,7 +7,7 @@ enum class DateFormatPref(val pattern: String?) { SYSTEM(null), DMY("dd/MM/yyyy"
 enum class DigitsPref { DEFAULT, WESTERN, ARABIC_INDIC }
 
 /** Dashboard cards in their default order. */
-enum class DashboardCard { FINANCE, GOALS, TASKS, APPOINTMENTS, BILLS, PROJECTS, DOCUMENTS, HABITS }
+enum class DashboardCard { FINANCE, GOALS, TASKS, APPOINTMENTS, BILLS, PROJECTS, DOCUMENTS, HABITS, ADHKAR, MEDICATIONS, SUBSCRIPTIONS, FAMILY, HOUSEHOLD }
 
 data class AppSettings(
     val theme: ThemeMode = ThemeMode.SYSTEM,

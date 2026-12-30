@@ -75,7 +75,7 @@
     <string name="about_build">رقم البناء</string>
     <string name="about_first_release">الإصدار الأول</string>
     <string name="about_developer">تطوير</string>
-    <string name="about_description">يجمع تدبير حياتي ملاحظاتك وأموالك وأهدافك ومهامك وتقويمك ومشاريعك ومستنداتك وأصولك في مكان واحد خاص على هاتفك. يعمل بالكامل دون اتصال بالإنترنت ويحتفظ بكل معلوماتك على جهازك.</string>
+    <string name="about_description">يجمع تدبير حياتي ملاحظاتك وأموالك وأهدافك ومهامك وتقويمك ومشاريعك ومستنداتك وأصولك وأذكارك واشتراكاتك وأدويتك ومناسبات عائلتك وشؤون منزلك في مكان واحد خاص على هاتفك. يعمل بالكامل دون اتصال بالإنترنت ويحتفظ بكل معلوماتك على جهازك.</string>
     <string name="about_privacy_policy">سياسة الخصوصية</string>
     <string name="about_copyright">© %1$s %2$s. جميع الحقوق محفوظة.</string>
     <string name="about_offline_badge">دون إنترنت · خاص · بلا ذكاء اصطناعي في هذا الإصدار</string>

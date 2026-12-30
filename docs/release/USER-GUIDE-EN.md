@@ -2,7 +2,8 @@
 
 **Tadbeer Life | تدبير حياتي — Personal Life Center** · version 1.0.0 · Mohammed Ali Hamad
 
-Tadbeer Life keeps your whole personal life — notes, money, goals, tasks, habits, calendar, projects, documents and assets —
+Tadbeer Life keeps your whole personal life — notes, money, goals, tasks, habits, calendar, projects, documents, assets,
+adhkar, subscriptions, medicines, family occasions, shopping and household chores —
 in one private app. Everything stays on your phone, encrypted. Tadbeer Life never connects to the internet.
 
 ## 1. Getting around
@@ -11,7 +12,8 @@ The bottom bar has five places:
 - **Finance** — accounts, transactions, budgets, bills, debts, reports.
 - **Planner** — tasks (Today / Upcoming / All / Done) and **Habits**.
 - **Calendar** — month, week and day views of everything with a date.
-- **More** — Notes, Goals, Projects, Document Vault, Assets, Reports & Review, Settings, About.
+- **More** — Notes, Goals, Adhkar, Subscriptions, Medications, Family and occasions, Home and shopping, Projects,
+  Document Vault, Assets, Reports & Review, Settings, About.
 
 ## 2. Home (dashboard)
 Shows today's date, your balance and this month's income, expenses and savings per currency, active goals,
@@ -94,7 +96,46 @@ Reports summarise finance, tasks, goals, habits, projects, assets, obligations a
 **Reviews** (daily, weekly, monthly, annual) show the period's numbers and let you write what went well, challenges,
 lessons and plans, and rate how it felt.
 
-## 12. Settings
+## 12. Adhkar
+More → **Adhkar**.
+- **Morning and evening adhkar** (from *Hisn al-Muslim*): tap a card to count each repetition; a card is done when it
+  reaches its number. The bar shows today's progress, and the list says *completed, praise be to Allah* at the end.
+  **Start over** clears today's list.
+- **Dhikr counter**: choose a dhikr (tap the text to change it, or add your own), choose **10, 33, 100, 1000** or *Other
+  number*, then tap anywhere in the large area. When you reach the number, *You have completed the wird, praise be to
+  Allah* appears with **Start over** (back to zero) and **Continue the dhikr** (keeps counting past the number).
+  Undo takes back the last tap. What you said stays in today's statistics even if you start over.
+- **Goals**: a daily, monthly or yearly number for any dhikr; every tap in the counter counts towards it. Daily goals
+  show the days in a row and can remind you at a time you choose if the goal is not done.
+- Reminders for the morning and evening adhkar (times on the Adhkar screen) are skipped on days you already completed.
+
+## 13. Subscriptions
+More → **Subscriptions**. Add each app, service or plan with its price, how often it renews and the next renewal date.
+Linking an account uses that account's currency. The top card shows what you pay per month (average) and per year, per
+currency. You get a reminder before each renewal (and the day before a free trial ends). On the renewal day, open the
+subscription and tap **Renewed: record the expense** (or renew without recording); the next date is set automatically.
+
+## 14. Medications
+More → **Medications**. Add a medicine with its dose, one or more times a day, every day or chosen days, and optionally
+**track the stock at home**. At each dose time a notification offers **Taken** (and Snooze). Today's doses are listed with
+Taken / Skip / Undo. Each dose marked as taken comes off the stock; **Add stock** after buying. When the stock lasts fewer
+days than you chose, you get a daily *running low* alert. This is a reminder tool only, not medical advice.
+
+## 15. Family and occasions
+More → **Family and occasions**. Add family members (a birth date adds their birthday automatically) and occasions such as
+anniversaries, yearly or one-time. *Coming up* lists the next 60 days with the age or year count. Reminders come N days
+before and on the day (birthdays: 3 days before). Each member and occasion has **gift ideas** with estimated prices; an
+occasion can have a budget. Link a member to their passport or ID in the vault to get the vault's expiry reminders.
+
+## 16. Home and shopping
+More → **Home and shopping**.
+- **Shopping**: a first list is ready; add items with quantity and an optional price, tick them while shopping, star
+  favorites to add them again with one tap. **Record as an expense** saves one expense in the account you choose and
+  removes the bought items (favorites stay). **Remove bought items** clears without recording.
+- **Chores**: daily, weekly or monthly chores shared in turns among family members. **Done** passes the turn to the next
+  person and sets the next date (missed weeks are skipped). An optional reminder says whose turn it is.
+
+## 17. Settings
 Language, theme, primary currency, date format, digits (Western or Arabic-Indic), first day of week, notifications,
 security, backup, restore, export, storage and **About Tadbeer Life**.
 

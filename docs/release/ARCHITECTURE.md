@@ -13,7 +13,7 @@ The design follows [Phase 0 · 02-architecture.md](../phase-0/02-architecture.md
 |---------|----------------|
 | `NamaaApp`, `MainActivity`, `AppContainer` | Application, single activity (lock overlay, deep links, recovery screen), hand-written DI container |
 | `core` | `Formatters` (locale + digit + date preferences), `TimeProvider` |
-| `data.db` | `NamaaDatabase` (Room, schema v2), entities, DAOs (Note, Finance, Planning, Calendar, Vault, Reports, Relations, LinkSearch, Meta, Attachment, Link, Activity), converters, migrations |
+| `data.db` | `NamaaDatabase` (Room, schema v7), entities, DAOs (Note, Finance, Planning, Calendar, Vault, Reports, Relations, LinkSearch, Meta, Attachment, Link, Activity), converters, migrations |
 | `data.repo` | Repositories with validation: Notes, Finance, Planning (goals/tasks/habits), Calendar, Vault (projects/documents/assets), Reports, Attachment, Link |
 | `data.settings` | DataStore-backed `SettingsRepository` |
 | `security` | `KeystoreCipher`, `DatabaseKeyProvider`, `AppLock` |
@@ -21,6 +21,17 @@ The design follows [Phase 0 · 02-architecture.md](../phase-0/02-architecture.md
 | `reminders` | `ReminderPlanner`, `AlarmScheduler`, receivers (fire, actions, system events), `ReminderSync` + worker, notifications, budget alerts |
 | `backup` | `BackupManager` (create/verify/restore with rollback), `DatabaseExporter` (SQLCipher / plain), `DataExporter` (CSV/Markdown) |
 | `ui.*` | Compose screens per module, shared components, theme, navigation |
+
+### Modules added in phases 12–16
+| Package | Contents |
+|---------|----------|
+| `adhkar` | `AdhkarContent`: fixed Arabic texts (morning, evening, counter dhikrs); exported for review by `scripts/export_adhkar.py` |
+| `data.repo` | `AdhkarRepository`, `SubscriptionRepository`, `MedicationRepository`, `FamilyRepository`, `HouseholdRepository` (one per module, same pattern as the others) |
+| `ui.adhkar`, `ui.subscriptions`, `ui.medications`, `ui.family`, `ui.household` | Screens; dashboard cards in `ui.home.LifeCards` |
+| `:core:domain` | `adhkar` (counter state, goal periods, streak, list progress), `subscriptions` (cycles, cost, drift-free renewals), `medications` (dose schedule, stock), `family` (next occasion, 29 Feb), `home` (chore dates, rotation, shopping totals) |
+
+All new reminders go through the same `ReminderPlanner` → `AlarmScheduler` path, with their own notification channels
+(Adhkar, Medications, Family, Home) and settings switches; medication notifications carry a *Taken* action.
 
 ## Key flows
 - **Reads**: DAO `Flow` → repository → ViewModel `StateFlow` (or `collectAsStateWithLifecycle` directly) → Compose. Room invalidation refreshes every screen after any write.

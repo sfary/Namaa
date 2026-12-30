@@ -83,7 +83,7 @@
     <string name="about_build">Build number</string>
     <string name="about_first_release">First release</string>
     <string name="about_developer">Developed by</string>
-    <string name="about_description">Tadbeer Life brings your notes, money, goals, tasks, calendar, projects, documents and assets together in one private place on your phone. It works completely offline and keeps every piece of your information on your device.</string>
+    <string name="about_description">Tadbeer Life brings your notes, money, goals, tasks, calendar, projects, documents, assets, adhkar, subscriptions, medicines, family occasions and household together in one private place on your phone. It works completely offline and keeps every piece of your information on your device.</string>
     <string name="about_privacy_policy">Privacy policy</string>
     <string name="about_copyright">© %1$s %2$s. All rights reserved.</string>
     <string name="about_offline_badge">Offline · Private · No AI in this version</string>
