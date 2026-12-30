@@ -26,8 +26,11 @@ demo notifications -e visible false
 
 for loc in ar en; do
   adb shell pm clear "$PKG" >/dev/null
-  # Per-app language set by the system (Android 13+), as the language setting in the app does.
-  adb shell cmd locale set-app-locales "$PKG" --locales "$loc"
+  # Device language through the emulator's Custom Locale tool, plus the per-app language.
+  adb shell am broadcast -a com.android.intent.action.SET_LOCALE --es com.android.intent.extra.LOCALE "$loc" com.android.customlocale2 || true
+  adb shell cmd locale set-app-locales "$PKG" --locales "$loc" || true
+  sleep 8
+  echo "device locale: $(adb shell getprop persist.sys.locale | tr -d '\r'), app locales: $(adb shell cmd locale get-app-locales "$PKG" | tr -d '\r')"
   adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS >/dev/null
   out=$(adb shell am instrument -w -e class com.sfary.namaa.StoreScreenshotsTest -e storeLocale "$loc" "$RUNNER")
   echo "$out"

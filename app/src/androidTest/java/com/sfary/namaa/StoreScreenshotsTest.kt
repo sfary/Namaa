@@ -61,7 +61,9 @@ class StoreScreenshotsTest {
     @Test fun captureStoreScreenshots() {
         assumeTrue("Runs only for store screenshots", locale == "ar" || locale == "en")
         val ar = locale == "ar"
-        // The app language is set beforehand by the script (cmd locale set-app-locales).
+        // The language is set beforehand by the script; stop rather than capture the wrong language.
+        val actual = app.resources.configuration.locales[0].language
+        check(actual == locale) { "App runs in '$actual', expected '$locale'" }
         runBlocking { seed(ar) }
         val dir = File(app.filesDir, "store/$locale").apply { deleteRecursively(); mkdirs() }
         screens.forEach { (name, link) ->
