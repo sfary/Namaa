@@ -71,6 +71,7 @@ open class AppContainer(val context: Context) {
     val vaultRepository by lazy { com.sfary.namaa.data.repo.VaultRepository(dbProvider, financeRepository, attachmentRepository, linkRepository, time, onChanged = ::onDataChanged) }
     val reportsRepository by lazy { com.sfary.namaa.data.repo.ReportsRepository(dbProvider, time) }
     val adhkarRepository by lazy { com.sfary.namaa.data.repo.AdhkarRepository(dbProvider, time, onChanged = ::onDataChanged) }
+    val householdRepository by lazy { com.sfary.namaa.data.repo.HouseholdRepository(dbProvider, financeRepository, time, onChanged = ::onDataChanged) }
     val familyRepository by lazy { com.sfary.namaa.data.repo.FamilyRepository(dbProvider, linkRepository, time, onChanged = ::onDataChanged) }
     val medicationRepository by lazy { com.sfary.namaa.data.repo.MedicationRepository(dbProvider, time, onChanged = ::onDataChanged) }
     val subscriptionRepository by lazy { com.sfary.namaa.data.repo.SubscriptionRepository(dbProvider, financeRepository, time, onChanged = ::onDataChanged) }

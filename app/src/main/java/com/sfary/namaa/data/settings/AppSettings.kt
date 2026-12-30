@@ -32,6 +32,8 @@ data class AppSettings(
     val notifyMedications: Boolean = true,
     /** Birthday and occasion reminders. */
     val notifyFamily: Boolean = true,
+    /** Household chore reminders. */
+    val notifyHome: Boolean = true,
     val pinHash: String? = null,
     val biometricEnabled: Boolean = false,
     val autoLockSeconds: Int = 60,

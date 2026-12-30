@@ -127,6 +127,7 @@ class ReminderPlanner(private val context: Context, private val db: () -> NamaaD
         if (s.notifyFinance) planSubscriptions(range, defaultTime, f, ::add)
         if (s.notifyMedications) planMedications(now, end, defaultTime, ::add)
         if (s.notifyFamily) planFamily(today, defaultTime, ::add)
+        if (s.notifyHome) planChores(range, ::add)
 
         // Snoozed reminders survive restarts because they live in the database.
         dao.activeSnoozes(System.currentTimeMillis()).forEach { sn ->
@@ -209,6 +210,28 @@ class ReminderPlanner(private val context: Context, private val db: () -> NamaaD
             listOf(o.remindDaysBefore.toLong(), 0L).distinct().forEach { before ->
                 val text = if (before == 0L) context.getString(R.string.rem_occasion_today) else context.getString(R.string.rem_occasion_soon, before.toInt())
                 add(PlannedReminder("fam:${o.kind.name}:${o.sourceId}:${o.next}:$before", o.next.minusDays(before).atTime(at), Channel.FAMILY, title, text, link))
+            }
+        }
+    }
+
+    /** Chores with a reminder time: on each due date in the horizon, naming whose turn it is. */
+    private suspend fun planChores(range: DateRange, add: (PlannedReminder) -> Unit) {
+        val members = db().familyDao().members().associateBy { it.id }
+        db().householdDao().activeChores().forEach { c ->
+            val minutes = c.remindMinutes ?: return@forEach
+            val people = com.sfary.namaa.domain.home.Chores.idsFromText(c.assignees).mapNotNull(members::get)
+            var due = c.nextDue
+            var turn = c.rotationIndex
+            var n = 0
+            while (!due.isAfter(range.end) && n < 60) {
+                if (!due.isBefore(range.start)) {
+                    val who = com.sfary.namaa.domain.home.Chores.assignee(people, turn)?.name
+                    val text = who?.let { context.getString(R.string.rem_chore_turn, it) } ?: context.getString(R.string.rem_chore_text)
+                    add(PlannedReminder("chore:${c.id}:$due", due.atTime(minutes / 60, minutes % 60), Channel.HOME, c.title, text, "namaa://household"))
+                }
+                due = com.sfary.namaa.domain.home.Chores.nextDue(c.anchorDate, c.freq, c.interval, due, due)
+                turn = com.sfary.namaa.domain.home.Chores.nextInRotation(turn, people.size) ?: 0
+                n++
             }
         }
     }

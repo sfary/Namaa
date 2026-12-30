@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home and shopping module (phase 16). -->
+<resources>
+    <string name="module_household">المنزل والتسوّق</string>
+    <string name="channel_home">مهام المنزل</string>
+    <string name="notif_home">مهام المنزل</string>
+    <string name="rem_chore_text">مستحقة اليوم.</string>
+    <string name="rem_chore_turn">دور %1$s اليوم.</string>
+    <string name="home_shopping">التسوّق</string>
+    <string name="home_chores">مهام المنزل</string>
+    <string name="home_default_list">قائمة التسوّق</string>
+    <string name="home_new_list">قائمة جديدة</string>
+    <string name="home_item">الصنف</string>
+    <string name="home_quantity">الكمية</string>
+    <string name="home_price">السعر (اختياري)</string>
+    <string name="home_favorites">المفضلة: اضغط للإضافة</string>
+    <string name="home_favorite">مفضّل</string>
+    <string name="home_list_empty">القائمة فارغة. أضف ما تحتاج إلى شرائه.</string>
+    <string name="home_checked_total">الأصناف المؤشّرة: %1$s</string>
+    <string name="home_record_purchase">تسجيل كمصروف</string>
+    <string name="home_clear_bought">إزالة ما تم شراؤه</string>
+    <string name="home_delete_list">حذف هذه القائمة</string>
+    <string name="home_delete_list_body">حذف هذه القائمة وجميع أصنافها؟</string>
+    <string name="household_no_accounts">أضف حساباً في المالية أولاً.</string>
+    <string name="chore_new">مهمة منزلية جديدة</string>
+    <string name="chore_edit">مهمة منزلية</string>
+    <string name="chore_empty">أضف مهام المنزل المتكررة ووزّعها بالتناوب على أفراد العائلة.</string>
+    <string name="chore_daily">يومياً</string>
+    <string name="chore_weekly">أسبوعياً</string>
+    <string name="chore_monthly">شهرياً</string>
+    <string name="chore_overdue">متأخرة</string>
+    <string name="chore_turn_of">دور %1$s</string>
+    <string name="chore_title">المهمة</string>
+    <string name="chore_repeat">التكرار</string>
+    <string name="chore_next">الموعد القادم</string>
+    <string name="chore_assignees">من ينفّذها (بالتناوب)</string>
+    <string name="chore_no_members">أضف أفراد العائلة من «العائلة والمناسبات» لتوزيع المهام بالتناوب.</string>
+    <string name="chore_rotation_hint">ينتقل الدور إلى الشخص التالي بالترتيب الظاهر كلما أُنجزت المهمة.</string>
+    <string name="chore_remind">وقت التذكير (اختياري)</string>
+    <string name="chore_active">مفعّلة</string>
+    <string name="chore_delete_body">حذف هذه المهمة وسجلها؟</string>
+</resources>

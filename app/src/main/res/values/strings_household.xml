@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home and shopping module (phase 16). -->
+<resources>
+    <string name="module_household">Home and shopping</string>
+    <string name="channel_home">Household chores</string>
+    <string name="notif_home">Household chores</string>
+    <string name="rem_chore_text">Due today.</string>
+    <string name="rem_chore_turn">%1$s\'s turn today.</string>
+    <string name="home_shopping">Shopping</string>
+    <string name="home_chores">Chores</string>
+    <string name="home_default_list">Shopping list</string>
+    <string name="home_new_list">New list</string>
+    <string name="home_item">Item</string>
+    <string name="home_quantity">Quantity</string>
+    <string name="home_price">Price (optional)</string>
+    <string name="home_favorites">Favorites: tap to add</string>
+    <string name="home_favorite">Favorite</string>
+    <string name="home_list_empty">The list is empty. Add what you need to buy.</string>
+    <string name="home_checked_total">Ticked items: %1$s</string>
+    <string name="home_record_purchase">Record as an expense</string>
+    <string name="home_clear_bought">Remove bought items</string>
+    <string name="home_delete_list">Delete this list</string>
+    <string name="home_delete_list_body">Delete this list and all its items?</string>
+    <string name="household_no_accounts">Add an account in Finance first.</string>
+    <string name="chore_new">New chore</string>
+    <string name="chore_edit">Household chore</string>
+    <string name="chore_empty">Add recurring household chores and share them out in turns among the family.</string>
+    <string name="chore_daily">Daily</string>
+    <string name="chore_weekly">Weekly</string>
+    <string name="chore_monthly">Monthly</string>
+    <string name="chore_overdue">Overdue</string>
+    <string name="chore_turn_of">%1$s\'s turn</string>
+    <string name="chore_title">Chore</string>
+    <string name="chore_repeat">Repeats</string>
+    <string name="chore_next">Next date</string>
+    <string name="chore_assignees">Who does it (in turn)</string>
+    <string name="chore_no_members">Add family members in Family and occasions to share chores in turns.</string>
+    <string name="chore_rotation_hint">The turn passes to the next person each time the chore is done, in the order shown.</string>
+    <string name="chore_remind">Reminder time (optional)</string>
+    <string name="chore_active">Active</string>
+    <string name="chore_delete_body">Delete this chore and its history?</string>
+</resources>

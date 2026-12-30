@@ -9,6 +9,7 @@ import com.sfary.namaa.data.db.migrations.MIGRATION_2_3
 import com.sfary.namaa.data.db.migrations.MIGRATION_3_4
 import com.sfary.namaa.data.db.migrations.MIGRATION_4_5
 import com.sfary.namaa.data.db.migrations.MIGRATION_5_6
+import com.sfary.namaa.data.db.migrations.MIGRATION_6_7
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -67,6 +68,25 @@ class MigrationTest {
         db.execSQL("INSERT INTO family_members (name, relation, notes, createdAt, updatedAt) VALUES ('Sara', 'DAUGHTER', '', 0, 0)")
         db.execSQL("INSERT INTO occasions (title, type, date, yearly, memberId, remindDaysBefore, notes, createdAt, updatedAt) VALUES ('Eid', 'OCCASION', 1, 1, 1, 3, '', 0, 0)")
         db.query("SELECT COUNT(*) FROM occasions").use { it.moveToFirst(); assertEquals(1, it.getInt(0)) }
+        db.close()
+    }
+
+    @Test fun migrate6To7AddsHomeAndShopping() {
+        helper.createDatabase("mig-test-7", 6).close()
+        val db = helper.runMigrationsAndValidate("mig-test-7", 7, true, MIGRATION_6_7)
+        db.execSQL("INSERT INTO shopping_lists (name, sortOrder, createdAt) VALUES ('List', 0, 0)")
+        db.execSQL("INSERT INTO shopping_items (listId, name, quantity, isChecked, isFavorite, sortOrder, createdAt) VALUES (1, 'Milk', '', 0, 0, 0, 0)")
+        db.query("SELECT COUNT(*) FROM shopping_items").use { it.moveToFirst(); assertEquals(1, it.getInt(0)) }
+        db.close()
+    }
+
+    @Test fun fullUpgradeFromTheFirstReleaseKeepsData() {
+        helper.createDatabase("mig-test-all", 1).use { db ->
+            db.execSQL("INSERT INTO accounts (id, name, type, currency, openingBalanceMinor, includeInNetWorth, isArchived, sortOrder, createdAt, updatedAt) VALUES (1, 'Bank', 'BANK', 'USD', 500, 1, 0, 0, 0, 0)")
+        }
+        val db = helper.runMigrationsAndValidate("mig-test-all", NamaaDatabase.SCHEMA_VERSION, true, *NamaaDatabase.MIGRATIONS)
+        db.query("SELECT openingBalanceMinor FROM accounts WHERE id = 1").use { it.moveToFirst(); assertEquals(500L, it.getLong(0)) }
+        db.query("SELECT COUNT(*) FROM dhikrs").use { it.moveToFirst(); assertEquals(com.sfary.namaa.adhkar.AdhkarContent.counter.size, it.getInt(0)) }
         db.close()
     }
 

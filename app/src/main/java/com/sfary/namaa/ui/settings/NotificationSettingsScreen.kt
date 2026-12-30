@@ -95,6 +95,7 @@ fun NotificationSettingsScreen(nav: NavController) {
                 SwitchRow(stringResource(R.string.notif_adhkar), s.notifyAdhkar, { v -> update { it.copy(notifyAdhkar = v) } })
                 SwitchRow(stringResource(R.string.notif_medications), s.notifyMedications, { v -> update { it.copy(notifyMedications = v) } })
                 SwitchRow(stringResource(R.string.notif_family), s.notifyFamily, { v -> update { it.copy(notifyFamily = v) } })
+                SwitchRow(stringResource(R.string.notif_home), s.notifyHome, { v -> update { it.copy(notifyHome = v) } })
             }
             SectionCard {
                 TimeField(stringResource(R.string.notif_default_time), LocalTime.of(s.defaultReminderMinutes / 60, s.defaultReminderMinutes % 60),
