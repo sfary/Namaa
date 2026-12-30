@@ -67,8 +67,9 @@ class StoreScreenshotsTest {
         runBlocking { seed(ar) }
         val dir = File(app.filesDir, "store/$locale").apply { deleteRecursively(); mkdirs() }
         screens.forEach { (name, link) ->
-            ActivityScenario.launch<MainActivity>(Intent(Intent.ACTION_VIEW, Uri.parse(link), app, MainActivity::class.java)).use {
+            ActivityScenario.launch<MainActivity>(Intent(Intent.ACTION_VIEW, Uri.parse(link), app, MainActivity::class.java)).use { sc ->
                 Thread.sleep(SETTLE_MS) // database check, first frame and list animations
+                sc.onActivity { a -> check(a.resources.configuration.locales[0].language == locale) { "Screen shown in ${a.resources.configuration.locales[0]}, expected $locale" } }
                 val bmp: Bitmap = InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot()
                 FileOutputStream(File(dir, "$name.png")).use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
             }

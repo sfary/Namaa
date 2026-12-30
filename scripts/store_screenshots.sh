@@ -26,11 +26,15 @@ demo notifications -e visible false
 
 for loc in ar en; do
   adb shell pm clear "$PKG" >/dev/null
-  # Device language through the emulator's Custom Locale tool, plus the per-app language.
-  adb shell am broadcast -a com.android.intent.action.SET_LOCALE --es com.android.intent.extra.LOCALE "$loc" com.android.customlocale2 || true
+  # AppCompat syncs the app language once, on the first start after install/clear, and that sync
+  # resets a language set before it. Start the app once so the language set below is kept.
+  adb shell am start -W -n "$PKG/com.sfary.namaa.MainActivity" >/dev/null
+  sleep 6
+  adb shell am force-stop "$PKG"
+  # Per-app language, as the language setting in the app sets it (Android 13+).
   adb shell cmd locale set-app-locales "$PKG" --locales "$loc" || true
   sleep 8
-  echo "device locale: $(adb shell getprop persist.sys.locale | tr -d '\r'), app locales: $(adb shell cmd locale get-app-locales "$PKG" | tr -d '\r')"
+  echo "app locales: $(adb shell cmd locale get-app-locales "$PKG" | tr -d '\r')"
   adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS >/dev/null
   out=$(adb shell am instrument -w -e class com.sfary.namaa.StoreScreenshotsTest -e storeLocale "$loc" "$RUNNER")
   echo "$out"
