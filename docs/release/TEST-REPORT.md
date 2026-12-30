@@ -5,14 +5,14 @@ JVM domain tests → Robolectric/unit tests → lint → debug/release APK + AAB
 emulator → release APK installed and launched on the emulator. Each test case and the totals are printed in the job log
 (`scripts/test_summary.py`).
 
-## Totals (CI run 50374348193 in sfary/Namaa, commit 228ea70)
+## Totals (CI run 52695505324 in sfary/Namaa, commit 2d99b88 — phases 0–17)
 | Suite | Tests | Result |
 |-------|-------|--------|
-| `:core:domain` (pure Kotlin) | 56 | ✅ all pass (also run locally) |
-| `:app` unit + Robolectric (JVM) | 85 | ✅ all pass |
-| **JVM total** | **141** | ✅ 141 / 141 |
+| `:core:domain` (pure Kotlin) | 85 | ✅ all pass (also run locally) |
+| `:app` unit + Robolectric (JVM) | 127 | ✅ all pass |
+| **JVM total** | **212** | ✅ 212 / 212 |
 | Instrumented (emulator, API 34) | 9 | ✅ 9 / 9 |
-| Release APK smoke test (install + launch, R8 build) | 1 | ✅ launched and running |
+| Release APK smoke test (install + launch, R8 build, package `io.github.sfary.tadbeer`) | 1 | ✅ launched and running |
 | Lint (`abortOnError`) | — | ✅ 0 errors (warnings only) |
 
 ## Instrumented tests (emulator, final run)
@@ -27,6 +27,18 @@ emulator → release APK installed and launched on the emulator. Each test case 
 | NotesOnDeviceTest.ftsPersistenceAndAttachments | 2.7 s |
 | RemindersOnDeviceTest.remindersAreRescheduledAfterBoot | 5.5 s |
 | RemindersOnDeviceTest.scheduledReminderIsDelivered | 8.7 s (reminder scheduled 8 s ahead, notification posted) |
+
+## Modules added in phases 11–17
+| Module | Tests | What they check | Result |
+|--------|-------|-----------------|--------|
+| Identity | `AboutScreenTest`, `PrivacyPolicyScreenTest` | New name, developer copyright, no company anywhere, working policy link | ✅ |
+| Adhkar | `AdhkarTest` (domain, 11), `AdhkarRepositoryTest` (7), `AdhkarContentTest` (2), `AdhkarUiTest` (3) | Completion exactly once at the target, continue / start over / undo, statistics kept, goals per period, streak, list progress capped per item, reminders skipped when done, 24 + 22 adhkar and the requested dhikrs | ✅ |
+| Subscriptions | `SubscriptionsTest` (domain, 5), `SubscriptionRepositoryTest` (5), `SubscriptionUiTest` (1) | Yearly / monthly cost per currency, month-end renewals without drift, renewal records the expense, account currency, reminders and trial end | ✅ |
+| Medications | `MedicationsTest` (domain, 5), `MedicationRepositoryTest` (5), `MedicationUiTest` (1) | Dose times on chosen days, taken / skipped / undo and stock, low stock, reminders, the notification's Taken button | ✅ |
+| Family | `OccasionsTest` (domain, 4), `FamilyRepositoryTest` (5), `FamilyUiTest` (1) | Birthdays and ages, 29 February, one-time occasions, gift ideas, links to documents, reminders | ✅ |
+| Home and shopping | `HouseholdTest` (domain, 4), `HouseholdRepositoryTest` (4), `HouseholdUiTest` (1) | Lists, favorites, clearing, purchase as one expense, chore rotation, missed weeks skipped, reminders naming the turn | ✅ |
+| Database | `MigrationTest` (8) | Each migration 1→2 … 6→7 against Room's exported schemas, and a full 1 → 7 upgrade keeping data | ✅ |
+| Dashboard | `LifeCardsTest` | New cards show live database figures | ✅ |
 
 ## Acceptance tests
 | ID | Requirement | Evidence | Result |
