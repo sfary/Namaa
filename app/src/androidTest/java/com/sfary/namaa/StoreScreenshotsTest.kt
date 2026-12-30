@@ -3,8 +3,6 @@ package com.sfary.namaa
 import android.content.Intent
 import android.graphics.Bitmap
 import android.net.Uri
-import androidx.appcompat.app.AppCompatDelegate
-import androidx.core.os.LocaleListCompat
 import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -63,7 +61,7 @@ class StoreScreenshotsTest {
     @Test fun captureStoreScreenshots() {
         assumeTrue("Runs only for store screenshots", locale == "ar" || locale == "en")
         val ar = locale == "ar"
-        InstrumentationRegistry.getInstrumentation().runOnMainSync { AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(locale)) }
+        // The app language is set beforehand by the script (cmd locale set-app-locales).
         runBlocking { seed(ar) }
         val dir = File(app.filesDir, "store/$locale").apply { deleteRecursively(); mkdirs() }
         screens.forEach { (name, link) ->

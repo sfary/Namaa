@@ -7,6 +7,13 @@ RUNNER=$PKG.test/androidx.test.runner.AndroidJUnitRunner
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 adb install -r app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
 
+# CI emulators often show "System UI / Launcher isn't responding" right after boot: hide such
+# dialogs, let the system settle, and close anything already open.
+adb shell settings put global hide_error_dialogs 1
+adb shell input keyevent KEYCODE_HOME
+sleep 45
+adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS >/dev/null
+
 # Clean, consistent status bar (System UI demo mode).
 adb shell settings put global sysui_demo_allowed 1
 demo() { adb shell am broadcast -a com.android.systemui.demo -e command "$@" >/dev/null; }
@@ -19,6 +26,9 @@ demo notifications -e visible false
 
 for loc in ar en; do
   adb shell pm clear "$PKG" >/dev/null
+  # Per-app language set by the system (Android 13+), as the language setting in the app does.
+  adb shell cmd locale set-app-locales "$PKG" --locales "$loc"
+  adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS >/dev/null
   out=$(adb shell am instrument -w -e class com.sfary.namaa.StoreScreenshotsTest -e storeLocale "$loc" "$RUNNER")
   echo "$out"
   echo "$out" | grep -q "OK (1 test)" || { echo "Screenshot run failed for $loc"; exit 1; }
