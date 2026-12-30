@@ -147,6 +147,7 @@ object Routes {
             Regex("subscription/\\d+") to { p: String -> p },
             Regex("medications") to { p: String -> p },
             Regex("household") to { p: String -> p },
+            Regex("subscriptions") to { p: String -> p },
             Regex("family(/(member|occasion)/\\d+)?") to { p: String -> p },
         )
         return known.firstOrNull { it.first.matches(path) }?.second?.invoke(path) ?: HOME

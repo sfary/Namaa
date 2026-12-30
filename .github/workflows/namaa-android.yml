@@ -3,9 +3,9 @@ name: namaa-android
 on:
   push:
     branches: [ main, 'claude/**' ]
-    paths-ignore: [ '.github/workflows/pages.yml' ]
+    paths-ignore: [ '.github/workflows/pages.yml', '.github/workflows/store-screenshots.yml', 'scripts/store_screenshots.sh', 'store/**' ]
   pull_request:
-    paths-ignore: [ '.github/workflows/pages.yml' ]
+    paths-ignore: [ '.github/workflows/pages.yml', '.github/workflows/store-screenshots.yml', 'scripts/store_screenshots.sh', 'store/**' ]
   workflow_dispatch:
 
 concurrency:
